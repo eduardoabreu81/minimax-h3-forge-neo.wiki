@@ -1,0 +1,87 @@
+# Troubleshooting
+
+The extension explains what is wrong instead of failing silently. Its messages appear in Forge's result area and in the console, starting with `[MiniMax H3]` or `H3`. Find yours below.
+
+## At startup
+
+| Console message | What to do |
+| --- | --- |
+| `[MiniMax H3] native backend enabled (torch ...)` | All good. |
+| `[MiniMax H3] This Forge Neo is too old for the extension...` | Forge Neo lacks something the extension needs, listed below the message. Nothing was changed. Update Forge Neo (`git pull` on the `neo` branch) and restart. |
+| `[MiniMax H3] failed to enable, Forge Neo is unchanged:` followed by an error | Forge Neo keeps working without H3. [Report it](https://github.com/eduardoabreu81/minimax-h3-forge-neo/issues) with the full console output. |
+| `H3 native controls were not found for txt2img` | The panel could not attach to Forge's controls. Update Forge Neo and restart. |
+
+## Selecting the model
+
+| Message or symptom | What to do |
+| --- | --- |
+| The **MiniMax H3** panel does not appear | It only shows when an H3 checkpoint is selected. If your checkpoint is H3 and the panel stays hidden, the file was not recognized: check [Models](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Models). |
+| `Select the H3 text encoder in Forge's VAE / Text Encoder field.` (or video VAE, audio VAE) | Select all three components under **VAE / Text Encoder**. |
+| `More than one H3 ... is selected.` | Keep only one text encoder, one video VAE and one audio VAE. |
+| `Unrecognized H3 component: <file>` | A selected module is not an H3 file (for example a VAE from another model). Deselect it. |
+| `The selected checkpoint is not a recognized H3 diffusion model.` | The checkpoint is not H3, or uses a format that is not supported. |
+| `Ref2VA checkpoints (reference-to-video) are not supported yet.` | Use an FL2VA checkpoint such as `minimax_h3_fl2va_pruned_int8_convrot`. |
+| `The NVFP4 AWQ text encoder does not encode prompts correctly in Forge Neo yet.` | Use `qwen3vl_32b_minimax_h3_int8_convrot`. |
+| `Selected H3 component is unavailable: <file>. Refresh the model list.` | The file was moved or deleted. Refresh the lists. |
+| `Model file is unavailable` / `Invalid safetensors header` | The file is missing, incomplete or damaged. Download it again and compare its size. |
+| `Forge did not load the H3 model.` | Loading failed earlier; the console has the reason, usually a missing component or not enough RAM. |
+
+## Generating
+
+| Message | What to do |
+| --- | --- |
+| `H3 width and height must be multiples of 32, at least 64.` | Use sizes like 640×384, 1152×768 or 576×1024. |
+| `H3 Frames must follow 17n + 5, from 5 to 362` | Use the Frames slider, which moves in steps of 17 (22, 73, 124, 158 ...). |
+| `H3 currently supports Batch Count = 1.` | Set Batch Count to 1; Frames sets the length. |
+| `Disable Hires. fix for H3 generation.` / `Disable Restore faces for H3 generation.` | Turn them off. |
+| `Disable variation seed and seed resize for H3.` | Turn off the extra seed options. |
+| `Select Script: None for H3 generation.` | Generation scripts are not supported with H3 yet. |
+| `H3 inpainting is not implemented.` | Remove the mask; use the plain img2img image input. |
+| `Add an input image for H3 image-to-video: it becomes the first frame.` | In img2img, add a picture, or use txt2img. |
+| `H3 does not take the latent upscale resize mode.` | Choose another **Resize mode** in img2img. |
+| `The img2img input image did not reach H3.` | Set **Settings → VAE → VAE for Encoding** to **Full** and check the console for an earlier error. |
+| `H3 Still image does not take a first or last frame yet.` | Choose **Video**, or turn off ImageStitch Integrated. |
+| `the prompt is longer than the text encoder accepts` | Shorten the prompt. |
+| `FastH3 checkpoint: use 8 steps and Shift 10` (console) | A reminder, not an error. |
+| `N images in ImageStitch Integrated: H3 uses the first one as the last frame.` (console) | Keep only one image in the gallery if you meant another. |
+
+## The video file
+
+| Message or symptom | What to do |
+| --- | --- |
+| `FFmpeg is missing.` | Install FFmpeg and make sure it is on the `PATH`, or set **H3 FFmpeg executable** in **Settings → MiniMax H3**. |
+| `H3 FFmpeg executable does not exist.` | The path in **Settings → MiniMax H3** is wrong. Correct it or clear it. |
+| `H3 video export failed: ...` | FFmpeg could not write the file. The message ends with FFmpeg's own error; check disk space and the output folder. |
+| The MP4 has no sound | Check that **Include generated audio** is on. Some players mute videos by default. |
+| Where is the MP4? | In the txt2img or img2img output folder, as `h3-<seed>-<id>.mp4`; the result area also says where it was saved. |
+| Generation was interrupted | No MP4 is written. The next generation works normally. |
+
+## Memory
+
+| Symptom | What to do |
+| --- | --- |
+| Forge is killed (or the console just stops) while loading H3 | Not enough system RAM: H3 needs about 50 GiB with the tested files. Close other programs and start Forge fresh before loading H3. |
+| Killed while adding a turbo LoRA or during a long clip with a LoRA | Set **Diffusion in Low Bits** to **Automatic (fp16 LoRA)** and load the model again. See [Speed Options](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Options#turbo-loras-and-system-ram). |
+| Killed when changing the text encoder | Restart Forge, then select the new text encoder before generating. |
+| `CUDA out of memory` | Turn on **Never OOM Integrated** with the UNet always offloaded, or use fewer frames or a smaller size. |
+| `released the replaced H3 model without copying it to system RAM` (console) | Normal: the extension frees H3 before Forge loads another model, to avoid running out of RAM. |
+
+## Quality
+
+| Symptom | What to do |
+| --- | --- |
+| Distorted or melting picture | Use a larger size: 768 on the short side is best, at least 544 with a turbo LoRA. |
+| Weak or garbled speech | Use 20 steps, or at least 12 with a turbo LoRA. Keep the line short for the clip length. |
+| Invented text or signs | Common at 8 steps; add "no subtitles, no text" to the prompt or use more steps. |
+| The last event of the prompt is missing | Give it time: put events in order with timings and leave room at the end, or use more frames. |
+| Unwanted music | Say "No music" in the prompt. At CFG 1 the negative prompt is ignored. |
+| A different video from ComfyUI with the same seed | Expected: Forge and ComfyUI produce noise differently. |
+
+## Reporting a problem
+
+Open an [issue](https://github.com/eduardoabreu81/minimax-h3-forge-neo/issues) with:
+
+- the full console output from startup to the error;
+- your GPU, system RAM and Forge Neo version (shown at the bottom of the page);
+- the files selected (the **Components** section of the H3 panel);
+- the settings, ideally the `.json` file saved next to the video.

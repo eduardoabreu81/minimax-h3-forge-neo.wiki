@@ -1,70 +1,92 @@
 # Getting started
 
-This guide describes version **0.2.0**. Text-to-video with audio, Still image and video without audio are verified on a GPU; first and last frame is implemented and waits for its first GPU check.
+This guide takes you from a working Forge Neo to your first H3 video. It describes version **0.3.0**.
 
-## Install once
+## Requirements
 
-1. Update Forge Neo (the `neo` branch; tested with revision `97b26fb` of 2 October 2026).
-2. In Forge Neo, open **Extensions → Install from URL**.
-3. Install `https://github.com/eduardoabreu81/minimax-h3-forge-neo` and restart the WebUI. Nothing is installed into Forge's Python environment.
-4. Check the console: `[MiniMax H3] native backend enabled` means it is ready. If it says Forge Neo is too old, update Forge Neo and restart.
-5. Download the four tested files listed in the [README](https://github.com/eduardoabreu81/minimax-h3-forge-neo#installation) into Forge's model folders, make sure **FFmpeg** is available, then refresh the model list.
+| | |
+| --- | --- |
+| **Forge Neo** | The `neo` branch, updated on or after 2 October 2026. Tested with revision `97b26fb` (`neo-2.29.2`), Python 3.13, Torch 2.13 with CUDA 13.0, comfy-kitchen 0.2.36. |
+| **FFmpeg** | Needed to write the MP4. On the `PATH`, or set its path in **Settings → MiniMax H3**. |
+| **Disk** | About 50 GiB for the four model files, plus 1.8 GiB per turbo LoRA. |
+| **System RAM** | Forge loads the checkpoint, text encoder and both VAEs together, about 50 GiB. Tested with about 50 GB. |
+| **GPU** | Tested on an NVIDIA A40 (48 GB). With **Never OOM Integrated** a 6-second clip used about 22 GB of VRAM. Smaller cards have not been tested. |
 
-The four files total about **50 GiB**: the H3 checkpoint, the Qwen3-VL text encoder, the video VAE and the audio VAE, all from Comfy-Org. The original MiniMax VAEs work too. The measured setup used an NVIDIA A40 (48 GB) with 50 GB of system RAM; smaller machines are untested.
+> [!NOTE]
+> The extension adds no Python packages to Forge Neo. If you used version 0.1.2, the DiffSynth packages and the `models/H3/processor` folder it installed are no longer used; they do not affect anything and can stay.
 
-A model labelled H3 on Civitai is not automatically compatible. The [installation guide](https://github.com/eduardoabreu81/minimax-h3-forge-neo/blob/main/docs/INSTALLATION.md) lists what was checked and what is refused.
+## Install the extension
+
+1. In Forge Neo, open **Extensions → Install from URL**.
+2. Paste `https://github.com/eduardoabreu81/minimax-h3-forge-neo` and click **Install**.
+3. Restart the WebUI.
+4. Check the console:
+   - `[MiniMax H3] native backend enabled` - ready.
+   - `[MiniMax H3] This Forge Neo is too old for the extension` - nothing was changed and the extension stays off. Update Forge Neo (`git pull` on the `neo` branch) and restart; the lines below the message say what is missing.
+
+## Download the model files
+
+H3 is split into four files. All four are needed, from the [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3/tree/e5eb578a89295337b8ff433a035929ce0279e0b6) repository:
+
+| Part | File | Size | Forge folder |
+| --- | --- | ---: | --- |
+| H3 checkpoint | [minimax_h3_fl2va_pruned_int8_convrot](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/e5eb578a89295337b8ff433a035929ce0279e0b6/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors) | 19.5 GiB | `models/Stable-diffusion` |
+| Text encoder | [qwen3vl_32b_minimax_h3_int8_convrot](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/e5eb578a89295337b8ff433a035929ce0279e0b6/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors) | 25.3 GiB | `models/text_encoder` |
+| Video VAE | [minimax_h3_video_vae_fp16](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/e5eb578a89295337b8ff433a035929ce0279e0b6/vae/minimax_h3_video_vae_fp16.safetensors) | 4.9 GiB | `models/VAE` |
+| Audio VAE | [minimax_h3_audio_vae_fp32](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/e5eb578a89295337b8ff433a035929ce0279e0b6/vae/minimax_h3_audio_vae_fp32.safetensors) | 0.6 GiB | `models/VAE` |
+| Turbo LoRA (optional) | [minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/e5eb578a89295337b8ff433a035929ce0279e0b6/loras/minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors) | 1.8 GiB | `models/Lora` |
+
+Other checkpoints, VAEs and LoRAs that work (FastH3, a smaller INT8 video VAE, community fine-tunes) are listed in [Models](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Models). Use the files above for your first test: a file called H3 somewhere else may be a different format.
+
+Refresh the model lists in Forge (or restart) after the download.
+
+## Select the model
+
+1. In the **UI** preset selector at the top, pick **h3**. It sets Res Multistep, Simple, 20 steps, CFG 1 and Shift 12.
+2. In the checkpoint selector, pick **minimax_h3_fl2va_pruned_int8_convrot**.
+3. Under **VAE / Text Encoder**, select **all three**: the text encoder, the video VAE and the audio VAE.
+
+When an H3 checkpoint is selected:
+
+- a **MiniMax H3** panel appears below the generation settings; its **Components** section lists the files it recognized;
+- **Batch Size** becomes **Frames**, the length of the video, with the duration shown next to it;
+- Batch Count is fixed at 1.
+
+Select another model and everything goes back to normal.
 
 ## Make your first video
 
-1. Pick the **h3** UI preset: Res Multistep, Simple, 20 steps, CFG 1, Shift 12.
-2. Select the **H3 checkpoint** in Forge's normal checkpoint selector.
-3. Under **VAE / Text Encoder**, select all three components: **text encoder, video VAE and audio VAE**.
-4. Open the **MiniMax H3** panel. Keep **Output** on **Video** and **Include generated audio** on.
-5. Enter a prompt describing the scene and its sounds. Use a small size and few frames for the first check.
-6. Click Forge's usual **Generate** button.
+Start small to check the setup. In **txt2img**:
 
-The MP4 appears in Forge's usual result area. Keep it with its JSON sidecar, which records the settings.
+| Setting | Value |
+| --- | --- |
+| Prompt | `A small bird sings on a branch in a quiet garden, natural daylight, clear bird song, no subtitles.` |
+| Width × Height | 640 × 384 |
+| Frames | 22 (under one second) |
+| Sampler / Schedule / Steps | Euler / Simple / 20 |
+| Seed | 123 |
 
-A tested starting point is **640×384, 22 Frames, seed 123**:
+In the **MiniMax H3** panel keep **Output** on **Video** and **Include generated audio** on, then click **Generate**.
 
-```text
-A small bird sings on a branch in a quiet garden, natural daylight, clear bird song, no subtitles.
-```
+[![The bird test](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/bird.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/bird.mp4)
 
-That clip lasts about **0.92 seconds** and took **53.5 seconds** on the A40, model loading included. [The original 0.1.2 bird test](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Bird-Smoke-Test) has the same prompt.
+On the A40 this took **53.5 seconds** including loading the model. The first load reads about 50 GiB from disk, so it can take much longer on a slow drive; later generations reuse the loaded model.
 
-## Set length and size
+The MP4 plays in Forge's usual result area. It is saved in the txt2img (or img2img) output folder as `h3-<seed>-<id>.mp4`, with a `.json` file next to it that records the prompt and every setting. The settings are also in the MP4 itself, in its comment field.
 
-**Frames is the video length control.** It replaces Batch Size while an H3 checkpoint is selected and shows the duration. Steps stays the denoising control. Batch Count stays at one.
+## A real clip
 
-H3 uses **24 FPS** and a **17n + 5 frame grid**, up to 362 frames:
+Once the bird works, try a 3-second clip at the model's size:
 
-| Frames | Native duration |
-| ---: | ---: |
-| 22 | About 0.92 s |
-| 124 | About 5.17 s |
-| 158 | About 6.58 s |
-| 362 | About 15.08 s |
+- **Width × Height:** 1152 × 768 (landscape) or 768 × 1152 (portrait)
+- **Frames:** 73
+- **Sampler / Steps:** Res Multistep / 20 (the h3 preset)
+- A prompt that says what happens, how the camera moves and what we hear. The [Examples](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples) page has many to start from.
 
-Width and Height must be **multiples of 32**, with a minimum of 64. The model's native canvas is 1344×768; tested sizes include 640×384, 448×672 and 576×1024.
+That takes about 5-6 minutes on the A40, or under 3 minutes with the [turbo LoRA](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Options#turbo-loras).
 
-## Start from a picture (preview)
+## Next
 
-- **First frame:** use **img2img**. The input image becomes the first frame; Forge's **Resize mode** fits it to the output size. Denoising strength is not used.
-- **Last frame:** turn on **ImageStitch Integrated**, which Forge Neo already has, and add one image to its gallery. In img2img you get both ends; in txt2img, the last frame only.
-
-This works the way Forge Neo handles Wan 2.2. It is covered by tests but has not run on a GPU yet, so expect rough edges.
-
-## Faster drafts
-
-- A **turbo LoRA** (for example `minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16` in `models/Lora`) with `<lora:minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16:1>` in the prompt and **8 steps** roughly halves the time. Sound is weaker at 8 steps; use 12 or more when there is speech.
-- Each step is about 50% slower with a LoRA loaded, so the gain comes from the step count.
-
-## Sound and memory
-
-- Describe sounds explicitly, such as birdsong, rushing water, footsteps or wind. Mention whether you want music or dialogue.
-- **Include generated audio** controls sound in the MP4. Turning it off does not skip H3's joint audio computation.
-- Forge manages memory as for any model. **Never OOM Integrated** ran a six-second clip in about 22 GB of VRAM; **Sparse Attention Integrated** speeds up long clips.
-- Forge loads all four files together, about 50 GiB; with less system RAM, loading or switching models can fail.
-
-[Examples and measured times](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples-and-Benchmarks) · [Current limits and roadmap](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Roadmap)
+- [Settings and Controls](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Settings-and-Controls) - every control and how to write prompts for H3
+- [First and Last Frame](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/First-and-Last-Frame) - start from your own picture
+- [Troubleshooting](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Troubleshooting) - if something does not work

@@ -1,0 +1,101 @@
+# Performance and memory
+
+Everything here was measured on **one NVIDIA A40 (48 GB VRAM)** with **about 50 GB of system RAM** (a 46.6 GiB container limit) on RunPod, between 3 and 4 October 2026. Forge Neo `97b26fb` (`neo-2.29.2`), Python 3.13, Torch 2.13 with CUDA 13.0, comfy-kitchen 0.2.36, PyTorch SDPA attention. These are individual measurements, not guarantees: other GPUs, drives and settings will differ.
+
+## Generation times
+
+Full request time through Forge's API, which runs the same processing as the Generate button. CFG 1 unless noted.
+
+### Standard checkpoint, 20 steps
+
+| Clip | Size | Frames | Sampler | Time |
+| --- | --- | ---: | --- | ---: |
+| Bird (model loading included) | 640×384 | 22 | Euler | 53.5 s |
+| Bird, run again right after a cold start | 640×384 | 22 | Euler | 27.8 s |
+| Laundromat | 448×672 | 158 | Res Multistep | 179.1-196.9 s |
+| Laundromat | 448×672 | 158 | Euler, 32 steps | 244.8 s |
+| Night train, first frame | 1152×768 | 73 | Res Multistep | 292.4 s |
+| Bicycle, first frame | 768×1152 | 73 | Res Multistep | 349.8 s |
+| Motorcycle | 1024×576 | 192 | Euler, 12 steps | 380.6 s |
+| Neon door | 576×1024 | 362 | Res Multistep | 1628.1 s (27 min) |
+
+### Faster settings
+
+| Clip | Size | Frames | Setup | Time |
+| --- | --- | ---: | --- | ---: |
+| Laundromat | 448×672 | 158 | Comfy-Org turbo LoRA, 8 steps | 108.0 s |
+| Laundromat | 448×672 | 158 | larryvrh turbo LoRA, 8 steps | 127.5 s |
+| Night train, first frame | 1152×768 | 73 | Turbo LoRA, 8 steps, Shift 6 | 155.7 s |
+| Bicycle, first frame | 768×1152 | 73 | Turbo LoRA, 8 steps, Shift 6 | 170.7 s |
+| Everyday scenes | 1152×768 | 73 | Eros Max INT8, 8 steps | about 140 s |
+| Bus stop | 576×1024 | 362 | Eros Max INT8, 8 steps | 777 s (13 min) |
+| Bus stop | 576×1024 | 362 | Turbo LoRA on the fly, 8 steps, Shift 6 | 840.8 s (14 min) |
+| Neon door | 576×1024 | 362 | Turbo LoRA, 12 steps | 1073.2 s (18 min) |
+| Motorcycle | 1024×576 | 192 | Sparse Attention Integrated | 293.7 s |
+
+### Per step
+
+| Setup | Time per step |
+| --- | ---: |
+| Laundromat, 448×672, 158 frames, standard | 6.2 s |
+| Same, with a turbo LoRA loaded | 9.3 s |
+| Motorcycle, 1024×576, 192 frames, standard | 28.1 s |
+| Same, Sparse Attention Integrated | 18.8 s |
+| FastH3, 960×544, 73 frames | 3.9 s |
+
+The time per step grows with the number of tokens: width × height × frames, plus the audio. Going from 3 to 15 seconds multiplies the work by much more than five.
+
+### Modes
+
+| Mode | Time |
+| --- | ---: |
+| Still image (5 frames, model loaded) | 4.8 s |
+| Short clip, 384×576, 73 frames, no pictures | 59.9 s |
+| Same, first frame | 68.9 s |
+| Same, last frame | 68.3 s |
+| Same, first and last frame | 72.4 s |
+| Same, first and last frame, CFG 3 with a negative prompt | 111.9 s |
+| Same, first and last frame, Never OOM Integrated | 103.9 s |
+
+### Checkpoint formats (bird test)
+
+| Checkpoint | Time |
+| --- | ---: |
+| Pruned INT8 | 53.5 s |
+| Pruned w6a8 | 64.4 s |
+| Pruned fp8 scaled | 99.6 s (the A40 has no FP8 tensor cores) |
+
+The first load reads about 50 GiB from disk. On a fresh machine the bird took 91.6 s the first time and 27.8 s right after, so most of a short clip's first run is loading.
+
+## System RAM
+
+Forge loads the checkpoint, the text encoder and both VAEs together:
+
+| Part | Size |
+| --- | ---: |
+| Checkpoint, pruned INT8 | 19.5 GiB |
+| Text encoder, INT8 | 25.3 GiB |
+| VAEs | 5.4 GiB |
+| **Total** | **about 50 GiB** |
+
+On the test machine (46.6 GiB limit):
+
+- **Peak:** 46.3 GiB during the 15-second clips, both with Eros Max and with the turbo LoRA on the fly. That is the edge.
+- **Out of memory:** a 15-second clip with the turbo LoRA in Forge's default **Diffusion in Low Bits** mode, which keeps a patched copy of the weights. **Automatic (fp16 LoRA)** avoids it ([details](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Options#turbo-loras-and-system-ram)).
+- **Out of memory:** changing the text encoder while an H3 model was loaded, and swapping the text encoder together with a LoRA. Restart Forge before changing the text encoder.
+- **Switching from H3 to another model:** Forge normally copies the old model from VRAM to RAM before dropping it, which with H3 killed the process. The extension now releases the H3 model first: the switch peaks at 12.4 GiB instead of 46.3 GiB and takes 7.9 s, and coming back to H3 gives identical results.
+
+**With less RAM** than this, loading the tested files is likely to fail; it has not been tried yet. Loading the text encoder only while the prompt is encoded would bring the need down to about 25 GiB during generation; it is planned (see the [roadmap](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Roadmap)).
+
+## VRAM
+
+- On the A40 the whole checkpoint stays in VRAM between generations.
+- **Never OOM Integrated** with the UNet always offloaded ran the 6-second laundromat clip in **about 22 GB** of VRAM, 12% slower (220.2 s against 196.9 s), and also worked with first and last frame.
+- 24 GB and smaller cards have not been tested. Never OOM is the first thing to try there.
+
+## How the times were measured
+
+- Requests went through Forge's API (`/sdapi/v1/txt2img` and `img2img`), which runs the same processing as the Generate button, on a RunPod A40 without other load.
+- Times are wall time for the whole request. Model loading is included when the model was not loaded yet; the tables say so where it matters.
+- RAM was sampled once per second from the Forge process (resident memory) or from the container's memory counter. Sampled peaks can miss short spikes.
+- A successful decode with sound does not measure quality. The clips were watched and listened to, but there is no formal test of prompt fidelity or audio-video synchronization.

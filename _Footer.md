@@ -1,4 +1,4 @@
-**Work in progress · Version 0.2.0** - T2V with generated audio is verified on the documented A40/INT8 setup; first and last frame awaits its GPU check. [Installation README](https://github.com/eduardoabreu81/minimax-h3-forge-neo) · [Validation evidence](https://github.com/eduardoabreu81/minimax-h3-forge-neo/blob/main/VALIDATION.md)
+**Work in progress · Version 0.3.0** - text-to-video with sound and first/last frame checked on an NVIDIA A40 (48 GB) with about 50 GB of RAM. [README](https://github.com/eduardoabreu81/minimax-h3-forge-neo) · [Examples](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples)
 
 <div align="center">
 
