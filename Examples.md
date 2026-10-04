@@ -1,6 +1,6 @@
 # Examples
 
-Every clip on this page was generated **inside Forge Neo** by this extension (version 0.3.0, native backend), with picture and sound made together. Nothing was upscaled, retimed or edited afterwards: these are the MP4 files exactly as Forge saved them.
+Every clip on this page was generated **inside Forge Neo** by this extension (native backend, versions 0.3.0 and 0.4.0), with picture and sound made together. Nothing was upscaled, retimed or edited afterwards: these are the MP4 files exactly as Forge saved them.
 
 Click a preview to download the **MP4 with sound**. The previews are silent GIFs at a lower frame rate; the sound is a big part of these clips, so listen to the MP4.
 
@@ -14,6 +14,7 @@ Click a preview to download the **MP4 with sound**. The previews are silent GIFs
 - [Turbo and FastH3](#turbo-and-fasth3)
 - [Feature checks](#feature-checks)
 - [Community checkpoint: H3 Eros Max](#community-checkpoint-h3-eros-max)
+- [More from the author](#more-from-the-author)
 - [All clips at a glance](#all-clips-at-a-glance)
 
 ---
@@ -367,6 +368,55 @@ A delivery driver in a brown uniform walks up to the front door of a suburban ho
 [![Eros Max, the bus stop clip](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/eros-bus-stop-15s.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/eros-bus-stop-15s.mp4)
 
 The [bus stop prompt](#bus-stop-music-video-style) without a LoRA: 576×1024, 362 frames, 8 steps, Shift 12, same seed, **777 s** (13 min). The RAM peak was the same 46.3 GiB.
+
+---
+
+## More from the author
+
+Clips the author generated in the Forge Neo WebUI on the test machine, with the author's own prompts, kept as Forge saved them. FastH3 and H3 Eros Max were run here at 20 steps instead of their usual 8.
+
+### Jiraikei fashion in Tokyo at night
+
+| 5 seconds | 9.4 seconds |
+| --- | --- |
+| [![A young woman in Jiraikei fashion checks her phone by a stone wall in Tokyo](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/jiraikei-tokyo-5s.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/jiraikei-tokyo-5s.mp4) | [![The same scene, longer and wider](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/jiraikei-tokyo-9s.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/jiraikei-tokyo-9s.mp4) |
+| 576×768, 124 frames, seed 2146798990 | 640×832, 226 frames, seed 3088296760 |
+
+FastH3 8-step V2, Res Multistep, Simple, **20 steps**, CFG 1, Shift 12.
+
+<details>
+<summary>Prompt</summary>
+
+```text
+a quarter view of a full body shot of a cute Japanese woman of her 21s, she is wearing a pink tight puff short sleeve Jiraikei shirt, the shirt is decorated with rich and varied black frills, black pleated layered ultra-mini suspender skirt decorated with pink frill borders, black over knee socks, black platform shoes, fancy cross body bag, she has detailed face, beautiful eyes, detail eyes, long eyelashes, double eyelids, beautiful pink lips, heavy makeup, porcelain skin, short and thick legs, black long hair, earrings, necklace, skinny body, large , she is standing back against a low stone wall at the edge of a crowded sidewalk surrounding a park in the bustling heart of Tokyo at night, she is watching her mobile with a gloomy face, the background consists of a stone wall stretching behind her and a row of 5 women in various cute fashions standing at the same intervals along the wall next to her while watching their mobiles, moody lighting, cinematic lighting, cinematic composition, masterpiece, photo realistic,8k,ultra-detailed, quarter view from above
+```
+
+</details>
+
+### Red dress in a black-and-white city
+
+[![A woman in a red dress walks through a monochrome crowd](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/red-dress-9s.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/red-dress-9s.mp4)
+
+One continuous tracking shot where only the woman and her dress keep their colour. H3 Eros Max beta5 (INT8), 576×832, 209 frames (8.7 s), Res Multistep, Simple, **20 steps**, CFG 1, Shift 12, seed 2818957432.
+
+<details>
+<summary>Prompt</summary>
+
+```text
+A beautiful woman walks confidently toward the camera on a busy city sidewalk during a bright sunny day. She wears stylish sunglasses and a flowing vivid red dress that moves naturally with every step.
+
+She is the only person in color.
+
+Everyone else around her, men and women walking in both directions, wears formal black suits and appears completely monochrome, black and white, including their skin, clothes and accessories. The surrounding city environment is also black and white.
+
+The woman remains vivid and colorful, with the red dress strongly contrasting against the monochrome world.
+
+The camera smoothly tracks backward in front of her at walking speed. Natural body movement, realistic fabric physics, subtle wind moving her dress and hair, pedestrians naturally passing beside her, realistic sunlight and shadows, cinematic shallow depth of field, high contrast, photorealistic.
+
+No slow motion. No camera cuts. One continuous shot.
+```
+
+</details>
 
 ---
 

@@ -42,7 +42,10 @@ The extension explains what is wrong instead of failing silently. Its messages a
 | `The img2img input image did not reach H3.` | Set **Settings → VAE → VAE for Encoding** to **Full** and check the console for an earlier error. |
 | `H3 Still image does not take a first or last frame yet.` | Choose **Video**, or turn off ImageStitch Integrated. |
 | `the prompt is longer than the text encoder accepts` | Shorten the prompt. |
-| `FastH3 checkpoint: use 8 steps and Shift 10` (console) | A reminder, not an error. |
+| `FastH3 checkpoint: use 8 steps and Shift 10; turn on Sparse Attention Integrated for its VSA attention` (console) | A reminder, not an error. |
+| `Sparse Attention Integrated: H3 sparse attention (...)` (console) | H3's own sparse attention is in use. With **Verbose** on, each block reports whether it ran sparse or dense and why. |
+| `on-the-fly LoRA: N INT8 layers stay quantized` (console) | Normal in **Automatic (fp16 LoRA)** mode: the LoRA is added as a separate term. |
+| A person or object "morphs" while turning, with Sparse Attention on | Set its **Timestep Range** to 0.50 - 1.00 and **Extra Tokens** to 256, or turn it off for that clip. See [Speed Options](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Options#sparse-attention-integrated). |
 | `N images in ImageStitch Integrated: H3 uses the first one as the last frame.` (console) | Keep only one image in the gallery if you meant another. |
 
 ## The video file
@@ -70,6 +73,7 @@ The extension explains what is wrong instead of failing silently. Its messages a
 
 | Symptom | What to do |
 | --- | --- |
+| The live preview stays blurry | Set **Live Preview Method** to **TAESD**; the taeh3 decoder downloads by itself to `models/VAE-taesd`. |
 | Distorted or melting picture | Use a larger size: 768 on the short side is best, at least 544 with a turbo LoRA. |
 | Weak or garbled speech | Use 20 steps, or at least 12 with a turbo LoRA. Keep the line short for the clip length. |
 | Invented text or signs | Common at 8 steps; add "no subtitles, no text" to the prompt or use more steps. |

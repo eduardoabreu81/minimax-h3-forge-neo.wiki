@@ -1,6 +1,6 @@
 # Technical details
 
-How version 0.3.0 runs MiniMax H3 inside Forge Neo. For everyday use, see [Getting Started](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Getting-Started).
+How version 0.4.0 runs MiniMax H3 inside Forge Neo. For everyday use, see [Getting Started](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Getting-Started).
 
 ## Overview
 
@@ -44,14 +44,24 @@ Ported from ComfyUI's MiniMax H3 image-to-video node. Each picture goes to the t
 H3's latent is packed, so Forge's preview cannot read it directly. The extension gives Forge the middle video frame:
 
 - **RGB** preview: a linear projection of the 24 latent channels to color.
-- **TAESD** preview: Kijai's taeh3 decoder (per-frame, in the TAESD layout), downloaded once to `models/VAE-taesd` through Forge's own downloader. If it is not available, the RGB preview is used.
+- **TAESD** preview: madebyollin's taeh3 (from [taehv](https://github.com/madebyollin/taehv), MIT), a temporal decoder whose blocks also see the previous latent frame, ported into the extension and checked to give exactly the reference output. To keep the cost fixed whatever the clip length, it decodes only the five-token chunk that holds the middle frame and the two chunks before it, which is enough to fill its memory: the frame is the same as a full decode. Kijai's earlier per-frame taeh3 is still read if it is the file in `models/VAE-taesd`. Without either, the RGB preview is used.
+
+### Sparse attention and VSA
+
+When Forge's **Sparse Attention Integrated** is on, the extension reads its settings and runs a port of ComfyUI's H3 sparse attention instead, on the `sol_attn` kernels of the comfy-kitchen package Forge Neo already ships. The text, keyframe and reference rows of the packed sequence stay exact key blocks for every query, and the generated-audio rows run dense, so prompt following and the soundtrack are not affected; Forge's own override is set aside for H3. Outside the timestep range and under the tokens threshold the attention is dense.
+
+FastH3 checkpoints carry the gate of the Video Sparse Attention they were trained with. With the same switch they get its 3D tiling: the video tokens are regrouped into 4×4×4 cubes padded to 64-row tiles, the learned gate feeds the coarse branch, and 10% of the cubes are kept, as in training. CPU tests replace the kernel with a dense reference and check that the whole path (tiling, rope, chunks, inverse order) gives the dense result exactly.
+
+### Audio shift
+
+H3 samples the sound on its own flow schedule, derived from the video one with its own shift (3 in the model definition). The **Audio shift** slider sets it, as ComfyUI's ModelSamplingMiniMaxH3 node does; the audio part of the packed latent is scaled by video shift / audio shift accordingly.
 
 ## Memory handling
 
 - Forge loads all four files together, about 50 GiB with the INT8 set.
 - **Switching models:** Forge moves the outgoing model from VRAM to system RAM before dropping it. With H3 that copy alone could exhaust RAM, so the extension releases a replaced H3 model before Forge loads the next one. Measured: a 12.4 GiB peak instead of 46.3 GiB, 7.9 s, and an identical result when switching back.
 - **Settings that force a reload** while H3 is loaded make Forge reload H3 from disk instead of moving it to RAM.
-- **LoRAs** on INT8 layers are computed by Forge in full precision, which makes each step about 42-50% slower. The **Automatic (fp16 LoRA)** mode applies them on the fly and avoids a second copy of the weights.
+- **LoRAs:** in Forge's default mode a LoRA is merged into the INT8 weights, which costs nothing per step. In **Automatic (fp16 LoRA)** mode it is applied on the fly, with no second copy of the weights; Forge would then rebuild each patched weight in full precision at every step. For one DiT forward the extension sets plain LoRA patches aside, lets the layer run its INT8 kernel and adds strength × alpha × up(down(x)); Forge's own state is restored afterwards. This halves the cost of the on-the-fly mode. DoRA and other variants keep Forge's path.
 
 ## Compatibility check
 

@@ -7,7 +7,7 @@ Generate **videos with sound** with [MiniMax H3](https://github.com/MiniMax-AI/M
 | [![Bus stop, 15 seconds](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/bus-stop-15s.gif)](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples#bus-stop-music-video-style) | [![Night train from a picture](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/train-first-frame.gif)](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples#night-train) | [![Neon alley, 15 seconds](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/neon-door-15s.gif)](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples#neon-alley-and-painted-door) |
 
 > [!IMPORTANT]
-> **Work in progress - version 0.3.0.** Text-to-video with sound and first/last frame work and were checked on an NVIDIA A40 (48 GB) with about 50 GB of system RAM. H3 is a very large model: smaller machines have not been tested yet.
+> **Work in progress - version 0.4.0.** Text-to-video with sound and first/last frame work and were checked on an NVIDIA A40 (48 GB) with about 50 GB of system RAM. H3 is a very large model: smaller machines have not been tested yet.
 
 ## Pages
 
@@ -32,7 +32,7 @@ Generate **videos with sound** with [MiniMax H3](https://github.com/MiniMax-AI/M
 - **Text to video with sound.** Describe the scene and what it sounds like: footsteps, rain, an engine, a line of dialogue, music.
 - **Image to video.** The img2img picture becomes the first frame; a picture in Forge's **ImageStitch Integrated** becomes the last.
 - **Up to 15 seconds** per clip at 24 frames per second, at sizes up to the model's native 1K canvas.
-- **Native Forge.** Forge Neo's own loader, samplers, memory management, LoRAs, live preview, Never OOM and Sparse Attention. No separate program, no new tab, no extra Python packages.
+- **Native Forge.** Forge Neo's own loader, samplers, memory management, LoRAs, live preview, Never OOM and Sparse Attention, adapted to H3. No separate program, no new tab, no extra Python packages.
 - **Safe.** The extension changes no Forge Neo file and stays out of the way when another model is selected.
 
 ## What to expect

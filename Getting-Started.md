@@ -1,6 +1,6 @@
 # Getting started
 
-This guide takes you from a working Forge Neo to your first H3 video. It describes version **0.3.0**.
+This guide takes you from a working Forge Neo to your first H3 video. It describes version **0.4.0**.
 
 ## Requirements
 

@@ -38,12 +38,25 @@ Full request time through Forge's API, which runs the same processing as the Gen
 | Setup | Time per step |
 | --- | ---: |
 | Laundromat, 448×672, 158 frames, standard | 6.2 s |
-| Same, with a turbo LoRA loaded | 9.3 s |
+| Same, with a turbo LoRA merged (8 steps: 76 s of sampling either way) | no extra cost |
 | Motorcycle, 1024×576, 192 frames, standard | 28.1 s |
-| Same, Sparse Attention Integrated | 18.8 s |
+| Same, Sparse Attention Integrated (Forge's own, 0.3.0) | 18.8 s |
 | FastH3, 960×544, 73 frames | 3.9 s |
 
 The time per step grows with the number of tokens: width × height × frames, plus the audio. Going from 3 to 15 seconds multiplies the work by much more than five.
+
+### Version 0.4.0 features
+
+| Clip | Setup | Time |
+| --- | --- | ---: |
+| Motorcycle, 1024×576, 192 frames, Euler 12 | H3 sparse attention, default range | 276.7 s (dense 380.6 s) |
+| Skateboarder, 1024×576, 124 frames, 20 steps | dense / default range / range 0.50-1.00 (sampling) | 273 / 200 / 231 s |
+| Dog on a beach, same | dense / range 0.30-1.00 (sampling) | 270 / 202 s |
+| FastH3 motorcycle, 1024×576, 192 frames, 8 steps | full attention / VSA | 294.7 / 218.4 s |
+| Drummer, 960×544, 124 frames, turbo LoRA, 8 steps | merged / on the fly / Forge's on the fly (sampling) | 111 / 122 / 134 s |
+| Talking close-up, 960×544, 73 frames, 20 steps | Audio shift 3 / 6 | 137.1 / 120.6 s |
+
+Measured on 2026-10-04 on a different A40 host from the tables above; a bird and a laundromat run first gave the same times as before (96.0 s cold, 176.6 s).
 
 ### Modes
 

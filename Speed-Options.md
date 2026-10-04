@@ -5,9 +5,9 @@ A regular H3 generation uses 20 steps. These options cut the time, each with its
 | Option | Steps | Typical saving | Trade-off |
 | --- | ---: | --- | --- |
 | [Turbo LoRA](#turbo-loras) | 8 (12 with speech) | About half the time | Needs 544p or more; slightly weaker sound at 8 steps |
-| [FastH3 checkpoint](#fasth3) | 8 | About half the time, no LoRA | A separate 22 GB checkpoint; distilled for text-to-video |
+| [FastH3 checkpoint](#fasth3) | 8 | About half the time, no LoRA; a quarter more with its VSA | A separate 22 GB checkpoint; distilled for text-to-video |
 | [Community turbo checkpoints](#community-turbo-checkpoints) | 8 | About half the time, no LoRA | Separate checkpoints with their own look |
-| [Sparse Attention Integrated](#sparse-attention-integrated) | any | About 25% on long clips | No gain on short clips |
+| [Sparse Attention Integrated](#sparse-attention-integrated) | any | 15-25% on clips of 5 seconds and more | Set its range for turns and spins |
 | [Fewer frames, smaller size](#fewer-frames-smaller-size) | any | Large | Shorter or softer clip |
 
 ## Turbo LoRAs
@@ -32,7 +32,7 @@ A turbo LoRA is a distillation: it teaches H3 to finish in 8 steps instead of 20
 
 - **Resolution matters.** At 384×576 the turbo clips came out distorted; at 544p and above they were clean. The distortion came from the size, not from the LoRA.
 - **Speech needs more steps.** At 8 steps the voice is weaker and the model may invent text on signs. Use **12 steps** when someone speaks.
-- **Each step is slower with a LoRA,** about 42-50% (6.2 s → 9.3 s per step on the laundromat), because Forge computes LoRA-patched INT8 layers in full precision. The saving comes from the lower step count. Making LoRA steps faster is on the [roadmap](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Roadmap).
+- **A merged LoRA costs nothing per step.** With Forge's default **Diffusion in Low Bits** the steps take as long as without a LoRA (76 s for 8 steps of the laundromat either way). Applied on the fly, see the next section.
 - **Shift:** 6 is what lightx2v recommends for its 768p turbo LoRA, and it worked well with the Comfy-Org LoRA from 544p up. Shift 12 also works.
 - **Long clips:** see [the memory note](#turbo-loras-and-system-ram) below.
 
@@ -54,6 +54,16 @@ Forge's **Diffusion in Low Bits** setting decides how a LoRA is applied to the I
 
 With about 50 GB of RAM, a 15-second clip with the turbo LoRA ran out of memory in the default mode and finished with **Automatic (fp16 LoRA)** (840.8 s, RAM peak 46.3 GiB). For shorter clips the default mode is fine; at 960×544 its sound came out a little louder and clearer. The setting takes effect when the model is loaded again.
 
+On the fly, Forge would rebuild each LoRA-patched INT8 weight in full precision at every step. Since 0.4.0 the extension keeps H3's INT8 layers quantized and adds the LoRA as a small separate term, which halves that cost:
+
+| Drummer clip, 960×544, 124 frames, 8 steps | Sampling |
+| --- | ---: |
+| LoRA merged (Automatic) | 111 s |
+| LoRA on the fly, 0.4.0 | 122 s (+10%) |
+| LoRA on the fly, Forge's own path | 134 s (+21%) |
+
+The console says `on-the-fly LoRA: ... INT8 layers stay quantized` when it applies. DoRA and other LoRA variants keep Forge's own path.
+
 ## FastH3
 
 [FastH3 8-step V2](https://huggingface.co/FastVideo/FastVideo-FastH3-8-Step-V2) is a distilled H3 by FastVideo. It replaces the checkpoint and uses the same text encoder and VAEs.
@@ -63,8 +73,15 @@ With about 50 GB of RAM, a 15-second clip with the turbo LoRA ran out of memory 
 | File | [fastvideo_fasth3_8step_v2_pruned_int8_convrot](https://huggingface.co/FastVideo/FastVideo-FastH3-Comfy/resolve/main/diffusion_models/fastvideo_fasth3_8step_v2_pruned_int8_convrot.safetensors) (22.1 GB), in `models/Stable-diffusion` |
 | Settings | Res Multistep, Simple, **8 steps**, CFG 1, **Shift 10** |
 | Speed | 3.9 s per step at 960×544 with 73 frames: about 31 s of sampling |
+| Its sparse attention | Turn on **Sparse Attention Integrated**: FastH3 then uses the Video Sparse Attention (VSA) it was trained with |
 
-The extension recognizes FastH3 from its tensors and prints its settings in the console when you generate. FastH3 was trained with a sparse attention (VSA) that is not ported yet; it runs with full attention, which is correct but not as fast as it could be. It was distilled for text-to-video; from a picture the regular model is the tested choice.
+The extension recognizes FastH3 from its tensors and prints its settings in the console when you generate. Without Sparse Attention Integrated it runs with full attention, which is correct but slower:
+
+| FastH3, 8 steps | Full attention | VSA |
+| --- | ---: | ---: |
+| Motorcycle, 1024×576, 192 frames | 294.7 s | 218.4 s (-26%) |
+
+Both are clean; the pictures differ, as with any change of attention. Compared with the regular model at 20 steps on a talking close-up, FastH3 came out louder and the regular model a little more natural in its surroundings - both good. It was distilled for text-to-video; from a picture the regular model is the tested choice.
 
 [See the FastH3 clip](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples#fasth3-a-radio-host)
 
@@ -74,14 +91,26 @@ Some community fine-tunes come with the turbo distillation merged in and run at 
 
 ## Sparse Attention Integrated
 
-Forge Neo's **Sparse Attention Integrated** works with H3. It skips part of the attention in the middle of the schedule.
+Forge Neo's **Sparse Attention Integrated** skips the least useful parts of the attention for part of the steps. Since 0.4.0, when it is on, H3 runs its own version of it: every frame still sees the whole prompt, the pictures and the generated soundtrack exactly, so the text is followed and the sound stays intact. Turn it on and set it in its own accordion, as for any model.
 
-| Clip | Without | With |
-| --- | ---: | ---: |
-| Laundromat, 448×672, 158 frames (13.8k tokens) | 173.6 s | 173.7 s |
-| Motorcycle, 1024×576, 192 frames (33k tokens) | 380.6 s | 293.7 s |
+| Clip (regular model, 20 steps unless noted) | Full attention | Default range | Range 0.50 - 1.00 |
+| --- | ---: | ---: | ---: |
+| Skateboarder spinning 180°, 1024×576, 124 frames | 273 s | 200 s | 231 s |
+| Dog running and turning on a beach, same size | 270 s | 202 s (from 0.30) | |
+| Motorcycle, 1024×576, 192 frames, Euler 12 | 380.6 s | 276.7 s | |
+| Laundromat, 448×672, 158 frames | 176.6 s | 151.0 s | |
 
-It only helps long, large clips, where it was 33% faster per step with a similar picture and sound ([compare](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples#sparse-attention-integrated)). Unlike ComfyUI's H3 path it does not keep the text and audio parts of the attention exact; listen to the result before relying on it.
+(Sampling time for the first two, full request time for the others.)
+
+**Choosing the Timestep Range:**
+
+- **Simple motion** - walking, running, talking, a camera moving through a scene: the default **0.15 - 0.85** saves about 25% with an equivalent result.
+- **Turns, spins and flips** - a skater's 180°, a vehicle taking a corner, a dancer spinning: with the default range the subject may "morph" from its back to its front instead of rotating. Set **Timestep Range 0.50 - 1.00** and **Extra Tokens 256**: the first half of the steps, where the motion is decided, stays full, and the clip still saves about 15%. Lowering **Tau** instead did not keep the rotation.
+- **Short or small clips** gain little; under the **Tokens Threshold** (4096 by default) attention stays full anyway.
+
+The result is a different take, not a degraded copy: with the same seed the picture changes as with any change of attention. With **Verbose** on, the console shows which steps ran sparse.
+
+With a FastH3 checkpoint the same switch turns on its [VSA attention](#fasth3).
 
 ## Never OOM Integrated
 

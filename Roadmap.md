@@ -2,7 +2,7 @@
 
 **Work in progress.** This is a working extension, not complete support for every H3 file or ComfyUI workflow. The plans below are not promises or dates.
 
-## Works now (0.3.0)
+## Works now (0.4.0)
 
 Everything here was generated on an NVIDIA A40 (48 GB) with about 50 GB of system RAM.
 
@@ -11,15 +11,14 @@ Everything here was generated on an NVIDIA A40 (48 GB) with about 50 GB of syste
 - **Still image** and **video without sound**
 - The **h3** UI preset, **Frames** in place of Batch Size, Shift on the preset slider
 - **Turbo LoRAs** (Comfy-Org, larryvrh), on the fly or merged
-- **FastH3 8-step V2** with full attention
+- **FastH3 8-step V2**, with full attention or its own sparse attention (VSA)
 - **Community checkpoints** in supported formats (tested: H3 Eros Max beta5 INT8 and W4A8)
 - The Comfy-Org, original MiniMax and Kijai INT8 video VAEs
-- **Live preview** (RGB), **Never OOM Integrated**, **Sparse Attention Integrated**
+- **Live preview**, sharp with **TAESD** (madebyollin's taeh3), **Never OOM Integrated**
+- **Sparse Attention Integrated** with H3's prompt, pictures and soundtrack kept exact, and **FastH3's VSA**
+- The **Audio shift** slider
+- On-the-fly LoRAs that keep the INT8 layers quantized
 - **Safe model switching**: H3 is released before Forge loads another model, so switching does not run out of RAM
-
-## Being checked
-
-- The **taeh3 TAESD preview**: implemented; on the GPU test no preview image was captured yet. The RGB preview works meanwhile.
 
 ## Next: two-stage video ("hires fix" for video)
 
@@ -27,11 +26,8 @@ A quick draft at low resolution, then a 3D latent upscale and a short refinement
 
 ## Speed
 
-- **Turbo and FastH3 presets** (8 steps, Shift 6 or 10), with a warning below 544p
-- **Faster LoRA steps:** today Forge computes LoRA-patched INT8 layers in full precision, about 42-50% slower per step
-- **FastH3's sparse attention (VSA)**, which it was trained with
-- **SageAttention**, and sparse attention that keeps the text and audio parts exact, as ComfyUI does
-- A configurable **audio shift** (fixed at 3 today)
+- **SageAttention**-style INT8 attention: comfy-kitchen ships an `int8_attention` kernel; it has to be checked with H3's INT8 checkpoints first
+- Merged LoRAs already cost nothing per step; on the fly they still cost about 10%
 
 ## Memory and smaller machines
 

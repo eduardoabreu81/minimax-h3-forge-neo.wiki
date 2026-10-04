@@ -46,7 +46,7 @@ With the h3 preset, Forge's **Shift** slider sets H3's video flow shift.
 | Turbo LoRA at 8 steps, from 544p up | 6 |
 | FastH3 8-step checkpoint | 10 |
 
-Outside the h3 preset the Shift slider belongs to the other preset (for example as Distilled CFG) and H3 keeps 12. The audio part has its own shift, fixed at 3 for now.
+Outside the h3 preset the Shift slider belongs to the other preset (for example as Distilled CFG) and H3 keeps 12. The sound has its own shift, the **Audio shift** slider in the H3 panel (below).
 
 ## CFG and the negative prompt
 
@@ -60,6 +60,7 @@ The panel shows up below the generation settings when an H3 checkpoint is select
 | --- | --- |
 | **Output** (txt2img) | **Video** writes an MP4. **Still image** returns a single picture, the first frame of a short 5-frame generation, as a PNG. |
 | **Include generated audio** | On: the MP4 has stereo sound. Off: the MP4 has no audio track. H3 always computes picture and sound together, so turning it off does not make generation faster. |
+| **Audio shift** | The flow shift of the sound, 3 by default (as in ComfyUI). Other values give another take of the same sound: at 6 the same line was delivered with a different rhythm, with a pause after the first words, and a little louder. Neither is better; try both. Values other than 3 are saved in the infotext. |
 | Status line | Tells you what is missing (for example a VAE) or what the current mode does. |
 | **Components** | The checkpoint, text encoder and VAEs the extension recognized, with their quantization. |
 | Keyframe note | A reminder of how [first and last frame](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/First-and-Last-Frame) work. |
@@ -73,7 +74,9 @@ The seed works as usual: the same seed, prompt and settings give the same video 
 Forge's live preview works with H3 and shows the **middle frame** of the clip while it is generated.
 
 - **RGB** (Forge's default) shows a small, rough color preview at the latent size. It costs nothing.
-- **TAESD** uses Kijai's [taeh3](https://huggingface.co/Kijai/MiniMax-H3-TAE) preview decoder, downloaded automatically to `models/VAE-taesd` the first time. It is new and still being checked; if it cannot be used, the extension falls back to the RGB preview and says so in the console.
+- **TAESD** uses madebyollin's [taeh3](https://github.com/madebyollin/taehv) video preview decoder, downloaded automatically (22 MB) to `models/VAE-taesd` the first time. It shows the middle frame at full size and is already clear about halfway through the steps. If it cannot be used, the extension falls back to the RGB preview and says so in the console. Kijai's earlier taeh3 file still works if it is the one in that folder.
+
+![TAESD against RGB live preview](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/live-preview.jpg)
 
 Set it with **Live Preview Method** in Forge's settings, under the live preview options.
 
@@ -105,6 +108,10 @@ H3 reads plain natural language through a large vision-language text encoder, an
 **Dialogue in quotes.** Write who speaks and the exact line: `turns to someone off camera and says with a smile: "This needs a little more salt."` Keep lines short; a 3-second clip holds one short sentence. Speech is where steps matter most: use 20 steps, or at least 12 with a turbo LoRA.
 
 **Say what to avoid in the prompt itself.** At CFG 1 the negative prompt is not used. Ending with "No music, no subtitles." or "No dialogue, subtitles, text overlays or music." works well.
+
+**Give background sounds a moment.** A sound mentioned in passing ("a train arriving in the background") may be left out. Give it a time and some weight - "At 3 seconds a subway train pulls into the station behind him with a loud, long screech of brakes" - and it is there. Background sounds also need steps: with a turbo LoRA at 8 steps the train was missing, at 20 steps it came.
+
+**Describe music like a producer.** Genre, tempo, instruments and where it sits in the mix: "a K-pop trap beat at 160 BPM with a heavy, booming 808 bass and crisp hi-hats, mixed just below the voices".
 
 **Order events in time.** H3 follows a sequence: "the machine bursts open, water and clothes gush out, then fish, then a dog swimming, and finally a seal". For longer clips, give timings ("0-3 seconds: ...", "At 00:04.500, ...") and leave time for the last event.
 
