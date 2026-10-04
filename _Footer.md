@@ -1,4 +1,4 @@
-**Work in progress · Preview 0.1.2** — T2V with generated audio is verified on the documented A40/INT8 setup. Other modes and model variants remain under validation. [Installation README](https://github.com/eduardoabreu81/minimax-h3-forge-neo) · [Validation evidence](https://github.com/eduardoabreu81/minimax-h3-forge-neo/blob/main/VALIDATION.md)
+**Work in progress · Version 0.2.0** - T2V with generated audio is verified on the documented A40/INT8 setup; first and last frame awaits its GPU check. [Installation README](https://github.com/eduardoabreu81/minimax-h3-forge-neo) · [Validation evidence](https://github.com/eduardoabreu81/minimax-h3-forge-neo/blob/main/VALIDATION.md)
 
 <div align="center">
 

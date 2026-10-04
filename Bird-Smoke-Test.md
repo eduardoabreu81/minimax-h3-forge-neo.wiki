@@ -2,6 +2,8 @@
 
 This is the **original, untrimmed first test clip** from the working Forge Neo integration. It confirms the initial text-to-video and audio export path with a deliberately short request.
 
+It was made with **version 0.1.2** and its DiffSynth runtime. Version 0.2.0 runs the same prompt and settings in 53.5 seconds instead of 312.3, with a different picture, since the noise now comes from Forge's RNG.
+
 [![The bird test preview](https://raw.githubusercontent.com/eduardoabreu81/minimax-h3-forge-neo/main/.github/images/bird-smoke-test.jpg)](https://github.com/eduardoabreu81/minimax-h3-forge-neo/blob/main/.github/media/bird-smoke-test.mp4)
 
 **[Watch or download the MP4 with sound](https://github.com/eduardoabreu81/minimax-h3-forge-neo/blob/main/.github/media/bird-smoke-test.mp4)**

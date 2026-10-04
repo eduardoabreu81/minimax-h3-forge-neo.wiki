@@ -1,6 +1,21 @@
 # Examples and benchmarks
 
-These three videos were generated **inside Forge Neo with audio**, using extension 0.1.2 and the standard INT8 H3 components. The requests used Forge's actual Generate callback. No ComfyUI server or standalone generation service was used.
+These three videos were generated **inside Forge Neo with audio** with extension 0.1.2 and the standard INT8 H3 components, through Forge's actual Generate callback. Version 0.2.0 runs the same prompts on Forge Neo's own backend, much faster; its times are in the first table below.
+
+## Native backend times (0.2.0)
+
+Measured on **2026-10-03** on **one NVIDIA A40 (48 GB) with 50 GB of system RAM**, model loading included, with the Comfy-Org INT8 model and text encoder and the Comfy-Org VAEs. 24 FPS, stereo audio, CFG 1.
+
+| Clip | Size and frames | Settings | 0.2.0 | 0.1.2 |
+| --- | --- | --- | ---: | ---: |
+| Bird | 640×384, 22 frames | Euler, 20 steps | 53.5 s | 312.3 s |
+| Laundromat | 448×672, 158 frames | Euler, 32 steps | 244.8 s | 903.2 s |
+| Laundromat | 448×672, 158 frames | Res Multistep, 20 steps | 196.9 s | |
+| Laundromat | 448×672, 158 frames | Turbo LoRA, Res Multistep, 8 steps | 108.0 s | |
+| Neon alley | 576×1024, 362 frames | Res Multistep, 20 steps | 1628.1 s (27 min) | 4772.2 s (Euler, 32 steps) |
+| Neon alley | 576×1024, 362 frames | Turbo LoRA, Res Multistep, 12 steps | 1073.2 s (18 min) | |
+
+Noise now comes from Forge's RNG, so the pictures differ from the 0.1.2 clips below with the same seeds. The 20-step neon clip kept the story; the 12-step turbo one came out grainy and lost part of it. More measurements, including Never OOM and Sparse Attention, are in the [validation records](https://github.com/eduardoabreu81/minimax-h3-forge-neo/blob/main/VALIDATION.md).
 
 ## Bird: the first audio smoke test
 
@@ -32,7 +47,7 @@ A washing machine bursts open, releasing a torrent of water, clothes, fish, a sw
 
 [Prompt, settings and full benchmark](https://github.com/eduardoabreu81/minimax-h3-forge-neo/blob/main/docs/LAUNDROMAT_6S_BENCHMARK.md)
 
-## Measured generation times
+## Measured generation times (0.1.2)
 
 All runs used **one NVIDIA A40, 48 GB advertised VRAM**, with **50 GB allocated system RAM**, 24 FPS, Euler, Simple, CFG 1, Economical memory usage and generated stereo audio. Tests took place on **2026-10-02**.
 
@@ -50,6 +65,6 @@ These are individual observations, not speed guarantees. Cache conditions were n
 
 The native and delivered MP4 files fully decode and contain nonzero stereo audio. Resolutions, frame counts, durations and file hashes were recorded. Decoding does not establish perfect prompt fidelity, motion quality or audiovisual synchronization; formal full-playback assessment remains pending.
 
-The tested setup used **Torch 2.8.0 with CUDA 12.8**, the standard **FL2VA INT8 ConvRot diffusion model and text encoder**, and the **original MiniMax video/audio VAEs**. Other quantizations, model families and smaller GPUs need their own tests.
+The 0.1.2 setup used **Torch 2.8.0 with CUDA 12.8**, the standard **FL2VA INT8 ConvRot diffusion model and text encoder**, and the **original MiniMax video/audio VAEs**. Other quantizations, model families and smaller GPUs need their own tests.
 
 Detailed [environment, model hashes and measurement method](https://github.com/eduardoabreu81/minimax-h3-forge-neo/blob/main/docs/BENCHMARKS.md) and [validation records](https://github.com/eduardoabreu81/minimax-h3-forge-neo/blob/main/VALIDATION.md) are in the repository.
