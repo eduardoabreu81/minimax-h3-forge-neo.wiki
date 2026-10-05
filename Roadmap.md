@@ -2,9 +2,9 @@
 
 **Work in progress.** This is a working extension, not complete support for every H3 file or ComfyUI workflow. The plans below are not promises or dates.
 
-## Works now (0.4.0)
+## Works now (0.5.0)
 
-Everything here was generated on an NVIDIA A40 (48 GB) with about 50 GB of system RAM.
+Everything here was generated on an NVIDIA A40 (48 GB) with about 50 GB of system RAM; 0.5.0 was also tested on an RTX 4090 (24 GB).
 
 - **Text to video with sound**, up to 15 seconds, on Forge Neo's own loader, samplers and memory management
 - **First and last frame**: img2img picture as the first frame, ImageStitch Integrated picture as the last, or both
@@ -19,8 +19,17 @@ Everything here was generated on an NVIDIA A40 (48 GB) with about 50 GB of syste
 - The **Audio shift** slider
 - On-the-fly LoRAs that keep the INT8 layers quantized
 - **Safe model switching**: H3 is released before Forge loads another model, so switching does not run out of RAM
+- **24 GB cards** with Forge's own offloading (RTX 4090, 10-second clips up to 960×544)
+- **Smaller files**: Kijai's W4A8 checkpoint, Merserk's INT4 text encoder, tsolful's mixed INT4/INT8 checkpoint, and **GGUF checkpoints** from Q2_K to Q8_0
 
-## Next: two-stage video ("hires fix" for video)
+## Next: control and references
+
+With text, first frame and first/last frame done, the next phase is about steering the video:
+
+- **Pose, depth and edge control** with [MiniMax-H3-Fun-Controlnet-Union](https://huggingface.co/alibaba-pai/MiniMax-H3-Fun-Controlnet-Union) (Canny, Depth, HED, MLSD, Pose and video inpainting in one control branch)
+- **Ref2VA**, H3's reference mode: up to 9 pictures, 3 video clips and 3 audio clips as references, numbered as the model expects
+
+## Later: two-stage video ("hires fix" for video)
 
 A quick draft at low resolution, then a 3D latent upscale and a short refinement (about 6 steps at denoise 0.4), as some ComfyUI workflows do. It gives a fast preview of the motion before spending time on the full size. It needs its own version of Forge's hires pass for H3's packed video+audio latent.
 
@@ -31,7 +40,7 @@ A quick draft at low resolution, then a 3D latent upscale and a short refinement
 
 ## Memory and smaller machines
 
-Forge loads the checkpoint, text encoder and VAEs together, about 50 GiB. Loading the text encoder only while the prompt is encoded would cut the RAM needed during generation by about half, which is the way to 32 GB machines. After that: 24 GB cards with Never OOM, then smaller ones. Each step needs measurements first.
+Forge loads the checkpoint, text encoder and VAEs together: about 50 GiB with the INT8 set, about 31 GiB with the smaller set that runs on 24 GB cards. Loading the text encoder only while the prompt is encoded would cut the RAM needed during generation further, which is the way to 32 GB machines. Cards under 24 GB (16 and 12 GB, with GGUF checkpoints and Never OOM) come next. Each step needs measurements first.
 
 A separate extension that releases replaced models early for **any** large model (Wan 2.2, Flux, Qwen-Image), not just H3, is also planned.
 
@@ -39,8 +48,9 @@ A separate extension that releases replaced models early for **any** large model
 
 Each needs its own check before it is listed as working:
 
-- The **NVFP4 AWQ text encoder** (refused today: prompts come out wrong in Forge) and community INT4 text encoders
-- The **full INT8 checkpoint** (needs more RAM) and **GGUF** files
+- The **NVFP4 AWQ text encoder** (refused today: prompts come out wrong in Forge)
+- **GGUF text encoders**, which need Qwen3-VL's separate vision file for first and last frame
+- The **full INT8 checkpoint** (needs more RAM)
 - INT8 repacks of LoRAs
 
 ## More creative controls

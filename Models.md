@@ -29,6 +29,20 @@ The tested starting point, from [Comfy-Org/MiniMax-H3](https://huggingface.co/Co
 
 The text encoder includes the vision weights that [first and last frame](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/First-and-Last-Frame) use.
 
+### Smaller set for 24 GB cards
+
+Swap the checkpoint and the text encoder; the VAEs stay the same. Tested on an RTX 4090 and an A40 on 5 October 2026.
+
+| Part | File | Size |
+| --- | --- | ---: |
+| Checkpoint | [minimax_h3_fl2va_pruned_w4a8_mixed](https://huggingface.co/Kijai/MiniMax-H3-experimental/blob/main/minimax_h3_fl2va_pruned_w4a8_mixed.safetensors) (Kijai) | 11.7 GiB |
+| Text encoder | [qwen3vl_32b_minimax_h3_int4_convrot](https://huggingface.co/Merserk/MiniMax-H3-INT4-ConvRot/blob/main/qwen3vl_32b_minimax_h3_int4_convrot.safetensors) (Merserk) | 13.9 GiB |
+
+- The **W4A8 checkpoint** stores 4-bit weights and computes with 8-bit activations. Its clips are as good as the INT8 checkpoint's; with the same seed they differ more than any other swap, because the checkpoint decides the picture.
+- The **INT4 text encoder** gives almost the same clips as the INT8 one: same framing, same action. One cartoon with a chain of four actions (a cat ends up wearing a flower pot as a hat) went wrong with the INT8 checkpoint and the INT4 text encoder - a second pot appeared - and right with the W4A8 checkpoint and the same text encoder.
+- On the RTX 4090 this pair used about **35 GB of system RAM** and ran **about 20% faster** than the INT8 checkpoint, which does not fit in 24 GB with the rest. See [Performance and Memory](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Performance-and-Memory#rtx-4090-24-gb).
+- The same text encoder is also on Civitai (model 2830162, `minimaxH3INT4Convrot_qwen3vl32bInt4`): it is the same file.
+
 ## Checkpoints
 
 | File | Size | Status |
@@ -38,9 +52,13 @@ The text encoder includes the vision weights that [first and last frame](https:/
 | `minimax_h3_fl2va_pruned_fp8_scaled` (Comfy-Org) | 19.5 GiB | Works. Slower on the A40 (99.6 s), which has no FP8 tensor cores; may do better on newer cards. |
 | `minimax_h3_fl2va_int8_convrot`, full, not pruned (Comfy-Org) | 31.7 GiB | Recognized, not generated with: it needs more system RAM than the test machine had. |
 | [`fastvideo_fasth3_8step_v2_pruned_int8_convrot`](https://huggingface.co/FastVideo/FastVideo-FastH3-Comfy/resolve/main/diffusion_models/fastvideo_fasth3_8step_v2_pruned_int8_convrot.safetensors) (FastVideo) | 22.1 GB | **Works** at 8 steps, Shift 10. See [FastH3](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Options#fasth3). |
+| [`minimax_h3_fl2va_pruned_w4a8_mixed`](https://huggingface.co/Kijai/MiniMax-H3-experimental/blob/main/minimax_h3_fl2va_pruned_w4a8_mixed.safetensors) (Kijai) | 11.7 GiB | **Works.** Recommended for 24 GB cards: same quality as INT8, same speed on the A40, faster on the RTX 4090. |
+| [`minimax_h3_fl2va_pruned_INT4BQ`](https://huggingface.co/tsolful/Minimax_H3_INT4MixedConvRot/blob/main/minimax_h3_fl2va_pruned_INT4BQ.safetensors) (tsolful, INT4 and INT8 layers) | 14.8 GiB | **Works**, acceptable. Pictures and sound are fine, but it follows the actions less precisely: a skater rode toward the camera instead of being tracked, Holi powder was not thrown up. W4A8 is smaller and better. |
+| [`minimax_h3_fl2va_pruned_int4_convrot`](https://huggingface.co/Merserk/MiniMax-H3-INT4-ConvRot) (Merserk; also Civitai model 2830162) | 10.6 GiB | **Loads, not recommended.** About 25% faster per step, but the quality breaks down: the bird of the first test vanished from the clip. Its INT4 *text encoder* is good. |
+| [`minimax_h3_fl2va_pruned-Q4_K.gguf`](https://huggingface.co/unsloth/MiniMax-H3-GGUF/blob/main/minimax_h3_fl2va_pruned-Q4_K.gguf) (unsloth) | 10.6 GiB | **Works.** The slowest format (Forge dequantizes it at every step), with the RAM of the W4A8 set. Other GGUF builds from Q2_K to Q8_0 load the same way. |
+| GGUF IQ1/IQ2/IQ3/IQ4 builds | | **Refused:** Forge Neo cannot dequantize these types. |
 | H3 Eros Max beta5, INT8 and W4A8 (Civitai) | 13 GiB (W4A8) | **Works.** See [community checkpoints](#community-checkpoints). |
 | `minimax_h3_ref2va_*` (reference-to-video) | | **Refused:** the Ref2VA mode is not supported yet. Its tensors are identical to FL2VA, so the name is how it is told apart. |
-| GGUF files | | **Not supported** yet. |
 
 "Pruned" checkpoints store the per-block modulation layers in a compact shared form; they are smaller and need less RAM than the full ones. The extension reads both forms.
 
@@ -49,9 +67,11 @@ The text encoder includes the vision weights that [first and last frame](https:/
 | File | Size | Status |
 | --- | ---: | --- |
 | `qwen3vl_32b_minimax_h3_int8_convrot` (Comfy-Org) | 25.3 GiB | **Recommended.** Used for every example. |
+| [`qwen3vl_32b_minimax_h3_int4_convrot`](https://huggingface.co/Merserk/MiniMax-H3-INT4-ConvRot/blob/main/qwen3vl_32b_minimax_h3_int4_convrot.safetensors) (Merserk) | 13.9 GiB | **Works.** Almost the same clips as the INT8 text encoder, about 11 GiB smaller. Recommended for 24 GB cards. |
 | `qwen3vl_32b_minimax_h3_nvfp4_awq` (Comfy-Org) | | **Refused:** Forge Neo loads it without a warning, but its prompts come out wrong (a bird prompt gave a dog). |
+| GGUF text encoders | | **Refused:** llama.cpp keeps Qwen3-VL's vision part in a separate file, which first and last frame need. |
 
-The text encoder is the largest file, and Forge keeps it in system RAM with the checkpoint. Loading it only while the prompt is encoded is on the [roadmap](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Roadmap).
+The text encoder only runs while the prompt is encoded, so its precision does not change the speed of a clip; it changes the system RAM. Forge keeps it in RAM with the checkpoint. Loading it only while the prompt is encoded is on the [roadmap](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Roadmap).
 
 ## VAEs
 

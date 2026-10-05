@@ -101,7 +101,19 @@ A two-stage "hires fix" for video (a quick low-resolution pass, then a latent up
 
 ## Writing prompts for H3
 
-H3 reads plain natural language through a large vision-language text encoder, and it was trained on long, detailed descriptions. There is no special syntax and no template to add.
+H3 reads plain natural language through a large vision-language text encoder, and it was trained on long, detailed descriptions. Plain prose works, and every tip below applies to it.
+
+**MiniMax's own format.** MiniMax publishes the layout H3 was trained with in its [prompt guide](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md): three fields - `integrated_multimodal_description` (picture, actions, camera and dialogue along the timeline), `overall_soundscape` (ambient and action sounds) and `non_diegetic_music` (background music, or `N/A`) - with each speaker given an ID and each spoken line in `<d>[Language] ...</d>`. The extension passes it to the model unchanged. The RTX 4090 tests used it, for example:
+
+```text
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, a medium shot frames two Brazilian women in their thirties at a small table in a busy boteco in Rio de Janeiro at night [...] The woman with curly hair in a red and black Flamengo shirt, with a warm, lively voice (S1), leans forward laughing and says: <d>[Portuguese] Não acredito que você ainda torce pro Fluminense!</d> The camera pushes in with small amplitude at slow speed as the woman with straight black hair in a maroon, green and white Fluminense shirt, with a low, teasing voice (S2), raises her glass with a smirk and answers: <d>[Portuguese] Pelo menos o meu time sabe jogar bola.</d> Both burst out laughing and clink their glasses.
+
+overall_soundscape: Crowd chatter and clinking glasses fill the bar while the football commentary from the TV plays underneath. The two women laugh loudly and their glasses clink together at the end.
+
+non_diegetic_music: N/A
+```
+
+**Describe every person.** A detail given to one person may be copied to the others: when only the first woman's Flamengo shirt was described, both came out in Flamengo shirts. Give each one their own clothes and hair.
 
 **Describe the sound.** H3 generates sound from the prompt. Name what we should hear: "the knife on the board, the pan sizzling and the extractor fan humming". Say whether there is music, and of what kind, or write "No music".
 

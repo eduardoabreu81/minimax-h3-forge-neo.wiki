@@ -1,6 +1,6 @@
 # Performance and memory
 
-Everything here was measured on **one NVIDIA A40 (48 GB VRAM)** with **about 50 GB of system RAM** (a 46.6 GiB container limit) on RunPod, between 3 and 4 October 2026. Forge Neo `97b26fb` (`neo-2.29.2`), Python 3.13, Torch 2.13 with CUDA 13.0, comfy-kitchen 0.2.36, PyTorch SDPA attention. These are individual measurements, not guarantees: other GPUs, drives and settings will differ.
+Unless a section says otherwise, everything here was measured on **one NVIDIA A40 (48 GB VRAM)** with **about 50 GB of system RAM** (a 46.6 GiB container limit) on RunPod, between 3 and 4 October 2026. The [RTX 4090](#rtx-4090-24-gb) and [4-bit format](#4-bit-formats-on-the-a40) sections are from 5 October 2026. Forge Neo `97b26fb` (`neo-2.29.2`), Python 3.13, Torch 2.13 with CUDA 13.0, comfy-kitchen 0.2.36, PyTorch SDPA attention. These are individual measurements, not guarantees: other GPUs, drives and settings will differ.
 
 ## Generation times
 
@@ -80,6 +80,39 @@ Measured on 2026-10-04 on a different A40 host from the tables above; a bird and
 
 The first load reads about 50 GiB from disk. On a fresh machine the bird took 91.6 s the first time and 27.8 s right after, so most of a short clip's first run is loading.
 
+## RTX 4090 (24 GB)
+
+One RTX 4090 with 86 GB of system RAM on RunPod, 5 October 2026, Forge Neo `97b26fb`, extension 0.5.0. h3 preset (Res Multistep, Simple, 20 steps, CFG 1, Shift 12), prompts written in [MiniMax's format](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md). Three scenes: a puppy chasing bubbles (640×384, 124 frames, 5 s), two friends talking in a bar in Portuguese (576×768, 243 frames, 10 s) and a drone shot over a village festival with fireworks (960×544, 243 frames, 10 s).
+
+| Checkpoint + text encoder | Files | Puppy | Bar | Festival | Peak RAM | Peak VRAM |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| W4A8 (Kijai) + INT4 | ~33 GB | 84 s (2.7 s/step) | 334 s (14.5) | 427 s (19.0) | 35 GB | 21 GB |
+| INT8 + INT4 | ~42 GB | 120 s (3.1) | 419 s (18.0) | 525 s (23.0) | 67 GB | 21 GB |
+| INT8 + INT8 | ~54 GB | 116 s (3.0) | 408 s (17.7) | 524 s (23.1) | 80 GB | 21 GB |
+| GGUF Q4_K (unsloth) + INT4 | ~32 GB | 121 s (4.5) | 443 s (20.1) | 558 s (25.3) | 36 GB | 22 GB |
+
+- **No clip ran out of VRAM** and Never OOM was not needed: Forge keeps about 21 GB on the card and moves the rest of the checkpoint in and out of system RAM.
+- **W4A8 is the fastest on 24 GB**: about 20% faster than INT8, which does not fit on the card with everything else. On the A40, where everything fits, the two run at the same speed.
+- **GGUF is the slowest**: Forge dequantizes the Q4_K weights at every step.
+- **The text encoder's precision does not change the speed** (it only runs for the prompt) but changes the system RAM by about 13 GB.
+- Peak RAM is the Forge process's resident memory, which also counts model pages the system could give back; it is an upper bound. The INT8 set peaked at 46 GiB on the A40 with a 46.6 GiB limit, so a machine with less RAM than these peaks may still work - but plan for them.
+- The first GGUF clip after loading the model ran out of VRAM once (by 119 MiB); the same clip ran normally right after.
+
+## 4-bit formats on the A40
+
+Same A40 as above, 5 October 2026, h3 preset, six prompts (speech, a close-up portrait, a skateboard trick, Holi colors, a neon alley at night, a 2D cartoon), 124 frames, same seed per prompt.
+
+| Checkpoint + text encoder | Time per step, 640×384 | Time per step, 576×768 | Quality |
+| --- | ---: | ---: | --- |
+| INT8 + INT8 (reference) | 4.30 s | 9.0 s | reference |
+| W4A8 (Kijai) + INT8 | 4.25 s | 9.1 s | as good as INT8 |
+| INT4 mixed INT4BQ (tsolful) + INT8 | 4.30 s | 9.1 s | acceptable, follows the actions less precisely |
+| INT8 + INT4 (Merserk) | 4.2 s | 9.0 s | almost the same clips as INT8 |
+| W4A8 + INT4 | 4.2 s | 9.0 s | as good as INT8 |
+| INT4 (Merserk), bird test | 1.73 s (INT8: 2.34 s) | | broken: the bird vanished |
+
+On the A40 the 4-bit formats save disk and RAM, not time.
+
 ## System RAM
 
 Forge loads the checkpoint, the text encoder and both VAEs together:
@@ -104,7 +137,8 @@ On the test machine (46.6 GiB limit):
 
 - On the A40 the whole checkpoint stays in VRAM between generations.
 - **Never OOM Integrated** with the UNet always offloaded ran the 6-second laundromat clip in **about 22 GB** of VRAM, 12% slower (220.2 s against 196.9 s), and also worked with first and last frame.
-- 24 GB and smaller cards have not been tested. Never OOM is the first thing to try there.
+- On a **24 GB RTX 4090** Forge's own offloading was enough for 10-second clips up to 960×544 with every tested format, without Never OOM ([measurements](#rtx-4090-24-gb)).
+- Cards under 24 GB have not been tested. Never OOM and the smaller files are the first things to try there.
 
 ## How the times were measured
 

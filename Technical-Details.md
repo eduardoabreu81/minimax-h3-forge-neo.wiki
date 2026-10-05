@@ -1,6 +1,6 @@
 # Technical details
 
-How version 0.4.0 runs MiniMax H3 inside Forge Neo. For everyday use, see [Getting Started](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Getting-Started).
+How version 0.5.0 runs MiniMax H3 inside Forge Neo. For everyday use, see [Getting Started](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Getting-Started).
 
 ## Overview
 
@@ -58,7 +58,9 @@ H3 samples the sound on its own flow schedule, derived from the video one with i
 
 ## Memory handling
 
-- Forge loads all four files together, about 50 GiB with the INT8 set.
+- Forge loads all four files together, about 50 GiB with the INT8 set and about 31 GiB with the W4A8 checkpoint and the INT4 text encoder.
+- **Model discovery** reads only file headers: the safetensors JSON header, or the GGUF tensor table. Quantized safetensors files name their per-layer format in `_quantization_metadata` or in small `comfy_quant` JSON tensors; those few bytes are the only tensor data read before Forge loads a file, and give the format shown in the Components list.
+- **GGUF checkpoints** go through Forge Neo's own GGUF loader (the tensor names match the safetensors ones). The layers H3 keeps in fp32 are unwrapped from Forge's GGUF parameter type before they are restored.
 - **Switching models:** Forge moves the outgoing model from VRAM to system RAM before dropping it. With H3 that copy alone could exhaust RAM, so the extension releases a replaced H3 model before Forge loads the next one. Measured: a 12.4 GiB peak instead of 46.3 GiB, 7.9 s, and an identical result when switching back.
 - **Settings that force a reload** while H3 is loaded make Forge reload H3 from disk instead of moving it to RAM.
 - **LoRAs:** in Forge's default mode a LoRA is merged into the INT8 weights, which costs nothing per step. In **Automatic (fp16 LoRA)** mode it is applied on the fly, with no second copy of the weights; Forge would then rebuild each patched weight in full precision at every step. For one DiT forward the extension sets plain LoRA patches aside, lets the layer run its INT8 kernel and adds strength × alpha × up(down(x)); Forge's own state is restored afterwards. This halves the cost of the on-the-fly mode. DoRA and other variants keep Forge's path.
@@ -71,7 +73,7 @@ At startup, before hooking anything, the extension checks that the running Forge
 
 | | |
 | --- | --- |
-| GPU tests | NVIDIA A40 48 GB, about 50 GB RAM, RunPod |
+| GPU tests | NVIDIA A40 48 GB with about 50 GB RAM; RTX 4090 24 GB with 86 GB RAM; RunPod |
 | Forge Neo | `97b26fb` (`neo-2.29.2`) |
 | Python / Torch | 3.13 / 2.13 with CUDA 13.0 |
 | comfy-kitchen | 0.2.36, CUDA backend |

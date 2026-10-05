@@ -1,10 +1,10 @@
 # Examples
 
-Every clip on this page was generated **inside Forge Neo** by this extension (native backend, versions 0.3.0 and 0.4.0), with picture and sound made together. Nothing was upscaled, retimed or edited afterwards: these are the MP4 files exactly as Forge saved them.
+Every clip on this page was generated **inside Forge Neo** by this extension (native backend, versions 0.3.0 to 0.5.0), with picture and sound made together. Nothing was upscaled, retimed or edited afterwards: these are the MP4 files exactly as Forge saved them.
 
 Click a preview to download the **MP4 with sound**. The previews are silent GIFs at a lower frame rate; the sound is a big part of these clips, so listen to the MP4.
 
-**Common setup:** one NVIDIA A40 (48 GB) with about 50 GB of system RAM on RunPod, Forge Neo `neo-2.29.2`, 24 FPS, CFG 1, Simple schedule, seed fixed. Unless a clip says otherwise, the model set is the standard one from [Getting Started](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Getting-Started#download-the-model-files): the Comfy-Org pruned INT8 checkpoint, the INT8 text encoder, the fp16 video VAE and the fp32 audio VAE. Times are the full request, as measured through Forge's API; when the model was not loaded yet, loading is included. A dash means the time was not recorded.
+**Common setup:** unless a section says otherwise, one NVIDIA A40 (48 GB) with about 50 GB of system RAM on RunPod, Forge Neo `neo-2.29.2`, 24 FPS, CFG 1, Simple schedule, seed fixed. Unless a clip says otherwise, the model set is the standard one from [Getting Started](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Getting-Started#download-the-model-files): the Comfy-Org pruned INT8 checkpoint, the INT8 text encoder, the fp16 video VAE and the fp32 audio VAE. Times are the full request, as measured through Forge's API; when the model was not loaded yet, loading is included. A dash means the time was not recorded.
 
 ## Contents
 
@@ -15,6 +15,7 @@ Click a preview to download the **MP4 with sound**. The previews are silent GIFs
 - [Feature checks](#feature-checks)
 - [Community checkpoint: H3 Eros Max](#community-checkpoint-h3-eros-max)
 - [More from the author](#more-from-the-author)
+- [On a 24 GB card (RTX 4090)](#on-a-24-gb-card-rtx-4090)
 - [All clips at a glance](#all-clips-at-a-glance)
 
 ---
@@ -420,6 +421,61 @@ No slow motion. No camera cuts. One continuous shot.
 
 ---
 
+## On a 24 GB card (RTX 4090)
+
+Made with the [smaller set for 24 GB cards](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Models#smaller-set-for-24-gb-cards) - Kijai's W4A8 checkpoint and the INT4 text encoder - on one RTX 4090 with version 0.5.0, h3 preset (Res Multistep, Simple, 20 steps, CFG 1, Shift 12), no Never OOM. The prompts follow [MiniMax's prompt format](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md). The same scenes with other files are compared in [Performance and Memory](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Performance-and-Memory#rtx-4090-24-gb).
+
+### Puppy and soap bubbles
+
+[![A golden retriever puppy chases soap bubbles in a backyard](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/rtx4090-puppy.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/rtx4090-puppy.mp4)
+
+| Model | Size | Frames | Sampler | Steps | Shift | Seed | Time |
+| --- | --- | ---: | --- | ---: | ---: | ---: | ---: |
+| W4A8 + INT4 text encoder | 640×384 | 124 (5.17 s) | Res Multistep | 20 | 12 | 101 | 84.3 s |
+
+<details>
+<summary>Prompt</summary>
+
+```text
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, a low tracking shot at a puppy's height frames a golden retriever puppy on a sunny backyard lawn as soap bubbles drift past. The camera tracks the puppy at fast speed as it leaps, snaps at the bubbles and spins around, while two children in the background blow more bubbles and laugh.\n\noverall_soundscape: The children laugh and the puppy barks excitedly over a light breeze and birdsong. Its paws thump and rustle across the grass.\n\nnon_diegetic_music: N/A
+```
+
+</details>
+
+### Two friends in a boteco, in Portuguese
+
+[![Two friends in Flamengo and Fluminense shirts laugh and clink beer glasses in a Rio bar](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/rtx4090-boteco.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/rtx4090-boteco.mp4)
+
+| Model | Size | Frames | Sampler | Steps | Shift | Seed | Time |
+| --- | --- | ---: | --- | ---: | ---: | ---: | ---: |
+| W4A8 + INT4 text encoder | 576×768 | 243 (10.13 s) | Res Multistep | 20 | 12 | 202 | 363.5 s |
+
+<details>
+<summary>Prompt</summary>
+
+```text
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, a medium shot frames two Brazilian women in their thirties at a small table in a busy boteco in Rio de Janeiro at night, cold beer glasses between them and a football match playing on a TV behind them. The woman with curly hair in a red and black Flamengo shirt, with a warm, lively voice (S1), leans forward laughing and says: <d>[Portuguese] Não acredito que você ainda torce pro Fluminense!</d> The camera pushes in with small amplitude at slow speed as the woman with straight black hair in a maroon, green and white Fluminense shirt, with a low, teasing voice (S2), raises her glass with a smirk and answers: <d>[Portuguese] Pelo menos o meu time sabe jogar bola.</d> Both burst out laughing and clink their glasses.\n\noverall_soundscape: Crowd chatter and clinking glasses fill the bar while the football commentary from the TV plays underneath. The two women laugh loudly and their glasses clink together at the end.\n\nnon_diegetic_music: N/A
+```
+
+</details>
+
+### Village festival from a drone
+
+[![A drone glides over a fishing village festival as fireworks burst over the sea](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/rtx4090-festival.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/rtx4090-festival.mp4)
+
+| Model | Size | Frames | Sampler | Steps | Shift | Seed | Time |
+| --- | --- | ---: | --- | ---: | ---: | ---: | ---: |
+| W4A8 + INT4 text encoder | 960×544 | 243 (10.13 s) | Res Multistep | 20 | 12 | 303 | 427.1 s |
+
+<details>
+<summary>Prompt</summary>
+
+```text
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, an aerial drone shot glides slowly over a small coastal fishing village during a festival at dusk, colorful boats rocking in the harbor and strings of lights over the narrow streets. The camera trucks right with large amplitude at slow speed, revealing a crowd dancing in the main square while a brass band plays festive music on a small stage. Fireworks then burst over the sea in red, gold and green, reflected in the dark water, as the camera tilts up with small amplitude.\n\noverall_soundscape: The crowd cheers and chatters in the square, waves lap against the moored boats, and fireworks boom and crackle over the sea.\n\nnon_diegetic_music: N/A
+```
+
+</details>
+
 ## All clips at a glance
 
 | Clip | Model | Size | Frames | Steps | Time |
@@ -440,6 +496,9 @@ No slow motion. No camera cuts. One continuous shot.
 | [Bird](#first-test-a-bird) | Standard | 640×384 | 22 | 20 | 53.5 s |
 | [Eros Max, four scenes](#community-checkpoint-h3-eros-max) | Eros Max INT8 | 1152×768 | 73 | 8 | about 140 s each |
 | [Eros Max, bus stop](#bus-stop-with-eros-max) | Eros Max INT8 | 576×1024 | 362 | 8 | 777 s |
+| [Puppy, RTX 4090](#puppy-and-soap-bubbles) | W4A8 + INT4 text encoder | 640×384 | 124 | 20 | 84.3 s |
+| [Boteco, RTX 4090](#two-friends-in-a-boteco-in-portuguese) | W4A8 + INT4 text encoder | 576×768 | 243 | 20 | 363.5 s |
+| [Festival, RTX 4090](#village-festival-from-a-drone) | W4A8 + INT4 text encoder | 960×544 | 243 | 20 | 427.1 s |
 
 More measurements, including memory, are in [Performance and Memory](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Performance-and-Memory).
 

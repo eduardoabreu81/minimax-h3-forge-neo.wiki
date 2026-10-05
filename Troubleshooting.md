@@ -21,7 +21,10 @@ The extension explains what is wrong instead of failing silently. Its messages a
 | `Unrecognized H3 component: <file>` | A selected module is not an H3 file (for example a VAE from another model). Deselect it. |
 | `The selected checkpoint is not a recognized H3 diffusion model.` | The checkpoint is not H3, or uses a format that is not supported. |
 | `Ref2VA checkpoints (reference-to-video) are not supported yet.` | Use an FL2VA checkpoint such as `minimax_h3_fl2va_pruned_int8_convrot`. |
-| `The NVFP4 AWQ text encoder does not encode prompts correctly in Forge Neo yet.` | Use `qwen3vl_32b_minimax_h3_int8_convrot`. |
+| `The NVFP4 AWQ text encoder does not encode prompts correctly in Forge Neo yet.` | Use `qwen3vl_32b_minimax_h3_int8_convrot`, or the INT4 text encoder for a smaller file. |
+| `<file>: GGUF text encoders are not supported yet.` | Select a safetensors text encoder: the INT8 one, or the [INT4 one](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Models#smaller-set-for-24-gb-cards) for less RAM. |
+| `<file> uses GGUF types Forge Neo cannot dequantize (IQ1_S...)` | Forge Neo reads GGUF builds from Q2_K to Q8_0, not the IQ ones. Pick a Q-type build. |
+| `<file>: GGUF is supported for the H3 diffusion model only.` | A GGUF VAE was selected; use the safetensors VAEs. |
 | `Selected H3 component is unavailable: <file>. Refresh the model list.` | The file was moved or deleted. Refresh the lists. |
 | `Model file is unavailable` / `Invalid safetensors header` | The file is missing, incomplete or damaged. Download it again and compare its size. |
 | `Forge did not load the H3 model.` | Loading failed earlier; the console has the reason, usually a missing component or not enough RAM. |
@@ -66,7 +69,7 @@ The extension explains what is wrong instead of failing silently. Its messages a
 | Forge is killed (or the console just stops) while loading H3 | Not enough system RAM: H3 needs about 50 GiB with the tested files. Close other programs and start Forge fresh before loading H3. |
 | Killed while adding a turbo LoRA or during a long clip with a LoRA | Set **Diffusion in Low Bits** to **Automatic (fp16 LoRA)** and load the model again. See [Speed Options](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Options#turbo-loras-and-system-ram). |
 | Killed when changing the text encoder | Restart Forge, then select the new text encoder before generating. |
-| `CUDA out of memory` | Turn on **Never OOM Integrated** with the UNet always offloaded, or use fewer frames or a smaller size. |
+| `CUDA out of memory` | Turn on **Never OOM Integrated** with the UNet always offloaded, or use fewer frames or a smaller size. On a 24 GB card, use the [smaller set](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Models#smaller-set-for-24-gb-cards). Once, the first GGUF clip after loading the model ran out by a few MB and the same clip then ran normally: try again before changing settings. |
 | `released the replaced H3 model without copying it to system RAM` (console) | Normal: the extension frees H3 before Forge loads another model, to avoid running out of RAM. |
 
 ## Quality

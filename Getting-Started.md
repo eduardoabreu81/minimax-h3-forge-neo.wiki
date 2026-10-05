@@ -1,6 +1,6 @@
 # Getting started
 
-This guide takes you from a working Forge Neo to your first H3 video. It describes version **0.4.0**.
+This guide takes you from a working Forge Neo to your first H3 video. It describes version **0.5.0**.
 
 ## Requirements
 
@@ -8,9 +8,9 @@ This guide takes you from a working Forge Neo to your first H3 video. It describ
 | --- | --- |
 | **Forge Neo** | The `neo` branch, updated on or after 2 October 2026. Tested with revision `97b26fb` (`neo-2.29.2`), Python 3.13, Torch 2.13 with CUDA 13.0, comfy-kitchen 0.2.36. |
 | **FFmpeg** | Needed to write the MP4. On the `PATH`, or set its path in **Settings → MiniMax H3**. |
-| **Disk** | About 50 GiB for the four model files, plus 1.8 GiB per turbo LoRA. |
-| **System RAM** | Forge loads the checkpoint, text encoder and both VAEs together, about 50 GiB. Tested with about 50 GB. |
-| **GPU** | Tested on an NVIDIA A40 (48 GB). With **Never OOM Integrated** a 6-second clip used about 22 GB of VRAM. Smaller cards have not been tested. |
+| **Disk** | About 50 GiB for the four model files (about 31 GiB with the [smaller set](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Models#smaller-set-for-24-gb-cards)), plus 1.8 GiB per turbo LoRA. |
+| **System RAM** | Forge keeps the checkpoint, text encoder and both VAEs in RAM. On a 48 GB card the INT8 set peaked at about 46 GiB; on a 24 GB card the smaller set used about 35 GB and the INT8 checkpoint with the INT4 text encoder about 67 GB. |
+| **GPU** | Tested on an NVIDIA A40 (48 GB) and an RTX 4090 (24 GB). On the 4090, Forge's own offloading ran 10-second clips with every tested file; the [smaller set](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Models#smaller-set-for-24-gb-cards) is the fastest there. Cards under 24 GB have not been tested. |
 
 > [!NOTE]
 > The extension adds no Python packages to Forge Neo. If you used version 0.1.2, the DiffSynth packages and the `models/H3/processor` folder it installed are no longer used; they do not affect anything and can stay.
