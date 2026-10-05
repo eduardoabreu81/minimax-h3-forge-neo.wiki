@@ -42,6 +42,7 @@ Swap the checkpoint and the text encoder; the VAEs stay the same. Tested on an R
 - The **INT4 text encoder** gives almost the same clips as the INT8 one: same framing, same action. One cartoon with a chain of four actions (a cat ends up wearing a flower pot as a hat) went wrong with the INT8 checkpoint and the INT4 text encoder - a second pot appeared - and right with the W4A8 checkpoint and the same text encoder.
 - On the RTX 4090 this pair used about **35 GB of system RAM** and ran **about 20% faster** than the INT8 checkpoint, which does not fit in 24 GB with the rest. See [Performance and Memory](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Performance-and-Memory#rtx-4090-24-gb).
 - The same text encoder is also on Civitai (model 2830162, `minimaxH3INT4Convrot_qwen3vl32bInt4`): it is the same file.
+- Six scenes generated in each format, with sound: [Same scene, six formats](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples#same-scene-six-formats).
 
 ## Checkpoints
 

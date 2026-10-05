@@ -16,6 +16,7 @@ Click a preview to download the **MP4 with sound**. The previews are silent GIFs
 - [Community checkpoint: H3 Eros Max](#community-checkpoint-h3-eros-max)
 - [More from the author](#more-from-the-author)
 - [On a 24 GB card (RTX 4090)](#on-a-24-gb-card-rtx-4090)
+- [Same scene, six formats](#same-scene-six-formats)
 - [All clips at a glance](#all-clips-at-a-glance)
 
 ---
@@ -476,6 +477,153 @@ integrated_multimodal_description: [Shot 1] Live-action, cinematic, an aerial dr
 
 </details>
 
+### The same scenes in every format
+
+The three scenes above were also generated with the other tested files, same seed, on the same RTX 4090. **Each MP4 plays every format one after another, with its own sound** and its name in the corner. Times, memory and speed per format are in [Performance and Memory](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Performance-and-Memory#rtx-4090-24-gb).
+
+| Scene | Preview | Formats in the MP4 |
+| :---: | :---: | :--- |
+| Puppy | [![The puppy clip with the smallest and the largest file set, stacked](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/rtx4090-formats-puppy.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/rtx4090-formats-puppy.mp4) | W4A8 + INT4 text encoder (top), INT8 + INT4, INT8 + INT8 (bottom), GGUF Q4_K + INT4 |
+| Two friends in a boteco | [![The bar scene with the first and the corrected prompt, side by side](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/rtx4090-formats-boteco.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/rtx4090-formats-boteco.mp4) | First prompt: W4A8 + INT4 (left), INT8 + INT4. Corrected prompt: W4A8 + INT4 (right), INT8 + INT4, INT8 + INT8, GGUF Q4_K + INT4 |
+| Village festival | [![The festival clip with the smallest and the largest file set, stacked](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/rtx4090-formats-festival.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/rtx4090-formats-festival.mp4) | W4A8 + INT4 text encoder (top), INT8 + INT4, INT8 + INT8 (bottom), GGUF Q4_K + INT4 |
+
+- Changing the **checkpoint** (W4A8, INT8, GGUF) changes the clip the most; changing only the **text encoder** (INT8 + INT4 against INT8 + INT8) gives nearly the same picture.
+- **The bar scene shows why every person needs their own description.** The first prompt gave the Flamengo shirt to the first woman and only a hairstyle to the second: both came out in Flamengo shirts, with the same curly hair. The corrected prompt, below, gives the second woman "a maroon, green and white Fluminense shirt", and every format then drew the two shirts.
+
+<details>
+<summary>The first bar prompt (both women in Flamengo shirts)</summary>
+
+The same as the corrected prompt above, with the second woman described only as "the woman with straight black hair, with a low, teasing voice (S2)".
+
+</details>
+
+## Same scene, six formats
+
+Six prompts, each generated with the same seed in six checkpoint and text encoder combinations, on one NVIDIA A40 with version 0.5.0, h3 preset (Res Multistep, Simple, 20 steps, CFG 1, Shift 12), 124 frames (5.17 s). The preview puts the INT8 checkpoint (left or top) and the W4A8 one (right or bottom) together; **the MP4 plays all six formats one after another, each with its own sound**, with its name in the corner:
+
+1. INT8 checkpoint + INT8 text encoder (the reference)
+2. W4A8 (Kijai) + INT8
+3. INT4BQ (tsolful) + INT8
+4. INT8 + INT4 text encoder (Merserk)
+5. INT4BQ + INT4
+6. W4A8 + INT4
+
+The verdict per format and the time per step are in [Models](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Models#checkpoints) and [Performance and Memory](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Performance-and-Memory#4-bit-formats-on-the-a40). In short: W4A8 matches INT8, the INT4 text encoder is close to lossless, and INT4BQ follows the actions in the prompt less precisely.
+
+### Chef speaking Italian
+
+[![A chef talks in Italian and tosses basil into a pan, the same scene in two formats side by side](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/formats-chef.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/formats-chef.mp4)
+
+| Size | Frames | Sampler | Steps | Shift | Seed |
+| --- | ---: | --- | ---: | ---: | ---: |
+| 576×768 | 124 (5.17 s) | Res Multistep | 20 | 12 | 11 |
+
+Speech, steam, a busy kitchen. The INT8 and W4A8 clips came out nearly in sync with each other, and INT4BQ kept good lip sync while changing the shot slightly.
+
+<details>
+<summary>Prompt</summary>
+
+```text
+A middle-aged Italian chef with flour on his apron stands in a busy restaurant kitchen, looks into the camera and says in Italian with a warm, slightly hoarse voice: "Il segreto è la pazienza, e un po' di burro." He laughs and tosses a handful of fresh basil into a sizzling pan. Steam, clattering pans and kitchen chatter in the background. Handheld documentary look, no music, no subtitles.
+```
+
+</details>
+
+### Close-up portrait
+
+[![An elderly woman turns toward the camera and smiles, the same scene in two formats side by side](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/formats-portrait.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/formats-portrait.mp4)
+
+| Size | Frames | Sampler | Steps | Shift | Seed |
+| --- | ---: | --- | ---: | ---: | ---: |
+| 576×768 | 124 (5.17 s) | Res Multistep | 20 | 12 | 22 |
+
+Skin, wrinkles, freckles and hair in golden light. Acceptable in every format.
+
+<details>
+<summary>Prompt</summary>
+
+```text
+Extreme close-up portrait of an elderly woman with deep wrinkles and freckles, silver hair moving in a light breeze, golden hour sunlight on her skin. She slowly turns her head toward the camera, blinks and gives a small, knowing smile. Shallow depth of field, fine skin texture, soft wind and distant birds. No music, no subtitles.
+```
+
+</details>
+
+### Skateboard trick
+
+[![A skateboarder in a red hoodie rides down a San Francisco street and lands a kickflip, two formats stacked](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/formats-skate.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/formats-skate.mp4)
+
+| Size | Frames | Sampler | Steps | Shift | Seed |
+| --- | ---: | --- | ---: | ---: | ---: |
+| 640×384 | 124 (5.17 s) | Res Multistep | 20 | 12 | 33 |
+
+Fast motion and a tracking camera. INT4BQ with the INT8 text encoder made him ride toward the camera instead of being tracked; INT4BQ with the INT4 text encoder added a body turn the prompt did not ask for, and still landed it.
+
+<details>
+<summary>Prompt</summary>
+
+```text
+A skateboarder in a red hoodie races down a steep San Francisco street, carves between parked cars and lands a kickflip over a manhole cover, the camera tracking alongside at speed. Bright midday sun, hard shadows, wheels roaring on asphalt, a passer-by shouts "whoa!". No music, no subtitles.
+```
+
+</details>
+
+### Holi colors
+
+[![A crowd throws clouds of colored powder at a Holi festival, two formats stacked](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/formats-festival.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/formats-festival.mp4)
+
+| Size | Frames | Sampler | Steps | Shift | Seed |
+| --- | ---: | --- | ---: | ---: | ---: |
+| 640×384 | 124 (5.17 s) | Res Multistep | 20 | 12 | 44 |
+
+Very saturated colors. INT4BQ with the INT8 text encoder did not throw the powder up. The W4A8 soundtracks came out about 6 LU quieter than INT8.
+
+<details>
+<summary>Prompt</summary>
+
+```text
+Holi festival in India: a crowd throws clouds of vivid magenta, yellow, cyan and green powder into the air, everyone laughing and dancing, colors drifting slowly across the frame in the sunlight. Very saturated colors, slow-motion feeling, joyful shouting and drums. No subtitles.
+```
+
+</details>
+
+### Neon alley at night
+
+[![A woman with a transparent umbrella walks down a rainy Tokyo alley lit by neon signs, two formats stacked](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/formats-rain.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/formats-rain.mp4)
+
+| Size | Frames | Sampler | Steps | Shift | Seed |
+| --- | ---: | --- | ---: | ---: | ---: |
+| 640×384 | 124 (5.17 s) | Res Multistep | 20 | 12 | 55 |
+
+Low light, neon reflections and rain. Acceptable in every format.
+
+<details>
+<summary>Prompt</summary>
+
+```text
+Night in a narrow Tokyo alley in heavy rain: neon signs in pink and blue reflect on the wet pavement, a woman with a transparent umbrella walks away from the camera and stops under a flickering sign. Low light, film grain, raindrops hitting the umbrella and puddles, a distant train. No music, no subtitles.
+```
+
+</details>
+
+### 2D cartoon cat
+
+[![A hand-drawn orange cat chases a paper airplane and ends up wearing a flower pot, two formats stacked](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/formats-cartoon.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/formats-cartoon.mp4)
+
+| Size | Frames | Sampler | Steps | Shift | Seed |
+| --- | ---: | --- | ---: | ---: | ---: |
+| 640×384 | 124 (5.17 s) | Res Multistep | 20 | 12 | 66 |
+
+A chain of four actions, the hardest prompt of the set. INT4BQ with the INT8 text encoder ended with the cat inside the pot; INT8 with the INT4 text encoder dropped it in the pot and put a second pot on its head; INT4BQ with the INT4 text encoder showed the pot above the cat and lost it; W4A8 with the INT4 text encoder wore the pot as a hat.
+
+<details>
+<summary>Prompt</summary>
+
+```text
+A 2D hand-drawn cartoon in a bright, flat style: a round orange cat chases a paper airplane across a rooftop, trips, rolls into a flower pot and pops out wearing it as a hat, looking proud. Bold black outlines, simple shapes, playful pizzicato music and cartoon sound effects. No text.
+```
+
+</details>
+
 ## All clips at a glance
 
 | Clip | Model | Size | Frames | Steps | Time |
@@ -499,6 +647,7 @@ integrated_multimodal_description: [Shot 1] Live-action, cinematic, an aerial dr
 | [Puppy, RTX 4090](#puppy-and-soap-bubbles) | W4A8 + INT4 text encoder | 640×384 | 124 | 20 | 84.3 s |
 | [Boteco, RTX 4090](#two-friends-in-a-boteco-in-portuguese) | W4A8 + INT4 text encoder | 576×768 | 243 | 20 | 363.5 s |
 | [Festival, RTX 4090](#village-festival-from-a-drone) | W4A8 + INT4 text encoder | 960×544 | 243 | 20 | 427.1 s |
+| [Six scenes, six formats](#same-scene-six-formats) | INT8, W4A8, INT4BQ, INT4 text encoder | 576×768, 640×384 | 124 | 20 | 87-240 s each |
 
 More measurements, including memory, are in [Performance and Memory](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Performance-and-Memory).
 
