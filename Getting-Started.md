@@ -40,6 +40,21 @@ Other checkpoints, VAEs and LoRAs that work (FastH3, Ref2VA, a smaller INT8 vide
 
 Refresh the model lists in Forge (or restart) after the download.
 
+## Launch options
+
+Two Forge Neo launch flags help H3. Add them to `COMMANDLINE_ARGS` in `webui-user.bat` (Windows) or `webui-user.sh` (Linux) and restart:
+
+```bat
+set COMMANDLINE_ARGS=--cuda-malloc --use-ck-attention
+```
+
+| Flag | What it does | Measured with H3 |
+| --- | --- | --- |
+| `--cuda-malloc` | Switches PyTorch's GPU memory allocator to the CUDA driver's asynchronous one (cudaMallocAsync). The default allocator keeps freed blocks for reuse; when the 15 GB text encoder leaves the card and the checkpoint arrives, the free memory can be split into pieces too small for the checkpoint. Forge suggests the flag in the console on RTX cards. | On a 16 GB card the first step ran out of memory with 2.8 GB free without it, and ran with it, the whole W4A8 checkpoint on the card ([16 GB Cards](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/16-GB-Cards)). With Never OOM it also made steps 11% faster. |
+| `--use-ck-attention` | Computes attention with Comfy Kitchen's INT8 kernels instead of PyTorch's. Attention is the heaviest part of each step for video. The kernels rotate channels before quantizing, which keeps H3's picture. | 3-10% faster on the W4A8 and INT8 checkpoints, the same picture; 17% with Sparse Attention from 0.50 ([Speed Options](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Options#ck-attention)). Needs comfy-kitchen 0.2.37, which the extension requires. |
+
+Neither changes the result; they change how memory and attention are handled. Without them H3 works as well, a little slower, and on 16 GB cards only with Never OOM Integrated.
+
 ## Select the model
 
 1. In the **UI** preset selector at the top, pick **h3**. It sets Res Multistep, Simple, 20 steps, CFG 1 and Shift 12.
