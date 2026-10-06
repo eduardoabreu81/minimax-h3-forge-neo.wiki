@@ -31,6 +31,25 @@ H3 can start a video from a picture, end it on another picture, or both. For pic
 
 The last-frame picture is resized to cover the video size and cropped at the center, so use a picture with the framing you want in the video.
 
+| Last frame | Result |
+| --- | --- |
+| <img src="https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/lighthouse-last.jpg" alt="A lighthouse keeper on the gallery as the lamp shines" width="300"> | [![The keeper climbs to the lamp and it lights up](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/lighthouse-last-frame.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/lighthouse-last-frame.mp4) |
+
+A keeper climbs to the lamp at dusk, it flares on, and he calls out in Norwegian; the clip ends on the picture. W4A8 with the INT4 text encoder, 960×544, 124 frames, 20 steps, seed 812, 259.9 s. The picture already had a second figure in yellow on the gallery, and so does the clip: see the tip on [checking the pictures for extras](#tips).
+
+<details>
+<summary>Prompt</summary>
+
+```text
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, a wide shot frames a white-and-red striped lighthouse on a rocky point at dusk, waves breaking white against the rocks under a stormy violet sky. An old lighthouse keeper in a yellow oilskin coat climbs the last steps to the outside gallery, holding the rail against the wind. The camera trucks left with small amplitude at slow speed as he opens the lantern-room door; a moment later the great lamp flares on and a bright white beam sweeps out across the sea. He steps back onto the gallery, raises a hand toward the passing beam and (S1) calls out in a rough, cheerful voice: <d>[Norwegian] Der lyser hun! Trygg reise hjem!</d> The shot ends with the lamp blazing, its beam crossing the dark water, and the small figure in yellow on the gallery with one hand raised.
+
+overall_soundscape: Howling wind, waves crashing on the rocks, the creak of the metal door and the rising hum of the lamp; gulls cry in the distance.
+
+non_diegetic_music: A low, swelling string chord rises when the lamp comes on.
+```
+
+</details>
+
 ## Both ends
 
 Do both: the img2img picture is the first frame and the ImageStitch picture is the last. The prompt should describe how the scene gets from one to the other.
@@ -52,6 +71,7 @@ Do both: the img2img picture is the first frame and the ImageStitch picture is t
 - **For both ends, keep what does not change identical.** A last frame redrawn from the first with img2img changed the tent's shape, and the clip morphed it. An image editing model that changes only the light and the person keeps the rest.
 - **Give the clip time.** H3 was trained on clips of about 5 to 15 seconds. In a sub-second test (22 frames) the last frame was not reached; the tested clips with pictures are 73 frames and longer.
 - **Cost:** a first or last frame adds about 15% to the time (59.9 s → 68.9 s on a short clip); both ends 21% (72.4 s).
+- **See it go wrong:** the tent that changed shape, the vase that appeared out of nowhere and the clip too short to reach its last frame are in [Bloopers](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Bloopers).
 
 ## How it works
 

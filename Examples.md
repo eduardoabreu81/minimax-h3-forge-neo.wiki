@@ -1,6 +1,6 @@
 # Examples
 
-Every clip on this page was generated **inside Forge Neo** by this extension (native backend, versions 0.3.0 to 0.5.0), with picture and sound made together. Nothing was upscaled, retimed or edited afterwards: these are the MP4 files exactly as Forge saved them.
+Every clip on this page was generated **inside Forge Neo** by this extension (native backend, versions 0.3.0 to 0.6.0), with picture and sound made together. Nothing was upscaled, retimed or edited afterwards: these are the MP4 files exactly as Forge saved them.
 
 Click a preview to download the **MP4 with sound**. The previews are silent GIFs at a lower frame rate; the sound is a big part of these clips, so listen to the MP4.
 
@@ -11,6 +11,8 @@ Click a preview to download the **MP4 with sound**. The previews are silent GIFs
 - [Long clips (15 seconds)](#long-clips-15-seconds)
 - [Starting from a picture](#starting-from-a-picture)
 - [People and speech](#people-and-speech)
+- [Around the world](#around-the-world)
+- [Motion](#motion)
 - [FastH3](#fasth3)
 - [Community checkpoint: H3 Eros Max](#community-checkpoint-h3-eros-max)
 - [More from the author](#more-from-the-author)
@@ -271,6 +273,79 @@ One continuous shot with a steady wide view of the washing machine and the flood
 
 ---
 
+## Around the world
+
+### A spice stall in Marrakech
+
+[![A spice seller in a Marrakech souk holds up a paper cone of saffron](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/souk-marrakech.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/souk-marrakech.mp4)
+
+A spice seller speaks Arabic over the noise of the souk, and a gust of wind lifts the red powder through the sunlight. Made with **ck attention**, about 7% faster per step than the default on this card (see [ck attention](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Options#ck-attention)).
+
+| Model | Size | Frames | Sampler | Steps | Shift | Seed | Time |
+| --- | --- | ---: | --- | ---: | ---: | ---: | ---: |
+| Standard + INT4 text encoder | 960×544 | 124 (5.17 s) | Res Multistep | 20 | 12 | 801 | 253.9 s |
+
+<details>
+<summary>Prompt</summary>
+
+```text
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, a medium shot frames a spice stall in a crowded souk in Marrakech in the late afternoon, pyramids of red paprika, yellow turmeric and green henna powder under hanging brass lanterns. The spice seller, a man in his fifties with a short white beard and a striped djellaba, with a deep, friendly voice (S1), scoops saffron threads into a small paper cone, holds it up to the camera and says: <d>[Arabic] هذا أحسن زعفران في السوق كله!</d> The camera pushes in with small amplitude at slow speed as he laughs and pours the saffron into a customer's open hands, and a gust of wind lifts a puff of red powder that drifts through the slanting sunlight.
+
+overall_soundscape: Busy market chatter, a donkey cart rattling past on the cobbles, the rustle of the paper cone and the distant calls of other sellers.
+
+non_diegetic_music: N/A
+```
+
+</details>
+
+### A beekeeper in Crete
+
+[![A beekeeper lifts a honeycomb frame out of a hive](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/beekeeper-crete.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/beekeeper-crete.mp4)
+
+Made on a **16 GB card** (RTX 2000 Ada, 31 GB of system RAM) with the GGUF Q4_K checkpoint and **Never OOM** on: a beekeeper speaks Greek over the hum of the bees. The setup is in [16 GB Cards](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/16-GB-Cards).
+
+| Model | Size | Frames | Sampler | Steps | Shift | Seed | Time |
+| --- | --- | ---: | --- | ---: | ---: | ---: | ---: |
+| GGUF Q4_K + INT4 text encoder | 640×384 | 73 (3.04 s) | Res Multistep | 20 | 12 | 901 | 272.2 s |
+
+<details>
+<summary>Prompt</summary>
+
+```text
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, a medium close-up frames an old beekeeper in a white veil and gloves among wooden hives on a sunny hillside of wild thyme in Crete. He lifts a frame heavy with golden honeycomb out of the hive, bees swirling around it in the warm light, tilts it toward the camera and (S1) says proudly in a calm, gravelly voice: <d>[Greek] Κοίτα, καθαρό μέλι θυμαριού!</d> The camera pushes in with small amplitude at slow speed as a drop of honey slides down the comb.
+
+overall_soundscape: A dense, steady hum of bees, cicadas in the dry grass and the wooden creak of the frame lifting out of the hive.
+
+non_diegetic_music: N/A
+```
+
+</details>
+
+---
+
+## Motion
+
+### A 180 in the skatepark
+
+[![A skateboarder pops an ollie, spins 180 degrees and rolls away backwards](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/skatepark-180.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/skatepark-180.mp4)
+
+A rotation in the air is hard for video models: the skater has to turn half around and land rolling away backwards. With [Sparse Attention](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Options#sparse-attention-integrated) in its default window the skater turned and came back facing the camera; starting it at 50% of the steps kept the turn. This clip is without Sparse Attention.
+
+| Model | Size | Frames | Sampler | Steps | Shift | Seed | Time |
+| --- | --- | ---: | --- | ---: | ---: | ---: | ---: |
+| Standard | 1024×576 | 124 (5.17 s) | Res Multistep | 20 | 12 | 42 | 324.6 s |
+
+<details>
+<summary>Prompt</summary>
+
+```text
+A young skateboarder rolls across a sunny concrete skatepark toward a low ramp, pops an ollie and spins a full 180 degrees in the air, landing backwards and rolling away from the camera. The camera tracks him at waist height. Sound of the urethane wheels on concrete, the snap of the tail, the landing clack and a light echo off the bowl. No music, no subtitles.
+```
+
+</details>
+
+---
+
 ## FastH3
 
 ### A radio host
@@ -288,6 +363,26 @@ The FastH3 8-step V2 checkpoint, a distilled H3 by FastVideo, with the same text
 
 ```text
 A middle-aged radio host sits in a warm, dimly lit studio, leans toward the microphone and says clearly: "Good evening, and welcome to the late show." He smiles. Close-up, soft studio light. Only his voice and the quiet hum of the room. No music, no subtitles.
+```
+
+</details>
+
+### Standard or FastH3: a fisherman
+
+[![The same fisherman with the standard model and with FastH3](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/fisherman-compare.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/fisherman-compare.mp4)
+
+The same prompt and seed with the standard model at 20 steps and with FastH3 at 8 steps with its own sparse attention (VSA). **Both are good.** FastH3 took a little more than half the time (the time includes switching checkpoints) and came out louder; the standard one sounds more natural for the place. The preview shows both side by side; **the MP4 plays them one after another, each with its own sound**. Each clip alone: [standard](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/fisherman-standard.mp4), [FastH3](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/fisherman-fasth3.mp4).
+
+| Model | Size | Frames | Sampler | Steps | Shift | Seed | Time |
+| --- | --- | ---: | --- | ---: | ---: | ---: | ---: |
+| Standard | 1152×768 | 73 (3.04 s) | Res Multistep | 20 | 12 | 5 | 257.1 s |
+| FastH3 8-step V2 + VSA | 1152×768 | 73 (3.04 s) | Res Multistep | 8 | 10 | 5 | 146.9 s |
+
+<details>
+<summary>Prompt</summary>
+
+```text
+An old fisherman with a white beard sits on a weathered wooden pier mending a fishing net. He looks up toward the camera, smiles and says in a gravelly voice: "The sea always gives back what it takes." Seagulls cry overhead, the wood creaks and small waves lap against the posts. Golden afternoon light, close-up. No music, no subtitles.
 ```
 
 </details>
@@ -376,6 +471,26 @@ No slow motion. No camera cuts. One continuous shot.
 
 </details>
 
+### Digital Queens, 15 seconds
+
+[![Two K-pop singers introduce themselves on a night stage](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/digital-queens-15s.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/digital-queens-15s.mp4)
+
+Two K-pop singers introduce their group in Korean over a trap beat, in one continuous shot that slides from one to the other. The clip **starts on a picture of the first singer and ends on a picture of the second** (first and last frame). What made it work: the music is described before the scenes and starts "at the very first second", and the prompt asks for one shot with no cuts and both singers in the frame during the move. Standard model with the INT8 text encoder, 576×768, 362 frames (15.08 s), Res Multistep, 20 steps, Shift 12, seed 2026, **1086.5 s** (18 min).
+
+<details>
+<summary>Prompt</summary>
+
+```text
+One continuous shot with no cuts, on a single stage at night: two South Korean female pop artists of the group Digital Queens stand side by side in front of the same warm city lights blurred into bokeh, under the same soft cinematic stage lighting, ultra realistic.
+A hard-hitting K-pop trap beat at 160 BPM with a heavy, booming 808 bass and crisp hi-hats starts at the very first second and plays continuously for the whole 15 seconds, mixed just below the voices so every word stays clear.
+0-6 seconds: Close on the first artist, long straight black hair, sparkling pink sequined dress and a small silver necklace, elegant and warm. She looks into the camera, smiles and introduces the group and herself in Korean in a soft, polite voice: "안녕하세요, 저희는 디지털 퀸즈예요! 저는 김서연입니다." She makes a small finger-heart gesture near her face.
+6-8 seconds: Without cutting, the camera slides sideways along the same stage; for a moment both artists are in the frame together, side by side under the same lights, then the camera settles on the second artist.
+8-15 seconds: The second artist, short messy platinum blonde hair, smoky eye makeup, black leather jacket off the shoulders, straps, a studded choker and silver chains, rebellious and defiant, looks up at the camera with a smirk and says in Korean in a confident, casual voice: "그리고 난 박민지. 디지털 퀸즈, 잘 부탁해!" She ends with a playful defiant gesture and sticks out her tongue.
+No subtitles, no text.
+```
+
+</details>
+
 ---
 
 ---
@@ -389,6 +504,9 @@ No slow motion. No camera cuts. One continuous shot.
 | [Format Comparisons](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Format-Comparisons) | The same scenes with INT8, W4A8, INT4BQ, GGUF and the INT4 text encoder, on an A40 and an RTX 4090 |
 | [Speed Comparisons](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Comparisons) | Anime, claymation and wildlife scenes with ck attention, Sparse Attention and the turbo LoRA with two samplers; turbo clips from a picture |
 | [Getting Started](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Getting-Started#make-your-first-video) | The first test: a bird |
+| [16 GB Cards](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/16-GB-Cards) | A wizard, a tea seller and a street cook made on a 16 GB card |
+| [Bloopers](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Bloopers) | Clips that went wrong, why, and how to avoid it |
+| [All Generations](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/All-Generations) | Every clip made while testing, variants included, with its prompt |
 
 ## All clips at a glance
 
@@ -402,11 +520,16 @@ No slow motion. No camera cuts. One continuous shot.
 | [Kitchen](#cooking-dinner) | Standard | 1152×768 | 73 | 20 | - |
 | [Cafe](#two-friends-in-a-cafe) | Standard | 1152×768 | 73 | 20 | - |
 | [Laundromat](#the-laundromat-torrent) | Standard | 448×672 | 158 | 20 | 196.9 s |
+| [Marrakech](#a-spice-stall-in-marrakech) | Standard + INT4 text encoder | 960×544 | 124 | 20 | 253.9 s |
+| [Beekeeper](#a-beekeeper-in-crete) | GGUF Q4_K, 16 GB card | 640×384 | 73 | 20 | 272.2 s |
+| [Skatepark 180](#a-180-in-the-skatepark) | Standard | 1024×576 | 124 | 20 | 324.6 s |
 | [Radio host](#a-radio-host) | FastH3 | 960×544 | 73 | 8 | - |
+| [Fisherman](#standard-or-fasth3-a-fisherman) | Standard / FastH3 | 1152×768 | 73 | 20 / 8 | 257.1 s / 146.9 s |
 | [Eros Max, four scenes](#community-checkpoint-h3-eros-max) | Eros Max INT8 | 1152×768 | 73 | 8 | about 140 s each |
 | [Eros Max, bus stop](#bus-stop-with-eros-max) | Eros Max INT8 | 576×1024 | 362 | 8 | 777 s |
 | [Jiraikei, Tokyo](#jiraikei-fashion-in-tokyo-at-night) | FastH3 | 576×768, 640×832 | 124, 226 | 20 | - |
 | [Red dress](#red-dress-in-a-black-and-white-city) | Eros Max INT8 | 576×832 | 209 | 20 | - |
+| [Digital Queens](#digital-queens-15-seconds) | Standard, first + last frame | 576×768 | 362 | 20 | 1086.5 s |
 
 More measurements, including memory, are in [Performance and Memory](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Performance-and-Memory).
 
