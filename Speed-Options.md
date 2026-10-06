@@ -1,6 +1,6 @@
 # Speed options
 
-A regular H3 generation uses 20 steps. These options cut the time, each with its own trade-off. All times are from one NVIDIA A40 (48 GB).
+A regular H3 generation uses 20 steps. These options cut the time, each with its own trade-off. All times are from one NVIDIA A40 (48 GB). The clips side by side, with their sound, are in [Speed Comparisons](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Comparisons); a quick rating of each option is in the [Overview](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Overview).
 
 | Option | Steps | Typical saving | Trade-off |
 | --- | ---: | --- | --- |
@@ -8,6 +8,7 @@ A regular H3 generation uses 20 steps. These options cut the time, each with its
 | [FastH3 checkpoint](#fasth3) | 8 | About half the time, no LoRA; a quarter more with its VSA | A separate 22 GB checkpoint; distilled for text-to-video |
 | [Community turbo checkpoints](#community-turbo-checkpoints) | 8 | About half the time, no LoRA | Separate checkpoints with their own look |
 | [Sparse Attention Integrated](#sparse-attention-integrated) | any | 15-25% on clips of 5 seconds and more | Set its range for turns and spins |
+| [ck attention](#ck-attention) | any | 3-10% | A Forge Neo launch flag |
 | [Fewer frames, smaller size](#fewer-frames-smaller-size) | any | Large | Shorter or softer clip |
 
 ## Turbo LoRAs
@@ -26,7 +27,7 @@ A turbo LoRA is a distillation: it teaches H3 to finish in 8 steps instead of 20
 | Night train from a picture, 1152×768, 73 frames | 292.4 s | 155.7 s |
 | Laundromat, 448×672, 158 frames (Shift 12) | 196.9 s | 108.0 s |
 
-[See the turbo clips](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples#turbo-lora-from-a-picture) next to their regular versions.
+[See the turbo clips](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Comparisons) next to their regular versions.
 
 **What to know:**
 
@@ -35,15 +36,22 @@ A turbo LoRA is a distillation: it teaches H3 to finish in 8 steps instead of 20
 - **A merged LoRA costs nothing per step.** With Forge's default **Diffusion in Low Bits** the steps take as long as without a LoRA (76 s for 8 steps of the laundromat either way). Applied on the fly, see the next section.
 - **Shift:** 6 is what lightx2v recommends for its 768p turbo LoRA, and it worked well with the Comfy-Org LoRA from 544p up. Shift 12 also works.
 - **Long clips:** see [the memory note](#turbo-loras-and-system-ram) below.
+- **What changes besides time:** in the comparisons the turbo clips brought the music in from the first second and made bolder camera moves (a zoom the 20-step clips left out), with a softer picture.
 
 **Tested turbo LoRAs** (bf16 files):
 
 | LoRA | Source |
 | --- | --- |
 | `minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16` (1.8 GiB) | [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/e5eb578a89295337b8ff433a035929ce0279e0b6/loras/minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors) |
-| larryvrh turbo LoRA, v4 step600 ema | [larryvrh/MiniMax-H3-Turbo-Lora](https://huggingface.co/larryvrh/MiniMax-H3-Turbo-Lora) |
+| `minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16` (1.8 GiB), for Ref2VA checkpoints | [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/e5eb578a89295337b8ff433a035929ce0279e0b6/loras/minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors) |
 
-Both load with all their keys. INT8 repacks of turbo LoRAs are not supported yet.
+The Comfy-Org FL2VA LoRA loads with all its keys. The Ref2VA LoRA runs at 4 steps and Shift 12 (36 s instead of 238 s for a 5-second clip with three [reference pictures](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Pictures)), but the sound came out poor: 4 steps are too few for it.
+
+**Not supported yet:** the [larryvrh turbo LoRAs](https://huggingface.co/larryvrh/MiniMax-H3-Turbo-Lora). Their keys have no `diffusion_model.` prefix, so Forge maps none of them, and they train each block's `adaln_proj`, which pruned checkpoints do not have (larryvrh's own ComfyUI node adds it back at run time). INT8 repacks of turbo LoRAs are not supported either.
+
+### Samplers with the turbo LoRA
+
+Res Multistep at 8 steps is the tested default. **ER SDE** with the **Beta** schedule at **9 steps** (Shift 6) takes the same time per step, so 12-17% longer, and gave the best facial expressions in an anime test, with a slightly weaker picture in a claymation one. Both are worth trying; see the [comparison](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Comparisons).
 
 ### Turbo LoRAs and system RAM
 
@@ -83,7 +91,7 @@ The extension recognizes FastH3 from its tensors and prints its settings in the 
 
 Both are clean; the pictures differ, as with any change of attention. Compared with the regular model at 20 steps on a talking close-up, FastH3 came out louder and the regular model a little more natural in its surroundings - both good. It was distilled for text-to-video; from a picture the regular model is the tested choice.
 
-[See the FastH3 clip](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples#fasth3-a-radio-host)
+[See the FastH3 clip](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples#a-radio-host)
 
 ## Community turbo checkpoints
 
@@ -111,6 +119,19 @@ Forge Neo's **Sparse Attention Integrated** skips the least useful parts of the 
 The result is a different take, not a degraded copy: with the same seed the picture changes as with any change of attention. With **Verbose** on, the console shows which steps ran sparse.
 
 With a FastH3 checkpoint the same switch turns on its [VSA attention](#fasth3).
+
+## ck attention
+
+Forge Neo's `--use-ck-attention` launch flag replaces PyTorch's attention with Comfy Kitchen's INT8 attention. Since 0.6.0 H3 uses it when it is on (it needs comfy-kitchen 0.2.37, which the extension requires). It ran the W4A8 and the INT8 ConvRot checkpoints without errors and with the same picture:
+
+| Clip, 20 steps | SDPA | ck attention | ck attention + Sparse Attention from 0.50 |
+| --- | ---: | ---: | ---: |
+| Anime, 576×768, 141 frames, W4A8 | 169 s | 155 s (-8%) | |
+| Claymation, 640×384, 124 frames, W4A8 | 65 s | 63 s (-3%) | |
+| Fox, 960×544, 124 frames, W4A8 | 178 s | 160 s (-10%) | 147 s (-17%) |
+| Spice market, 960×544, 124 frames, INT8 | 11.7 s per step | 10.9 s per step (-7%) | |
+
+Comfy Kitchen's INT8 kernel rotates channels before quantizing, which ComfyUI's guide credits with avoiding the late-clip morphing other INT8 attentions show with H3. It combines with Sparse Attention Integrated.
 
 ## Never OOM Integrated
 

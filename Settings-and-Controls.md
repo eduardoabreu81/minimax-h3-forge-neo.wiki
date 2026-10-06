@@ -1,6 +1,6 @@
 # Settings and controls
 
-H3 uses Forge Neo's normal controls. This page explains what each one does for a video, what the **MiniMax H3** panel adds, and how to write prompts that H3 follows.
+H3 uses Forge Neo's normal controls. This page explains what each one does for a video and what the **MiniMax H3** panel adds. How to write the prompt is on its own page: [Writing Prompts](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Writing-Prompts).
 
 ## The h3 preset
 
@@ -14,7 +14,7 @@ Pick **h3** in the **UI** preset selector at the top of Forge. It sets the start
 | CFG | 1 |
 | Shift | 12 |
 
-Every Forge sampler and schedule works with H3; these are just the tested defaults. Euler at 12 steps also gives good results (see the [motorcycle clip](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples#motorcycle-through-a-synthwave-city)). When you select an H3 checkpoint without the preset, the extension still switches the sampler to Res Multistep, the schedule to Simple and CFG to 1 once; you can change them afterwards.
+Every Forge sampler and schedule works with H3; these are just the tested defaults. With the turbo LoRA, ER SDE with the Beta schedule at 9 steps is an alternative to Res Multistep at 8 ([comparison](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Comparisons)). Euler at 12 steps also gives good results (see the [motorcycle clip](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples#motorcycle-through-a-synthwave-city)). When you select an H3 checkpoint without the preset, the extension still switches the sampler to Res Multistep, the schedule to Simple and CFG to 1 once; you can change them afterwards.
 
 ## Frames: the length of the video
 
@@ -62,8 +62,8 @@ The panel shows up below the generation settings when an H3 checkpoint is select
 | **Include generated audio** | On: the MP4 has stereo sound. Off: the MP4 has no audio track. H3 always computes picture and sound together, so turning it off does not make generation faster. |
 | **Audio shift** | The flow shift of the sound, 3 by default (as in ComfyUI). Other values give another take of the same sound: at 6 the same line was delivered with a different rhythm, with a pause after the first words, and a little louder. Neither is better; try both. Values other than 3 are saved in the infotext. |
 | Status line | Tells you what is missing (for example a VAE) or what the current mode does. |
-| **Components** | The checkpoint, text encoder and VAEs the extension recognized, with their quantization. |
-| Keyframe note | A reminder of how [first and last frame](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/First-and-Last-Frame) work. |
+| **Components** | The checkpoint, text encoder and VAEs the extension recognized, with their quantization, and the mode: FL2VA (text, first and last frame) or Ref2VA (reference pictures). |
+| Picture note | A reminder of how the pictures are used: [first and last frame](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/First-and-Last-Frame) with an FL2VA checkpoint, [reference pictures](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Pictures) with a Ref2VA one. |
 
 ## Seeds and reproducibility
 
@@ -99,36 +99,6 @@ The extension refuses these with a clear message instead of ignoring them:
 
 A two-stage "hires fix" for video (a quick low-resolution pass, then a latent upscale and a short refinement) is the next big feature on the [roadmap](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Roadmap).
 
-## Writing prompts for H3
+## Writing prompts
 
-H3 reads plain natural language through a large vision-language text encoder, and it was trained on long, detailed descriptions. Plain prose works, and every tip below applies to it.
-
-**MiniMax's own format.** MiniMax publishes the layout H3 was trained with in its [prompt guide](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md): three fields - `integrated_multimodal_description` (picture, actions, camera and dialogue along the timeline), `overall_soundscape` (ambient and action sounds) and `non_diegetic_music` (background music, or `N/A`) - with each speaker given an ID and each spoken line in `<d>[Language] ...</d>`. The extension passes it to the model unchanged. The RTX 4090 tests used it, for example:
-
-```text
-integrated_multimodal_description: [Shot 1] Live-action, cinematic, a medium shot frames two Brazilian women in their thirties at a small table in a busy boteco in Rio de Janeiro at night [...] The woman with curly hair in a red and black Flamengo shirt, with a warm, lively voice (S1), leans forward laughing and says: <d>[Portuguese] Não acredito que você ainda torce pro Fluminense!</d> The camera pushes in with small amplitude at slow speed as the woman with straight black hair in a maroon, green and white Fluminense shirt, with a low, teasing voice (S2), raises her glass with a smirk and answers: <d>[Portuguese] Pelo menos o meu time sabe jogar bola.</d> Both burst out laughing and clink their glasses.
-
-overall_soundscape: Crowd chatter and clinking glasses fill the bar while the football commentary from the TV plays underneath. The two women laugh loudly and their glasses clink together at the end.
-
-non_diegetic_music: N/A
-```
-
-**Describe every person.** A detail given to one person may be copied to the others: when only the first woman's Flamengo shirt was described, both came out in Flamengo shirts. Give each one their own clothes and hair.
-
-**Describe the sound.** H3 generates sound from the prompt. Name what we should hear: "the knife on the board, the pan sizzling and the extractor fan humming". Say whether there is music, and of what kind, or write "No music".
-
-**Dialogue in quotes.** Write who speaks and the exact line: `turns to someone off camera and says with a smile: "This needs a little more salt."` Keep lines short; a 3-second clip holds one short sentence. Speech is where steps matter most: use 20 steps, or at least 12 with a turbo LoRA.
-
-**Say what to avoid in the prompt itself.** At CFG 1 the negative prompt is not used. Ending with "No music, no subtitles." or "No dialogue, subtitles, text overlays or music." works well.
-
-**Give background sounds a moment.** A sound mentioned in passing ("a train arriving in the background") may be left out. Give it a time and some weight - "At 3 seconds a subway train pulls into the station behind him with a loud, long screech of brakes" - and it is there. Background sounds also need steps: with a turbo LoRA at 8 steps the train was missing, at 20 steps it came.
-
-**Describe music like a producer.** Genre, tempo, instruments and where it sits in the mix: "a K-pop trap beat at 160 BPM with a heavy, booming 808 bass and crisp hi-hats, mixed just below the voices".
-
-**Order events in time.** H3 follows a sequence: "the machine bursts open, water and clothes gush out, then fish, then a dog swimming, and finally a seal". For longer clips, give timings ("0-3 seconds: ...", "At 00:04.500, ...") and leave time for the last event.
-
-**Camera and style.** Describe the shot ("one continuous shot", "handheld", "close-up, soft studio light", "tracking shot") and the look ("cel shaded", "subtle film grain").
-
-**Structured prompts.** Long, structured prompts with subject definitions, a summary, a shot list and a soundscape section work too; the [bus stop example](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples#bus-stop-music-video-style) uses one with about thirty timed shots.
-
-**With pictures,** describe the motion and the sound rather than the picture itself; the picture already shows what things look like.
+See [Writing Prompts](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Writing-Prompts): the model's own prompt layouts, the instruction lines for first and last frame, the reference format and tips for sound, speech and music.

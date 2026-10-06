@@ -11,12 +11,10 @@ Click a preview to download the **MP4 with sound**. The previews are silent GIFs
 - [Long clips (15 seconds)](#long-clips-15-seconds)
 - [Starting from a picture](#starting-from-a-picture)
 - [People and speech](#people-and-speech)
-- [Turbo and FastH3](#turbo-and-fasth3)
-- [Feature checks](#feature-checks)
+- [FastH3](#fasth3)
 - [Community checkpoint: H3 Eros Max](#community-checkpoint-h3-eros-max)
 - [More from the author](#more-from-the-author)
-- [On a 24 GB card (RTX 4090)](#on-a-24-gb-card-rtx-4090)
-- [Same scene, six formats](#same-scene-six-formats)
+- [More clips on other pages](#more-clips-on-other-pages)
 - [All clips at a glance](#all-clips-at-a-glance)
 
 ---
@@ -27,7 +25,7 @@ Click a preview to download the **MP4 with sound**. The previews are silent GIFs
 
 [![A young woman poses at a bus stop, cut like a music video](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/bus-stop-15s.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/bus-stop-15s.mp4)
 
-A 15-second vertical clip in a frantic music-video style: about thirty shots with whip pans, crash zooms, flash transitions and a breakbeat track. The prompt is a structured shot list with timings. Made with the **turbo LoRA at 8 steps**, applied on the fly (see the memory note below).
+A 15-second vertical clip in a frantic music-video style: about thirty shots with whip pans, crash zooms, flash transitions and a breakbeat track. The prompt is a structured shot list with timings. Made with the **turbo LoRA at 8 steps**, applied on the fly (see the memory note below). The same prompt with H3 Eros Max is [further down](#bus-stop-with-eros-max).
 
 | Model | Size | Frames | Sampler | Steps | Shift | Seed | Time |
 | --- | --- | ---: | --- | ---: | ---: | ---: | ---: |
@@ -128,8 +126,6 @@ Stylish dark fantasy, urban punk aesthetic, sleek cinematic pacing, realistic bo
 
 
 
-
-
 Fifteen-second vertical 9:16 film. Keep the same woman, hairstyle, clothes and bag throughout. Narrative pacing: seconds 0-3, the neon alley chase; 3-4, she reaches the dead-end wall and glances back; 4-8, she retrieves the spray can and rapidly draws the full-size door; 8-10, the glowing painted door becomes solid and opens onto the giant dark flowers; 10-12, she gives her knowing smile and steps through; 12-15, the door closes, becomes flat paint again, and the pursuers stop in disbelief. The final image clearly shows the pursuers facing the flat painted door. Synchronized natural sound: boots splashing in puddles, urgent footsteps, controlled hard breathing, spray-can rattle and hiss, a subtle magical shimmering whoosh, cool wind rustling giant flower petals, and a final door slam. No dialogue, subtitles, text overlays or music.
 ```
 
@@ -166,7 +162,7 @@ Audio: A steady synthwave beat throughout, energetic but clean, paired with clea
 
 ## Starting from a picture
 
-These use **img2img**: the input picture is the first frame of the video. The pictures are not from H3: they come from the test set of the Qwen-Image 2.1 extension, resized to the video size. See [First and Last Frame](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/First-and-Last-Frame) for how to set it up.
+These use **img2img**: the input picture is the first frame of the video. For pictures that define a person or an object rather than a frame, see [Reference Pictures](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Pictures). The pictures are not from H3: they come from the test set of the Qwen-Image 2.1 extension, resized to the video size. See [First and Last Frame](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/First-and-Last-Frame) for how to set it up.
 
 ### Bicycle in the park
 
@@ -208,6 +204,8 @@ A young woman sits by the window of a train at night as rain streaks down the gl
 
 > [!TIP]
 > Use the model's native size for pictures: **768 pixels on the short side** (768×1152, 1152×768). The same pictures at 384×576 came out distorted, especially with the turbo LoRA.
+
+The same two pictures with the turbo LoRA at 8 steps, in about half the time: [Speed Comparisons](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Comparisons#turbo-lora-from-a-picture).
 
 ---
 
@@ -266,7 +264,6 @@ An absurd sequence in order: water and clothes, then fish, then a swimming dog a
 A scene in a laundromat. One of the washing machines bursts open and an endless torrent gushes out of it. Along with the water come out clothes, then fish, then a swimming dog, and finally a seal.
 
 
-
 One continuous shot with a steady wide view of the washing machine and the flooded laundromat floor. The absurd sequence is clearly visible in order: the machine bursts open, water and clothes gush out, then fish, then a dog swimming with its head above the water, and finally a seal. The seal is visible by 5.5 seconds; the torrent continues through the end. Realistic water splashes, wet textures, believable animal motion, cinematic lighting. Natural sound of the washing machine, the burst, rushing water and splashes. No dialogue, music, subtitles or text overlays.
 ```
 
@@ -274,22 +271,9 @@ One continuous shot with a steady wide view of the washing machine and the flood
 
 ---
 
-## Turbo and FastH3
+## FastH3
 
-Faster settings, with the trade-offs described in [Speed Options](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Options).
-
-### Turbo LoRA from a picture
-
-The bicycle and train pictures again, with the Comfy-Org turbo LoRA at 8 steps and Shift 6, about half the time of the 20-step clips above.
-
-| Bicycle, turbo | Night train, turbo |
-| --- | --- |
-| [![Bicycle, turbo LoRA](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/bike-first-frame-turbo.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/bike-first-frame-turbo.mp4) | [![Night train, turbo LoRA](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/train-first-frame-turbo.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/train-first-frame-turbo.mp4) |
-| 768×1152, 73 frames, 8 steps, Shift 6, seed 7: **170.7 s** | 1152×768, 73 frames, 8 steps, Shift 6, seed 7: **155.7 s** |
-
-Both use Res Multistep and add `<lora:minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16:1>` to the prompts above.
-
-### FastH3: a radio host
+### A radio host
 
 [![A radio host greets the listeners at the microphone](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/radio-host-fasth3.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/radio-host-fasth3.mp4)
 
@@ -309,34 +293,6 @@ A middle-aged radio host sits in a warm, dimly lit studio, leans toward the micr
 </details>
 
 ---
-
-## Feature checks
-
-Short clips that show a feature working rather than a showcase.
-
-### First and last frame together
-
-| First frame | Last frame | Result |
-| --- | --- | --- |
-| <img src="https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/first-last-frame-first.jpg" alt="First frame" width="160"> | <img src="https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/first-last-frame-last.jpg" alt="Last frame" width="160"> | [![The clip runs from one picture to the other](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/first-last-frame.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/first-last-frame.mp4) |
-
-Both pictures were taken from a laundromat clip generated first in txt2img, so the result can be compared with a clip whose ends are known. The first picture went to img2img, the last to **ImageStitch Integrated**. The video starts and ends on them. 384×576, 73 frames, Res Multistep, 20 steps, seed 20261003: **72.4 s** (59.9 s for the same clip without pictures). The prompt is the laundromat one above.
-
-### Sparse Attention Integrated
-
-[![The motorcycle clip with Sparse Attention](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/motorcycle-sparse-attention.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/motorcycle-sparse-attention.mp4)
-
-The motorcycle clip with Forge's **Sparse Attention Integrated** turned on: **293.7 s** instead of 380.6 s, with a similar picture and sound. Same prompt, size and seed as the [motorcycle clip](#motorcycle-through-a-synthwave-city).
-
-### First test: a bird
-
-[![A small bird sings on a branch](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/bird.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/bird.mp4)
-
-The quick setup check from [Getting Started](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Getting-Started#make-your-first-video): 640×384, 22 frames (under a second), Euler, 20 steps, seed 123, **53.5 s** with the model loading.
-
-```text
-A small bird sings on a branch in a quiet garden, natural daylight, clear bird song, no subtitles.
-```
 
 ---
 
@@ -422,207 +378,17 @@ No slow motion. No camera cuts. One continuous shot.
 
 ---
 
-## On a 24 GB card (RTX 4090)
-
-Made with the [smaller set for 24 GB cards](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Models#smaller-set-for-24-gb-cards) - Kijai's W4A8 checkpoint and the INT4 text encoder - on one RTX 4090 with version 0.5.0, h3 preset (Res Multistep, Simple, 20 steps, CFG 1, Shift 12), no Never OOM. The prompts follow [MiniMax's prompt format](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md). The same scenes with other files are compared in [Performance and Memory](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Performance-and-Memory#rtx-4090-24-gb).
-
-### Puppy and soap bubbles
-
-[![A golden retriever puppy chases soap bubbles in a backyard](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/rtx4090-puppy.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/rtx4090-puppy.mp4)
-
-| Model | Size | Frames | Sampler | Steps | Shift | Seed | Time |
-| --- | --- | ---: | --- | ---: | ---: | ---: | ---: |
-| W4A8 + INT4 text encoder | 640×384 | 124 (5.17 s) | Res Multistep | 20 | 12 | 101 | 84.3 s |
-
-<details>
-<summary>Prompt</summary>
-
-```text
-integrated_multimodal_description: [Shot 1] Live-action, cinematic, a low tracking shot at a puppy's height frames a golden retriever puppy on a sunny backyard lawn as soap bubbles drift past. The camera tracks the puppy at fast speed as it leaps, snaps at the bubbles and spins around, while two children in the background blow more bubbles and laugh.\n\noverall_soundscape: The children laugh and the puppy barks excitedly over a light breeze and birdsong. Its paws thump and rustle across the grass.\n\nnon_diegetic_music: N/A
-```
-
-</details>
-
-### Two friends in a boteco, in Portuguese
-
-[![Two friends in Flamengo and Fluminense shirts laugh and clink beer glasses in a Rio bar](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/rtx4090-boteco.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/rtx4090-boteco.mp4)
-
-| Model | Size | Frames | Sampler | Steps | Shift | Seed | Time |
-| --- | --- | ---: | --- | ---: | ---: | ---: | ---: |
-| W4A8 + INT4 text encoder | 576×768 | 243 (10.13 s) | Res Multistep | 20 | 12 | 202 | 363.5 s |
-
-<details>
-<summary>Prompt</summary>
-
-```text
-integrated_multimodal_description: [Shot 1] Live-action, cinematic, a medium shot frames two Brazilian women in their thirties at a small table in a busy boteco in Rio de Janeiro at night, cold beer glasses between them and a football match playing on a TV behind them. The woman with curly hair in a red and black Flamengo shirt, with a warm, lively voice (S1), leans forward laughing and says: <d>[Portuguese] Não acredito que você ainda torce pro Fluminense!</d> The camera pushes in with small amplitude at slow speed as the woman with straight black hair in a maroon, green and white Fluminense shirt, with a low, teasing voice (S2), raises her glass with a smirk and answers: <d>[Portuguese] Pelo menos o meu time sabe jogar bola.</d> Both burst out laughing and clink their glasses.\n\noverall_soundscape: Crowd chatter and clinking glasses fill the bar while the football commentary from the TV plays underneath. The two women laugh loudly and their glasses clink together at the end.\n\nnon_diegetic_music: N/A
-```
-
-</details>
-
-### Village festival from a drone
-
-[![A drone glides over a fishing village festival as fireworks burst over the sea](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/rtx4090-festival.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/rtx4090-festival.mp4)
-
-| Model | Size | Frames | Sampler | Steps | Shift | Seed | Time |
-| --- | --- | ---: | --- | ---: | ---: | ---: | ---: |
-| W4A8 + INT4 text encoder | 960×544 | 243 (10.13 s) | Res Multistep | 20 | 12 | 303 | 427.1 s |
-
-<details>
-<summary>Prompt</summary>
-
-```text
-integrated_multimodal_description: [Shot 1] Live-action, cinematic, an aerial drone shot glides slowly over a small coastal fishing village during a festival at dusk, colorful boats rocking in the harbor and strings of lights over the narrow streets. The camera trucks right with large amplitude at slow speed, revealing a crowd dancing in the main square while a brass band plays festive music on a small stage. Fireworks then burst over the sea in red, gold and green, reflected in the dark water, as the camera tilts up with small amplitude.\n\noverall_soundscape: The crowd cheers and chatters in the square, waves lap against the moored boats, and fireworks boom and crackle over the sea.\n\nnon_diegetic_music: N/A
-```
-
-</details>
-
-### The same scenes in every format
-
-The three scenes above were also generated with the other tested files, same seed, on the same RTX 4090. **Each MP4 plays every format one after another, with its own sound** and its name in the corner. Times, memory and speed per format are in [Performance and Memory](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Performance-and-Memory#rtx-4090-24-gb).
-
-| Scene | Preview | Formats in the MP4 |
-| :---: | :---: | :--- |
-| Puppy | [![The puppy clip with the smallest and the largest file set, stacked](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/rtx4090-formats-puppy.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/rtx4090-formats-puppy.mp4) | W4A8 + INT4 text encoder (top), INT8 + INT4, INT8 + INT8 (bottom), GGUF Q4_K + INT4 |
-| Two friends in a boteco | [![The bar scene with the first and the corrected prompt, side by side](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/rtx4090-formats-boteco.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/rtx4090-formats-boteco.mp4) | First prompt: W4A8 + INT4 (left), INT8 + INT4. Corrected prompt: W4A8 + INT4 (right), INT8 + INT4, INT8 + INT8, GGUF Q4_K + INT4 |
-| Village festival | [![The festival clip with the smallest and the largest file set, stacked](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/rtx4090-formats-festival.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/rtx4090-formats-festival.mp4) | W4A8 + INT4 text encoder (top), INT8 + INT4, INT8 + INT8 (bottom), GGUF Q4_K + INT4 |
-
-- Changing the **checkpoint** (W4A8, INT8, GGUF) changes the clip the most; changing only the **text encoder** (INT8 + INT4 against INT8 + INT8) gives nearly the same picture.
-- **The bar scene shows why every person needs their own description.** The first prompt gave the Flamengo shirt to the first woman and only a hairstyle to the second: both came out in Flamengo shirts, with the same curly hair. The corrected prompt, below, gives the second woman "a maroon, green and white Fluminense shirt", and every format then drew the two shirts.
-
-<details>
-<summary>The first bar prompt (both women in Flamengo shirts)</summary>
-
-The same as the corrected prompt above, with the second woman described only as "the woman with straight black hair, with a low, teasing voice (S2)".
-
-</details>
-
-## Same scene, six formats
-
-Six prompts, each generated with the same seed in six checkpoint and text encoder combinations, on one NVIDIA A40 with version 0.5.0, h3 preset (Res Multistep, Simple, 20 steps, CFG 1, Shift 12), 124 frames (5.17 s). The preview puts the INT8 checkpoint (left or top) and the W4A8 one (right or bottom) together; **the MP4 plays all six formats one after another, each with its own sound**, with its name in the corner:
-
-1. INT8 checkpoint + INT8 text encoder (the reference)
-2. W4A8 (Kijai) + INT8
-3. INT4BQ (tsolful) + INT8
-4. INT8 + INT4 text encoder (Merserk)
-5. INT4BQ + INT4
-6. W4A8 + INT4
-
-The verdict per format and the time per step are in [Models](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Models#checkpoints) and [Performance and Memory](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Performance-and-Memory#4-bit-formats-on-the-a40). In short: W4A8 matches INT8, the INT4 text encoder is close to lossless, and INT4BQ follows the actions in the prompt less precisely.
-
-### Chef speaking Italian
-
-[![A chef talks in Italian and tosses basil into a pan, the same scene in two formats side by side](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/formats-chef.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/formats-chef.mp4)
-
-| Size | Frames | Sampler | Steps | Shift | Seed |
-| --- | ---: | --- | ---: | ---: | ---: |
-| 576×768 | 124 (5.17 s) | Res Multistep | 20 | 12 | 11 |
-
-Speech, steam, a busy kitchen. The INT8 and W4A8 clips came out nearly in sync with each other, and INT4BQ kept good lip sync while changing the shot slightly.
-
-<details>
-<summary>Prompt</summary>
-
-```text
-A middle-aged Italian chef with flour on his apron stands in a busy restaurant kitchen, looks into the camera and says in Italian with a warm, slightly hoarse voice: "Il segreto è la pazienza, e un po' di burro." He laughs and tosses a handful of fresh basil into a sizzling pan. Steam, clattering pans and kitchen chatter in the background. Handheld documentary look, no music, no subtitles.
-```
-
-</details>
-
-### Close-up portrait
-
-[![An elderly woman turns toward the camera and smiles, the same scene in two formats side by side](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/formats-portrait.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/formats-portrait.mp4)
-
-| Size | Frames | Sampler | Steps | Shift | Seed |
-| --- | ---: | --- | ---: | ---: | ---: |
-| 576×768 | 124 (5.17 s) | Res Multistep | 20 | 12 | 22 |
-
-Skin, wrinkles, freckles and hair in golden light. Acceptable in every format.
-
-<details>
-<summary>Prompt</summary>
-
-```text
-Extreme close-up portrait of an elderly woman with deep wrinkles and freckles, silver hair moving in a light breeze, golden hour sunlight on her skin. She slowly turns her head toward the camera, blinks and gives a small, knowing smile. Shallow depth of field, fine skin texture, soft wind and distant birds. No music, no subtitles.
-```
-
-</details>
-
-### Skateboard trick
-
-[![A skateboarder in a red hoodie rides down a San Francisco street and lands a kickflip, two formats stacked](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/formats-skate.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/formats-skate.mp4)
-
-| Size | Frames | Sampler | Steps | Shift | Seed |
-| --- | ---: | --- | ---: | ---: | ---: |
-| 640×384 | 124 (5.17 s) | Res Multistep | 20 | 12 | 33 |
-
-Fast motion and a tracking camera. INT4BQ with the INT8 text encoder made him ride toward the camera instead of being tracked; INT4BQ with the INT4 text encoder added a body turn the prompt did not ask for, and still landed it.
-
-<details>
-<summary>Prompt</summary>
-
-```text
-A skateboarder in a red hoodie races down a steep San Francisco street, carves between parked cars and lands a kickflip over a manhole cover, the camera tracking alongside at speed. Bright midday sun, hard shadows, wheels roaring on asphalt, a passer-by shouts "whoa!". No music, no subtitles.
-```
-
-</details>
-
-### Holi colors
-
-[![A crowd throws clouds of colored powder at a Holi festival, two formats stacked](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/formats-festival.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/formats-festival.mp4)
-
-| Size | Frames | Sampler | Steps | Shift | Seed |
-| --- | ---: | --- | ---: | ---: | ---: |
-| 640×384 | 124 (5.17 s) | Res Multistep | 20 | 12 | 44 |
-
-Very saturated colors. INT4BQ with the INT8 text encoder did not throw the powder up. The W4A8 soundtracks came out about 6 LU quieter than INT8.
-
-<details>
-<summary>Prompt</summary>
-
-```text
-Holi festival in India: a crowd throws clouds of vivid magenta, yellow, cyan and green powder into the air, everyone laughing and dancing, colors drifting slowly across the frame in the sunlight. Very saturated colors, slow-motion feeling, joyful shouting and drums. No subtitles.
-```
-
-</details>
-
-### Neon alley at night
-
-[![A woman with a transparent umbrella walks down a rainy Tokyo alley lit by neon signs, two formats stacked](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/formats-rain.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/formats-rain.mp4)
-
-| Size | Frames | Sampler | Steps | Shift | Seed |
-| --- | ---: | --- | ---: | ---: | ---: |
-| 640×384 | 124 (5.17 s) | Res Multistep | 20 | 12 | 55 |
-
-Low light, neon reflections and rain. Acceptable in every format.
-
-<details>
-<summary>Prompt</summary>
-
-```text
-Night in a narrow Tokyo alley in heavy rain: neon signs in pink and blue reflect on the wet pavement, a woman with a transparent umbrella walks away from the camera and stops under a flickering sign. Low light, film grain, raindrops hitting the umbrella and puddles, a distant train. No music, no subtitles.
-```
-
-</details>
-
-### 2D cartoon cat
-
-[![A hand-drawn orange cat chases a paper airplane and ends up wearing a flower pot, two formats stacked](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/formats-cartoon.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/formats-cartoon.mp4)
-
-| Size | Frames | Sampler | Steps | Shift | Seed |
-| --- | ---: | --- | ---: | ---: | ---: |
-| 640×384 | 124 (5.17 s) | Res Multistep | 20 | 12 | 66 |
-
-A chain of four actions, the hardest prompt of the set. INT4BQ with the INT8 text encoder ended with the cat inside the pot; INT8 with the INT4 text encoder dropped it in the pot and put a second pot on its head; INT4BQ with the INT4 text encoder showed the pot above the cat and lost it; W4A8 with the INT4 text encoder wore the pot as a hat.
-
-<details>
-<summary>Prompt</summary>
-
-```text
-A 2D hand-drawn cartoon in a bright, flat style: a round orange cat chases a paper airplane across a rooftop, trips, rolls into a flower pot and pops out wearing it as a hat, looking proud. Bold black outlines, simple shapes, playful pizzicato music and cartoon sound effects. No text.
-```
-
-</details>
+---
+
+## More clips on other pages
+
+| Page | What it shows |
+| --- | --- |
+| [Reference Pictures](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Pictures) | Ref2VA with 1, 3 and 9 reference pictures, with prompts in Italian, German and French |
+| [First and Last Frame](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/First-and-Last-Frame) | A clip that starts and ends on given pictures |
+| [Format Comparisons](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Format-Comparisons) | The same scenes with INT8, W4A8, INT4BQ, GGUF and the INT4 text encoder, on an A40 and an RTX 4090 |
+| [Speed Comparisons](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Comparisons) | Anime, claymation and wildlife scenes with ck attention, Sparse Attention and the turbo LoRA with two samplers; turbo clips from a picture |
+| [Getting Started](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Getting-Started#make-your-first-video) | The first test: a bird |
 
 ## All clips at a glance
 
@@ -631,23 +397,16 @@ A 2D hand-drawn cartoon in a bright, flat style: a round orange cat chases a pap
 | [Bus stop](#bus-stop-music-video-style) | Standard + turbo LoRA | 576×1024 | 362 | 8 | 840.8 s |
 | [Neon door](#neon-alley-and-painted-door) | Standard | 576×1024 | 362 | 20 | 1628.1 s |
 | [Motorcycle](#motorcycle-through-a-synthwave-city) | Standard | 1024×576 | 192 | 12 | 380.6 s |
-| [Motorcycle, Sparse Attention](#sparse-attention-integrated) | Standard | 1024×576 | 192 | 12 | 293.7 s |
 | [Bicycle, first frame](#bicycle-in-the-park) | Standard | 768×1152 | 73 | 20 | 349.8 s |
-| [Bicycle, first frame, turbo](#turbo-lora-from-a-picture) | Standard + turbo LoRA | 768×1152 | 73 | 8 | 170.7 s |
 | [Night train, first frame](#night-train) | Standard | 1152×768 | 73 | 20 | 292.4 s |
-| [Night train, first frame, turbo](#turbo-lora-from-a-picture) | Standard + turbo LoRA | 1152×768 | 73 | 8 | 155.7 s |
 | [Kitchen](#cooking-dinner) | Standard | 1152×768 | 73 | 20 | - |
 | [Cafe](#two-friends-in-a-cafe) | Standard | 1152×768 | 73 | 20 | - |
 | [Laundromat](#the-laundromat-torrent) | Standard | 448×672 | 158 | 20 | 196.9 s |
-| [Radio host](#fasth3-a-radio-host) | FastH3 | 960×544 | 73 | 8 | - |
-| [First and last frame](#first-and-last-frame-together) | Standard | 384×576 | 73 | 20 | 72.4 s |
-| [Bird](#first-test-a-bird) | Standard | 640×384 | 22 | 20 | 53.5 s |
+| [Radio host](#a-radio-host) | FastH3 | 960×544 | 73 | 8 | - |
 | [Eros Max, four scenes](#community-checkpoint-h3-eros-max) | Eros Max INT8 | 1152×768 | 73 | 8 | about 140 s each |
 | [Eros Max, bus stop](#bus-stop-with-eros-max) | Eros Max INT8 | 576×1024 | 362 | 8 | 777 s |
-| [Puppy, RTX 4090](#puppy-and-soap-bubbles) | W4A8 + INT4 text encoder | 640×384 | 124 | 20 | 84.3 s |
-| [Boteco, RTX 4090](#two-friends-in-a-boteco-in-portuguese) | W4A8 + INT4 text encoder | 576×768 | 243 | 20 | 363.5 s |
-| [Festival, RTX 4090](#village-festival-from-a-drone) | W4A8 + INT4 text encoder | 960×544 | 243 | 20 | 427.1 s |
-| [Six scenes, six formats](#same-scene-six-formats) | INT8, W4A8, INT4BQ, INT4 text encoder | 576×768, 640×384 | 124 | 20 | 87-240 s each |
+| [Jiraikei, Tokyo](#jiraikei-fashion-in-tokyo-at-night) | FastH3 | 576×768, 640×832 | 124, 226 | 20 | - |
+| [Red dress](#red-dress-in-a-black-and-white-city) | Eros Max INT8 | 576×832 | 209 | 20 | - |
 
 More measurements, including memory, are in [Performance and Memory](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Performance-and-Memory).
 

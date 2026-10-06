@@ -1,6 +1,6 @@
 # First and last frame
 
-H3 can start a video from a picture, end it on another picture, or both. This works the same way Forge Neo handles Wan 2.2: the picture for the **first frame** goes in img2img, and the picture for the **last frame** goes in **ImageStitch Integrated**, which Forge Neo already has.
+H3 can start a video from a picture, end it on another picture, or both. For pictures that define a person, a place or an object instead of a frame, see [Reference Pictures](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Pictures). First and last frame work the same way Forge Neo handles Wan 2.2: the picture for the **first frame** goes in img2img, and the picture for the **last frame** goes in **ImageStitch Integrated**, which Forge Neo already has.
 
 | Input picture | Result |
 | --- | --- |
@@ -41,11 +41,16 @@ Do both: the img2img picture is the first frame and the ImageStitch picture is t
 
 ## Tips
 
+- **Start the prompt with the model's instruction line.** H3 was trained with a fixed first line that says where each picture sits in the clip, for example `For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.` for a first frame. The three lines are in [Writing Prompts](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Writing-Prompts#the-models-layouts).
 - **Use the model's size.** 768 pixels on the short side (768×1152 or 1152×768) gives clean results. The same pictures at 384×576 came out distorted, especially with the turbo LoRA. Make or crop your picture to the same proportions as the video.
 - **Describe what changes, not what is already there.** The picture shows the person and the place; the prompt should say what they do, how the camera moves and what we hear. See the [bicycle and train prompts](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples#starting-from-a-picture).
 - **Any picture works,** not only frames from H3: photos and images from other models were followed with their identity and framing.
-- **Turbo LoRAs work** with first and last frame. At 768p with 8 steps and Shift 6 the bicycle and train clips took less than half the time ([examples](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples#turbo-lora-from-a-picture)).
+- **Turbo LoRAs work** with first and last frame. At 768p with 8 steps and Shift 6 the bicycle and train clips took less than half the time ([examples](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Comparisons#turbo-lora-from-a-picture)).
 - **FastH3** accepts a first frame, but it was distilled for text-to-video, so results from a picture may be weaker. The regular model and the turbo LoRA are the tested choices here.
+- **Make the pictures the natural ends of the action.** The clip always lands on the last picture, so whatever does not fit is forced in: a vase held in a hand, while the prompt grew it on the blowpipe, appeared out of nowhere; a second person in the picture appeared in the clip.
+- **Check the pictures for extras.** Everything in a keyframe is kept, people and objects you did not ask for included.
+- **For both ends, keep what does not change identical.** A last frame redrawn from the first with img2img changed the tent's shape, and the clip morphed it. An image editing model that changes only the light and the person keeps the rest.
+- **Give the clip time.** H3 was trained on clips of about 5 to 15 seconds. In a sub-second test (22 frames) the last frame was not reached; the tested clips with pictures are 73 frames and longer.
 - **Cost:** a first or last frame adds about 15% to the time (59.9 s → 68.9 s on a short clip); both ends 21% (72.4 s).
 
 ## How it works
@@ -63,4 +68,4 @@ The pictures go into both the prompt and the negative prompt, so CFG above 1 als
 - The **Just resize (latent upscale)** resize mode is refused; any other resize mode works.
 - **Inpainting** (img2img masks) is not supported.
 - If the console says `The img2img input image did not reach H3`, set **Settings → VAE → VAE for Encoding** to **Full**.
-- **Multiple reference pictures** (H3's Ref2VA mode, where pictures define characters rather than frames) are not supported yet. Ref2VA checkpoints are refused with a clear message.
+- A Ref2VA checkpoint does not take a first or last frame: with it, the same image inputs hold [reference pictures](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Pictures).

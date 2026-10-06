@@ -27,11 +27,11 @@ The tested starting point, from [Comfy-Org/MiniMax-H3](https://huggingface.co/Co
 | Video VAE | [minimax_h3_video_vae_fp16](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/e5eb578a89295337b8ff433a035929ce0279e0b6/vae/minimax_h3_video_vae_fp16.safetensors) | 4.9 GiB |
 | Audio VAE | [minimax_h3_audio_vae_fp32](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/e5eb578a89295337b8ff433a035929ce0279e0b6/vae/minimax_h3_audio_vae_fp32.safetensors) | 0.6 GiB |
 
-The text encoder includes the vision weights that [first and last frame](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/First-and-Last-Frame) use.
+The text encoder includes the vision weights that [first and last frame](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/First-and-Last-Frame) and [reference pictures](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Pictures) use.
 
-### Smaller set for 24 GB cards
+### Smaller set for 24 GB and 16 GB cards
 
-Swap the checkpoint and the text encoder; the VAEs stay the same. Tested on an RTX 4090 and an A40 on 5 October 2026.
+Swap the checkpoint and the text encoder; the VAEs stay the same. Tested on an RTX 4090 and an A40 on 5 October 2026, and on a 16 GB RTX 2000 Ada with 32 GB of RAM on 6 October ([16 GB Cards](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/16-GB-Cards)).
 
 | Part | File | Size |
 | --- | --- | ---: |
@@ -42,7 +42,7 @@ Swap the checkpoint and the text encoder; the VAEs stay the same. Tested on an R
 - The **INT4 text encoder** gives almost the same clips as the INT8 one: same framing, same action. One cartoon with a chain of four actions (a cat ends up wearing a flower pot as a hat) went wrong with the INT8 checkpoint and the INT4 text encoder - a second pot appeared - and right with the W4A8 checkpoint and the same text encoder.
 - On the RTX 4090 this pair used about **35 GB of system RAM** and ran **about 20% faster** than the INT8 checkpoint, which does not fit in 24 GB with the rest. See [Performance and Memory](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Performance-and-Memory#rtx-4090-24-gb).
 - The same text encoder is also on Civitai (model 2830162, `minimaxH3INT4Convrot_qwen3vl32bInt4`): it is the same file.
-- Six scenes generated in each format, with sound: [Same scene, six formats](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples#same-scene-six-formats).
+- The same scenes generated in each format, with sound: [Format Comparisons](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Format-Comparisons).
 
 ## Checkpoints
 
@@ -56,10 +56,11 @@ Swap the checkpoint and the text encoder; the VAEs stay the same. Tested on an R
 | [`minimax_h3_fl2va_pruned_w4a8_mixed`](https://huggingface.co/Kijai/MiniMax-H3-experimental/blob/main/minimax_h3_fl2va_pruned_w4a8_mixed.safetensors) (Kijai) | 11.7 GiB | **Works.** Recommended for 24 GB cards: same quality as INT8, same speed on the A40, faster on the RTX 4090. |
 | [`minimax_h3_fl2va_pruned_INT4BQ`](https://huggingface.co/tsolful/Minimax_H3_INT4MixedConvRot/blob/main/minimax_h3_fl2va_pruned_INT4BQ.safetensors) (tsolful, INT4 and INT8 layers) | 14.8 GiB | **Works**, acceptable. Pictures and sound are fine, but it follows the actions less precisely: a skater rode toward the camera instead of being tracked, Holi powder was not thrown up. W4A8 is smaller and better. |
 | [`minimax_h3_fl2va_pruned_int4_convrot`](https://huggingface.co/Merserk/MiniMax-H3-INT4-ConvRot) (Merserk; also Civitai model 2830162) | 10.6 GiB | **Loads, not recommended.** About 25% faster per step, but the quality breaks down: the bird of the first test vanished from the clip. Its INT4 *text encoder* is good. |
-| [`minimax_h3_fl2va_pruned-Q4_K.gguf`](https://huggingface.co/unsloth/MiniMax-H3-GGUF/blob/main/minimax_h3_fl2va_pruned-Q4_K.gguf) (unsloth) | 10.6 GiB | **Works.** The slowest format (Forge dequantizes it at every step), with the RAM of the W4A8 set. Other GGUF builds from Q2_K to Q8_0 load the same way. |
+| [`minimax_h3_fl2va_pruned-Q4_K.gguf`](https://huggingface.co/unsloth/MiniMax-H3-GGUF/blob/main/minimax_h3_fl2va_pruned-Q4_K.gguf) (unsloth) | 10.6 GiB | **Works.** Close to W4A8 to watch and listen to, but the slowest format (Forge dequantizes it at every step), with the RAM of the W4A8 set. Other GGUF builds from Q2_K to Q8_0 load the same way. |
 | GGUF IQ1/IQ2/IQ3/IQ4 builds | | **Refused:** Forge Neo cannot dequantize these types. |
 | H3 Eros Max beta5, INT8 and W4A8 (Civitai) | 13 GiB (W4A8) | **Works.** See [community checkpoints](#community-checkpoints). |
-| `minimax_h3_ref2va_*` (reference-to-video) | | **Refused:** the Ref2VA mode is not supported yet. Its tensors are identical to FL2VA, so the name is how it is told apart. |
+| [`minimax_h3_ref2va_pruned_int8_convrot`](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/e5eb578a89295337b8ff433a035929ce0279e0b6/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors) (Comfy-Org) | 19.5 GiB | **Works**: the [reference pictures](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Pictures) mode, up to 9 pictures. Its tensors are identical to FL2VA, so the extension tells them apart by `ref2va` in the file name. |
+| [`minimax_h3_ref2va_pruned_w4a8_mixed`](https://huggingface.co/Kijai/MiniMax-H3-experimental/blob/main/minimax_h3_ref2va_pruned_w4a8_mixed.safetensors) (Kijai) | 11.0 GiB | **Works**, the same quality and speed as the INT8 Ref2VA on the A40. |
 
 "Pruned" checkpoints store the per-block modulation layers in a compact shared form; they are smaller and need less RAM than the full ones. The extension reads both forms.
 
@@ -88,7 +89,8 @@ The text encoder only runs while the prompt is encoded, so its precision does no
 | File | Status |
 | --- | --- |
 | [`minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16`](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/e5eb578a89295337b8ff433a035929ce0279e0b6/loras/minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors) (Comfy-Org, 1.8 GiB) | **Works.** 208 keys, none skipped. |
-| [larryvrh turbo LoRA](https://huggingface.co/larryvrh/MiniMax-H3-Turbo-Lora), v4 step600 ema | **Works.** 208 keys, none skipped. |
+| [`minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16`](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/e5eb578a89295337b8ff433a035929ce0279e0b6/loras/minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors) (Comfy-Org, 1.8 GiB), for Ref2VA | **Works**, but the sound is poor at its 4 steps. |
+| [larryvrh turbo LoRAs](https://huggingface.co/larryvrh/MiniMax-H3-Turbo-Lora) (4-step and v4) | **Not supported yet:** keys without the `diffusion_model.` prefix, and per-block `adaln_proj` layers that pruned checkpoints do not have. |
 | INT8 repacks of LoRAs | Not supported yet. |
 
 See [Speed Options](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Options#turbo-loras) for the settings and the RAM note.

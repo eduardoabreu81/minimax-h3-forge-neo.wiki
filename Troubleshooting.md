@@ -20,9 +20,8 @@ The extension explains what is wrong instead of failing silently. Its messages a
 | `More than one H3 ... is selected.` | Keep only one text encoder, one video VAE and one audio VAE. |
 | `Unrecognized H3 component: <file>` | A selected module is not an H3 file (for example a VAE from another model). Deselect it. |
 | `The selected checkpoint is not a recognized H3 diffusion model.` | The checkpoint is not H3, or uses a format that is not supported. |
-| `Ref2VA checkpoints (reference-to-video) are not supported yet.` | Use an FL2VA checkpoint such as `minimax_h3_fl2va_pruned_int8_convrot`. |
 | `The NVFP4 AWQ text encoder does not encode prompts correctly in Forge Neo yet.` | Use `qwen3vl_32b_minimax_h3_int8_convrot`, or the INT4 text encoder for a smaller file. |
-| `<file>: GGUF text encoders are not supported yet.` | Select a safetensors text encoder: the INT8 one, or the [INT4 one](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Models#smaller-set-for-24-gb-cards) for less RAM. |
+| `<file>: GGUF text encoders are not supported yet.` | Select a safetensors text encoder: the INT8 one, or the [INT4 one](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Models#smaller-set-for-24-gb-and-16-gb-cards) for less RAM. |
 | `<file> uses GGUF types Forge Neo cannot dequantize (IQ1_S...)` | Forge Neo reads GGUF builds from Q2_K to Q8_0, not the IQ ones. Pick a Q-type build. |
 | `<file>: GGUF is supported for the H3 diffusion model only.` | A GGUF VAE was selected; use the safetensors VAEs. |
 | `Selected H3 component is unavailable: <file>. Refresh the model list.` | The file was moved or deleted. Refresh the lists. |
@@ -49,7 +48,10 @@ The extension explains what is wrong instead of failing silently. Its messages a
 | `Sparse Attention Integrated: H3 sparse attention (...)` (console) | H3's own sparse attention is in use. With **Verbose** on, each block reports whether it ran sparse or dense and why. |
 | `on-the-fly LoRA: N INT8 layers stay quantized` (console) | Normal in **Automatic (fp16 LoRA)** mode: the LoRA is added as a separate term. |
 | A person or object "morphs" while turning, with Sparse Attention on | Set its **Timestep Range** to 0.50 - 1.00 and **Extra Tokens** to 256, or turn it off for that clip. See [Speed Options](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Options#sparse-attention-integrated). |
-| `N images in ImageStitch Integrated: H3 uses the first one as the last frame.` (console) | Keep only one image in the gallery if you meant another. |
+| `N images in ImageStitch Integrated: H3 uses the first one as the last frame.` (console) | With an FL2VA checkpoint the gallery holds one last frame. Keep only one image, or select a Ref2VA checkpoint for [reference pictures](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Pictures). |
+| `A Ref2VA checkpoint takes reference pictures, not a first or last frame.` | Select an FL2VA checkpoint for first and last frame, or write a reference prompt for the Ref2VA one. |
+| `Reference pictures need a Ref2VA checkpoint.` | Select a checkpoint with `ref2va` in its name. The extension tells the modes apart by the file name, since their tensors are identical. |
+| `H3 Ref2VA takes up to 9 reference pictures; 10 were given` | Remove pictures from the ImageStitch Integrated gallery. In img2img the input image counts as `<Picture 1>`. |
 
 ## The video file
 
@@ -69,7 +71,8 @@ The extension explains what is wrong instead of failing silently. Its messages a
 | Forge is killed (or the console just stops) while loading H3 | Not enough system RAM: H3 needs about 50 GiB with the tested files. Close other programs and start Forge fresh before loading H3. |
 | Killed while adding a turbo LoRA or during a long clip with a LoRA | Set **Diffusion in Low Bits** to **Automatic (fp16 LoRA)** and load the model again. See [Speed Options](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Options#turbo-loras-and-system-ram). |
 | Killed when changing the text encoder | Restart Forge, then select the new text encoder before generating. |
-| `CUDA out of memory` | Turn on **Never OOM Integrated** with the UNet always offloaded, or use fewer frames or a smaller size. On a 24 GB card, use the [smaller set](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Models#smaller-set-for-24-gb-cards). Once, the first GGUF clip after loading the model ran out by a few MB and the same clip then ran normally: try again before changing settings. |
+| `CUDA out of memory` at the first step on a 16 GB card, with gigabytes "reserved but unallocated" | Start Forge Neo with `--cuda-malloc`: the memory the text encoder left behind is fragmented. See [16 GB Cards](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/16-GB-Cards). |
+| `CUDA out of memory` | Turn on **Never OOM Integrated** with the UNet always offloaded, or use fewer frames or a smaller size. On a 24 GB card, use the [smaller set](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Models#smaller-set-for-24-gb-and-16-gb-cards). Once, the first GGUF clip after loading the model ran out by a few MB and the same clip then ran normally: try again before changing settings. |
 | `released the replaced H3 model without copying it to system RAM` (console) | Normal: the extension frees H3 before Forge loads another model, to avoid running out of RAM. |
 
 ## Quality
@@ -83,6 +86,9 @@ The extension explains what is wrong instead of failing silently. Its messages a
 | The last event of the prompt is missing | Give it time: put events in order with timings and leave room at the end, or use more frames. |
 | Unwanted music | Say "No music" in the prompt. At CFG 1 the negative prompt is ignored. |
 | A different video from ComfyUI with the same seed | Expected: Forge and ComfyUI produce noise differently. |
+| A reference person or object does not look like the picture | Describe in `subject_definitions` what to keep (face, hair, clothes, shape) and use the full-reference format; see [Reference Pictures](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Pictures#writing-the-prompt). |
+| Poor sound with the Ref2VA turbo LoRA | Expected at its 4 steps; use 20 steps for clips with speech or music. |
+| The last frame is not reached | Start the prompt with the model's instruction line ([Writing Prompts](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Writing-Prompts#the-models-layouts)) and give the clip a few seconds. |
 
 ## Reporting a problem
 

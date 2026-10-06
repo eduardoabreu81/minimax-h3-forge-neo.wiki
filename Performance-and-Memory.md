@@ -1,6 +1,6 @@
 # Performance and memory
 
-Unless a section says otherwise, everything here was measured on **one NVIDIA A40 (48 GB VRAM)** with **about 50 GB of system RAM** (a 46.6 GiB container limit) on RunPod, between 3 and 4 October 2026. The [RTX 4090](#rtx-4090-24-gb) and [4-bit format](#4-bit-formats-on-the-a40) sections are from 5 October 2026. Forge Neo `97b26fb` (`neo-2.29.2`), Python 3.13, Torch 2.13 with CUDA 13.0, comfy-kitchen 0.2.36, PyTorch SDPA attention. These are individual measurements, not guarantees: other GPUs, drives and settings will differ.
+Unless a section says otherwise, everything here was measured on **one NVIDIA A40 (48 GB VRAM)** with **about 50 GB of system RAM** (a 46.6 GiB container limit) on RunPod, between 3 and 4 October 2026. The [RTX 4090](#rtx-4090-24-gb), [4-bit format](#4-bit-formats-on-the-a40) and [attention and Ref2VA](#attention-turbo-samplers-and-ref2va) sections are from 5 October 2026. Forge Neo `97b26fb` (`neo-2.29.2`), Python 3.13, Torch 2.13 with CUDA 13.0, comfy-kitchen 0.2.36, PyTorch SDPA attention. These are individual measurements, not guarantees: other GPUs, drives and settings will differ.
 
 ## Generation times
 
@@ -24,7 +24,6 @@ Full request time through Forge's API, which runs the same processing as the Gen
 | Clip | Size | Frames | Setup | Time |
 | --- | --- | ---: | --- | ---: |
 | Laundromat | 448×672 | 158 | Comfy-Org turbo LoRA, 8 steps | 108.0 s |
-| Laundromat | 448×672 | 158 | larryvrh turbo LoRA, 8 steps | 127.5 s |
 | Night train, first frame | 1152×768 | 73 | Turbo LoRA, 8 steps, Shift 6 | 155.7 s |
 | Bicycle, first frame | 768×1152 | 73 | Turbo LoRA, 8 steps, Shift 6 | 170.7 s |
 | Everyday scenes | 1152×768 | 73 | Eros Max INT8, 8 steps | about 140 s |
@@ -112,6 +111,27 @@ Same A40 as above, 5 October 2026, h3 preset, six prompts (speech, a close-up po
 | INT4 (Merserk), bird test | 1.73 s (INT8: 2.34 s) | | broken: the bird vanished |
 
 On the A40 the 4-bit formats save disk and RAM, not time.
+
+## Attention, turbo samplers and Ref2VA
+
+A40 with about 50 GB of RAM, 5 October 2026, Forge Neo `d70373e` with comfy-kitchen 0.2.37, W4A8 checkpoints and the INT4 text encoder. Sampling time only.
+
+| Clip | Setup | Sampling |
+| --- | --- | ---: |
+| Anime, 576×768, 141 frames | SDPA 20 / ck attention 20 / turbo 8 / turbo ER SDE + Beta 9 | 169 / 155 / 60 / 70 s |
+| Claymation, 640×384, 124 frames | same | 65 / 63 / 23 / 27 s |
+| Fox, 960×544, 124 frames | same | 178 / 160 / 63 / 72 s |
+| Fox | ck attention + Sparse Attention from 0.50 | 147 s |
+| Ref2VA, 960×544, 124 frames | 0 / 1 / 3 reference pictures | 185 / 199 / 238 s |
+| Ref2VA, same | 3 pictures, INT8 checkpoint | 238 s |
+| Ref2VA, same | 3 pictures, ref2v turbo LoRA, 4 steps | 36 s |
+| Ref2VA, 960×544, 141 frames | 9 reference pictures | 416 s |
+
+ck attention: see [Speed Options](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Options#ck-attention). The clips are in [Speed Comparisons](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Comparisons) and [Reference Pictures](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Pictures).
+
+## 16 GB cards
+
+An RTX 2000 Ada (16 GB) with 32 GB of RAM ran the smaller set: 5.7 s per step at 640×384 with Forge's `--cuda-malloc`, 73.2 s per step for 8 seconds at 960×544 with Never OOM. All times and what made it fit are on [16 GB Cards](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/16-GB-Cards).
 
 ## System RAM
 

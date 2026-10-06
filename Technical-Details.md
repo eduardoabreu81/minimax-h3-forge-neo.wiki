@@ -1,6 +1,6 @@
 # Technical details
 
-How version 0.5.0 runs MiniMax H3 inside Forge Neo. For everyday use, see [Getting Started](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Getting-Started).
+How version 0.6.0 runs MiniMax H3 inside Forge Neo. For everyday use, see [Getting Started](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Getting-Started).
 
 ## Overview
 
@@ -15,7 +15,7 @@ Version 0.1.2 ran H3 through a separate DiffSynth pipeline installed into Forge'
 H3 generates **video and audio together** in one diffusion transformer.
 
 - **DiT.** Video latents, audio latents and the prompt are packed into one sequence and processed jointly, so picture and sound are generated in sync rather than one after the other. The extension reads both the pruned (compact shared modulation) and the full checkpoint layouts, and the bank of per-step heads that H3 uses.
-- **Text encoder.** Qwen3-VL 32B, built on Forge Neo's own Qwen3-VL implementation with H3's differences (50 layers, no final norm). The prompt goes in without a chat template, as H3 was trained. The vision part reads the first and last frame pictures.
+- **Text encoder.** Qwen3-VL 32B, built on Forge Neo's own Qwen3-VL implementation with H3's differences (50 layers, no final norm). The prompt goes in without a chat template, as H3 was trained. The vision part reads the first and last frame pictures and the reference pictures.
 - **Video VAE.** 24 latent channels, 16× smaller than the picture on each side. The Comfy-Org files load directly; the original MiniMax files are converted on load (their weight-normalized layers are folded), with identical output.
 - **Audio VAE.** Stereo audio, decoded together with the video frames.
 - **Tokenizer.** Shipped with the extension; no processor download is needed.
@@ -38,6 +38,10 @@ Forge swallows exceptions raised inside script callbacks, so a rejected request 
 ### First and last frame
 
 Ported from ComfyUI's MiniMax H3 image-to-video node. Each picture goes to the text encoder as `<Picture 1>: ` or `<Picture 2>: ` followed by the image, before the prompt, each text segment tokenized on its own and the vision blocks tagged as video. The video VAE also encodes each picture into a condition at frame 0 or at the last frame. Pictures go into both the prompt and the negative prompt. In img2img, Forge's own resize gives the first frame; the last frame is read from the ImageStitch Integrated arguments and cover-cropped to the output size.
+
+### Reference pictures (Ref2VA)
+
+Ported from ComfyUI's MiniMaxH3ReferenceToVideo node. Ref2VA checkpoints have the same tensors as FL2VA ones, so the mode comes from the checkpoint's file name. The pictures come from Forge's own inputs (the img2img input image as `<Picture 1>`, then the ImageStitch Integrated gallery), up to 9. Each keeps its aspect ratio and is scaled down, never up, to the clip's pixel area with its sides rounded to 32 (ComfyUI's "match" size). Each goes to the text encoder as `<Picture i>: ` with the image, like keyframes, and the video VAE encodes it as one latent frame on its own grid. In the packed sequence the reference blocks sit between the text and the generated video and audio, so the target timeline starts after them; Sparse Attention keeps them as exact key blocks.
 
 ### Live preview
 
@@ -62,6 +66,7 @@ H3 samples the sound on its own flow schedule, derived from the video one with i
 - **Model discovery** reads only file headers: the safetensors JSON header, or the GGUF tensor table. Quantized safetensors files name their per-layer format in `_quantization_metadata` or in small `comfy_quant` JSON tensors; those few bytes are the only tensor data read before Forge loads a file, and give the format shown in the Components list.
 - **GGUF checkpoints** go through Forge Neo's own GGUF loader (the tensor names match the safetensors ones). The layers H3 keeps in fp32 are unwrapped from Forge's GGUF parameter type before they are restored.
 - **Switching models:** Forge moves the outgoing model from VRAM to system RAM before dropping it. With H3 that copy alone could exhaust RAM, so the extension releases a replaced H3 model before Forge loads the next one. Measured: a 12.4 GiB peak instead of 46.3 GiB, 7.9 s, and an identical result when switching back.
+- **File-backed weights.** Forge loads safetensors and GGUF weights as views of the mapped file. When an H3 part returns from VRAM (the text encoder after the prompt, the DiT with Never OOM), Forge would copy it into anonymous system RAM; the extension points every weight that is still the loader's view back to it instead (`native/filebacked.py`), so the pages stay reclaimable. Quantized weights are matched by their packed data. This is what fits H3 in 32 GB of RAM.
 - **Settings that force a reload** while H3 is loaded make Forge reload H3 from disk instead of moving it to RAM.
 - **LoRAs:** in Forge's default mode a LoRA is merged into the INT8 weights, which costs nothing per step. In **Automatic (fp16 LoRA)** mode it is applied on the fly, with no second copy of the weights; Forge would then rebuild each patched weight in full precision at every step. For one DiT forward the extension sets plain LoRA patches aside, lets the layer run its INT8 kernel and adds strength × alpha × up(down(x)); Forge's own state is restored afterwards. This halves the cost of the on-the-fly mode. DoRA and other variants keep Forge's path.
 
@@ -73,21 +78,21 @@ At startup, before hooking anything, the extension checks that the running Forge
 
 | | |
 | --- | --- |
-| GPU tests | NVIDIA A40 48 GB with about 50 GB RAM; RTX 4090 24 GB with 86 GB RAM; RunPod |
-| Forge Neo | `97b26fb` (`neo-2.29.2`) |
+| GPU tests | NVIDIA A40 48 GB with about 50 GB RAM; RTX 4090 24 GB with 86 GB RAM; RTX 2000 Ada 16 GB with 31 GB RAM; RunPod |
+| Forge Neo | `d70373e` (the minimum since 0.6.0); earlier tests on `97b26fb` |
 | Python / Torch | 3.13 / 2.13 with CUDA 13.0 |
-| comfy-kitchen | 0.2.36, CUDA backend |
+| comfy-kitchen | 0.2.37, CUDA backend |
 | Attention | PyTorch SDPA |
 | Port source | ComfyUI `e9027f2` |
 | Model files | Comfy-Org/MiniMax-H3 `e5eb578`, MiniMaxAI/MiniMax-H3 `42ed227` |
 
 ## Tests
 
-61 CPU tests run without a GPU or model weights:
+101 CPU tests run without a GPU or model weights:
 
 - the DiT, text encoder and VAE layouts against the real tensor names and shapes of nine published files (headers only);
 - toy-sized forward passes of both modulation forms, the packed sequence against the per-stream forward, masked rows, and the VAE frame grid and audio rate;
-- keyframe tokens and condition rows;
+- keyframe tokens and condition rows, reference sizes, order and limits;
 - Forge's generation order replayed with stand-ins and the real engine at toy size: txt2img, img2img, last frame, both, and the refusals;
 - request rules, header inspection, the UI panel and the MP4 export with stereo sound.
 
@@ -107,8 +112,10 @@ python -m ruff check .
 | `forge_h3/models.py` | Header inspection and component resolution |
 | `forge_h3/contracts.py` | Request, frame and size rules; pending errors |
 | `forge_h3/keyframes.py` | Last frame from ImageStitch Integrated |
+| `forge_h3/references.py` | Ref2VA reference pictures from img2img and ImageStitch Integrated |
 | `forge_h3/media.py` | MP4 export with sound |
 | `forge_h3/ui.py`, `ui_state.py` | H3 panel and the adaptation of Forge's controls |
+| `forge_h3/native/filebacked.py` | Weights back to their file views when they leave VRAM |
 | `forge_h3/native/` | The model itself: DiT, text encoder and engine, VAEs, packed streams, Forge hooks, preset, preview decoder |
 | `tests/` | CPU tests and Forge stand-ins |
 
