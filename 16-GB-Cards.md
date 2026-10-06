@@ -2,7 +2,7 @@
 
 H3 runs on a **16 GB card with 32 GB of system RAM** since version 0.6.0. Everything on this page was measured on an NVIDIA RTX 2000 Ada (16 GB) with a 31 GB memory limit on RunPod, on 6 October 2026, Forge Neo `d70373e` with comfy-kitchen 0.2.37.
 
-[![A grey wizard on a stone bridge raises his staff and roars: You shall run on sixteen gigabytes of VRAM on Forge Neo](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/gandalf-16gb.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/gandalf-16gb.mp4)
+[![A grey wizard on a stone bridge raises his staff and roars: You shall run on sixteen gigabytes of VRAM on Forge Neo](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/gandalf-16gb-subtitled.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/gandalf-16gb.mp4)
 
 *"You shall run... on sixteen gigabytes of VRAM... on Forge Neo!"* 960×544, 192 frames (8 seconds), 20 steps, made on that card with the GGUF checkpoint and Never OOM in 27 minutes. The first frame is a picture made with Krea 2 Turbo in Forge Neo.
 

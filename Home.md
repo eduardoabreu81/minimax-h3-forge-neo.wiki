@@ -2,7 +2,7 @@
 
 Generate **videos with sound** with [MiniMax H3](https://github.com/MiniMax-AI/MiniMax-H3) inside [Forge Neo](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo). You use the same checkpoint selector, prompt box and **Generate** button as for any other model; H3 makes the picture and the sound together and Forge saves them as one MP4.
 
-[![A grey wizard on a stone bridge raises his staff and roars: You shall run on sixteen gigabytes of VRAM on Forge Neo](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/gandalf-16gb.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/gandalf-16gb.mp4)
+[![A grey wizard on a stone bridge raises his staff and roars: You shall run on sixteen gigabytes of VRAM on Forge Neo](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/gandalf-16gb-subtitled.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/gandalf-16gb.mp4)
 
 *"You shall run... on sixteen gigabytes of VRAM... on Forge Neo!"* Made by this extension on a 16 GB card with 32 GB of RAM ([how](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/16-GB-Cards)).
 
