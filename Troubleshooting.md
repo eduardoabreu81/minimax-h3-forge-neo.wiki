@@ -51,6 +51,15 @@ The extension explains what is wrong instead of failing silently. Its messages a
 | `N images in ImageStitch Integrated: H3 uses the first one as the last frame.` (console) | With an FL2VA checkpoint the gallery holds one last frame. Keep only one image, or select a Ref2VA checkpoint for [reference pictures](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Pictures). |
 | `A Ref2VA checkpoint takes reference pictures, not a first or last frame.` | Select an FL2VA checkpoint for first and last frame, or write a reference prompt for the Ref2VA one. |
 | `Reference pictures need a Ref2VA checkpoint.` | Select a checkpoint with `ref2va` in its name. The extension tells the modes apart by the file name, since their tensors are identical. |
+| `H3 reference videos must last at least 2 seconds` / `H3 reference audio must last 2 to 15 seconds` | Use longer clips; audio clips longer than 15 seconds must be cut first. |
+| `... lasts 40.00 s: H3 uses its first 15.00 s` (console) | Normal: reference videos may last 15 seconds in all, and a longer one is cut to its first seconds, sound included. |
+| `H3 reference videos may last 15 seconds in all; ... would get 0.0 of them` | The videos before it already used the 15 seconds: remove a video or use shorter ones. |
+| `Soundtrack ... needs a reference video` / `... has no sound` | The chosen **Soundtrack** needs that source, with sound; or choose **Generated**. |
+| `Select a Fun ControlNet model under H3 Control` / `Fun ControlNet ... was not found` | Put the Fun ControlNet in `models/ControlNet`, press 🔄 and select it. See [Motion Control](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Motion-Control#setup). |
+| `H3 inpainting needs the video to redraw` | Add the source video, or a control video, next to the mask. |
+| `Forge Neo has no ... preprocessor` | Forge's built-in ControlNet extensions must be enabled. |
+| `Acc (PDD) LoRA with 32 heads: it is made for the Euler sampler` (console) | Switch the sampler to **Euler** and use 8 steps. |
+| The clip follows the prompt more than the control video | Describe the person and the place, not the moves, and leave out the pose or the direction the person faces. See [Motion Control](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Motion-Control#tips). |
 | `H3 Ref2VA takes up to 9 reference pictures; 10 were given` | Remove pictures from the ImageStitch Integrated gallery. In img2img the input image counts as `<Picture 1>`. |
 
 ## The video file
@@ -73,6 +82,7 @@ The extension explains what is wrong instead of failing silently. Its messages a
 | Killed when changing the text encoder | Restart Forge, then select the new text encoder before generating. |
 | `CUDA out of memory` at the first step on a 16 GB card, with gigabytes "reserved but unallocated" | Start Forge Neo with `--cuda-malloc`: the memory the text encoder left behind is fragmented. See [16 GB Cards](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/16-GB-Cards). |
 | `CUDA out of memory` | Turn on **Never OOM Integrated** with the UNet always offloaded, or use fewer frames or a smaller size. On a 24 GB card, use the [smaller set](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Models#smaller-set-for-24-gb-and-16-gb-cards). Once, the first GGUF clip after loading the model ran out by a few MB and the same clip then ran normally: try again before changing settings. |
+| `CUDA out of memory` with a long reference video | Use a smaller reference video, about 288×512: it shows the motion as well and costs much less. See [Reference Videos and Sound](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Videos-and-Sound#tips). |
 | `released the replaced H3 model without copying it to system RAM` (console) | Normal: the extension frees H3 before Forge loads another model, to avoid running out of RAM. |
 
 ## Quality

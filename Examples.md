@@ -1,6 +1,6 @@
 # Examples
 
-Every clip on this page was generated **inside Forge Neo** by this extension (native backend, versions 0.3.0 to 0.6.0), with picture and sound made together. Nothing was upscaled, retimed or edited afterwards: these are the MP4 files exactly as Forge saved them.
+Every clip on this page was generated **inside Forge Neo** by this extension (native backend, versions 0.3.0 to 0.7.0), with picture and sound made together. Nothing was upscaled, retimed or edited afterwards: these are the MP4 files exactly as Forge saved them.
 
 Click a preview to download the **MP4 with sound**. The previews are silent GIFs at a lower frame rate; the sound is a big part of these clips, so listen to the MP4.
 
@@ -16,6 +16,7 @@ Click a preview to download the **MP4 with sound**. The previews are silent GIFs
 - [FastH3](#fasth3)
 - [Community checkpoint: H3 Eros Max](#community-checkpoint-h3-eros-max)
 - [More from the author](#more-from-the-author)
+- [Skin close-ups: Acc LoRA and Singularity](#skin-close-ups-acc-lora-and-singularity)
 - [More clips on other pages](#more-clips-on-other-pages)
 - [All clips at a glance](#all-clips-at-a-glance)
 
@@ -493,6 +494,68 @@ No subtitles, no text.
 
 ---
 
+## Skin close-ups: Acc LoRA and Singularity
+
+New in 0.7.0. A potter speaks to the camera in a tight close-up, from one [reference picture](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Pictures) made with Krea 2 Turbo. The prompt asks for real, unretouched skin; fal's [Realism People LoRA](https://huggingface.co/fal/MiniMax-H3-Realism-People-LoRA) (trigger `r34l1sm`) helps with it.
+
+| Reference picture | |
+| --- | --- |
+| <img src="https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/ref-potter.jpg" alt="A woman with short silver-grey hair and freckles in a clay-stained denim apron" width="300"> | All four clips: Ref2VA, 1472×832, 124 frames (5.17 s), 8 steps, seed 1103, A40 |
+
+### Turbo LoRA or Acc LoRA
+
+The same clip with the Ref2V turbo LoRA (Res Multistep) and with alibaba-pai's Ref2VA [Acc 8-Step LoRA](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Options#acc-8-step-loras) (Euler), both with the People LoRA. Both kept the face and the skin.
+
+[![Turbo LoRA on the left, Acc LoRA on the right](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/potter-acc-compare.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/potter-acc.mp4)
+
+| Clip | Model | Sampler | Time |
+| --- | --- | --- | ---: |
+| [Turbo + People](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/potter-turbo-people.mp4) | Ref2VA INT8 + Ref2V turbo 8-step 768p + People | Res Multistep | 382.6 s |
+| [Acc + People](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/potter-acc.mp4) | Ref2VA INT8 + Ref2VA Acc 8-Step + People | Euler | 409.2 s |
+
+### The official Ref2VA or the Singularity fine-tune
+
+The turbo recipe without the People LoRA on the official Ref2VA checkpoint, and the full recipe on [Singularity v1.3](https://huggingface.co/WarmBloodAban/Minimax-h3_Singularity), a community Ref2VA fine-tune (`Minimax-h3_Singularity_ref2va_Pruned_v1.3_int8`). The official checkpoint gives good skin; Singularity's is the most natural we have seen.
+
+[![The official Ref2VA on the left, Singularity on the right](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/potter-singularity-compare.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/potter-singularity.mp4)
+
+| Clip | Model | Sampler | Time |
+| --- | --- | --- | ---: |
+| [Official Ref2VA](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/potter-base.mp4) | Ref2VA INT8 + Ref2V turbo 8-step 768p | Res Multistep | 395.0 s |
+| [Singularity v1.3](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/potter-singularity.mp4) | Singularity v1.3 INT8 + Ref2V turbo 8-step 768p + People | Res Multistep | 431.2 s |
+
+<details>
+<summary>Prompt</summary>
+
+```text
+r34l1sm
+
+subject_definitions:
+<Subject 1> is the woman from <Picture 1>, preserving her short silver-grey hair, hazel eyes, light freckles, laugh lines, clay-stained denim apron and cream linen shirt.
+
+summary:
+[reference generation] The target video is a 5-second widescreen head-and-shoulders close-up of <Subject 1> in her pottery studio, speaking two warm sentences straight to the camera while holding a freshly thrown clay bowl.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): fully_preserved - same face, hair, freckles and clothes throughout; only her head, eyes, mouth and hands move.
+<Subject 1>'s skin: fully_preserved - real unretouched skin with a dry natural matte surface and visible pores for the whole video.
+
+detailed_description:
+The target video is a 5-second single continuous widescreen shot in cinematic photorealistic live action, calm and warm.
+[Shot 1] A head-and-shoulders close-up frames <Subject 1>, her face taking about a third of the frame width, eye-level camera on a locked tripod, shallow depth of field; behind her, wooden shelves of unglazed bowls stay softly blurred. A large frontal wrap-around softbox just above the camera lights her face evenly, with a ring-shaped catchlight in her eyes. Her skin is the star of the shot: real unretouched skin with a dry natural matte surface, visible fine pores, fine peach fuzz catching the light, faint freckles and slight natural unevenness; her forehead, nose bridge, cheeks and chin are matte like powder-fresh bare skin. She lifts the wet grey clay bowl slightly into view at chest height, glances down at it with a small smile, then looks back into the lens and (S1) says in a warm, low, unhurried voice: <d>[English] Every piece starts as a lump of nothing. That's the part I love most.</d> She speaks only these lines, with accurate lip sync, and holds a gentle smile to the last frame, blinking naturally.
+
+overall_soundscape: Quiet studio room tone, a faint creak of the wooden stool, her voice close to the microphone, warm and clear.
+
+non_diegetic_music: None.
+<lora:minimax_h3_ref2v_turbo_8step_v1.0_768p_comfyui_bf16:1> <lora:h3-realism-people-t2v-i2v-r2v:1>
+```
+
+Without the People LoRA, the first line (`r34l1sm`) and `<lora:h3-realism-people-t2v-i2v-r2v:1>` are left out; with the Acc LoRA, the turbo LoRA tag becomes `<lora:MiniMax-H3-Ref2VA-Acc-8Step_pruned_comfy:1>`.
+
+</details>
+
+More 0.7.0 clips are on their own pages: a voice from another clip in [Reference Videos and Sound](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Videos-and-Sound#example-a-voice-from-another-clip), a walk and a dance in [Motion Control](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Motion-Control#examples), and swapped dancers and basketball players in [Character Swap](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Character-Swap).
+
 ---
 
 ## More clips on other pages
@@ -501,6 +564,9 @@ No subtitles, no text.
 | --- | --- |
 | [Reference Pictures](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Pictures) | Ref2VA with 1, 3 and 9 reference pictures, with prompts in Italian, German and French |
 | [First and Last Frame](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/First-and-Last-Frame) | A clip that starts and ends on given pictures |
+| [Reference Videos and Sound](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Videos-and-Sound) | A voice from another clip as the guide, with and without the Acc LoRA |
+| [Motion Control](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Motion-Control) | A walk redrawn with canny, cherry trees by inpainting, a dance with pose control |
+| [Character Swap](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Character-Swap) | Dancers and basketball players swapped with the Character Swap LoRA or a motion-only reference |
 | [Format Comparisons](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Format-Comparisons) | The same scenes with INT8, W4A8, INT4BQ, GGUF and the INT4 text encoder, on an A40 and an RTX 4090 |
 | [Speed Comparisons](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Comparisons) | Anime, claymation and wildlife scenes with ck attention, Sparse Attention and the turbo LoRA with two samplers; turbo clips from a picture |
 | [Getting Started](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Getting-Started#make-your-first-video) | The first test: a bird |

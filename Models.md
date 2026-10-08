@@ -12,6 +12,7 @@ The extension recognizes files by their **tensor layout and quantization**, not 
 | Text encoder | `models/text_encoder` | **VAE / Text Encoder** |
 | Video VAE, audio VAE | `models/VAE` | **VAE / Text Encoder** |
 | LoRAs | `models/Lora` | the prompt, `<lora:name:weight>` |
+| Fun ControlNet | `models/ControlNet` | **Control** in the MiniMax H3 panel |
 | Preview decoder (taeh3) | `models/VAE-taesd` | downloaded automatically |
 
 Select exactly one text encoder, one video VAE and one audio VAE. The **Components** section of the MiniMax H3 panel shows what was recognized.
@@ -60,6 +61,7 @@ Swap the checkpoint and the text encoder; the VAEs stay the same. Tested on an R
 | GGUF IQ1/IQ2/IQ3/IQ4 builds | | **Refused:** Forge Neo cannot dequantize these types. |
 | H3 Eros Max beta5, INT8 and W4A8 (Civitai) | 13 GiB (W4A8) | **Works.** See [community checkpoints](#community-checkpoints). |
 | [`minimax_h3_ref2va_pruned_int8_convrot`](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/e5eb578a89295337b8ff433a035929ce0279e0b6/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors) (Comfy-Org) | 19.5 GiB | **Works**: the [reference pictures](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Pictures) mode, up to 9 pictures. Its tensors are identical to FL2VA, so the extension tells them apart by `ref2va` in the file name. |
+| [`Minimax-h3_Singularity_ref2va_Pruned_v1.3_int8`](https://huggingface.co/WarmBloodAban/Minimax-h3_Singularity) (WarmBloodAban) | | **Works**, a Ref2VA fine-tune; the most natural skin in our close-ups. See [Examples](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples#the-official-ref2va-or-the-singularity-fine-tune). |
 | [`minimax_h3_ref2va_pruned_w4a8_mixed`](https://huggingface.co/Kijai/MiniMax-H3-experimental/blob/main/minimax_h3_ref2va_pruned_w4a8_mixed.safetensors) (Kijai) | 11.0 GiB | **Works**, the same quality and speed as the INT8 Ref2VA on the A40. |
 
 "Pruned" checkpoints store the per-block modulation layers in a compact shared form; they are smaller and need less RAM than the full ones. The extension reads both forms.
@@ -91,9 +93,21 @@ The text encoder only runs while the prompt is encoded, so its precision does no
 | [`minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16`](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/e5eb578a89295337b8ff433a035929ce0279e0b6/loras/minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors) (Comfy-Org, 1.8 GiB) | **Works.** 208 keys, none skipped. |
 | [`minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16`](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/e5eb578a89295337b8ff433a035929ce0279e0b6/loras/minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors) (Comfy-Org, 1.8 GiB), for Ref2VA | **Works**, but the sound is poor at its 4 steps. |
 | [larryvrh turbo LoRAs](https://huggingface.co/larryvrh/MiniMax-H3-Turbo-Lora) (4-step and v4) | **Not supported yet:** keys without the `diffusion_model.` prefix, and per-block `adaln_proj` layers that pruned checkpoints do not have. |
+| [`MiniMax-H3-FL2VA-Acc-8Step_pruned_comfy`](https://huggingface.co/Kijai/MiniMax-H3-experimental/blob/main/loras/MiniMax-H3-FL2VA-Acc-8Step_pruned_comfy.safetensors) and [`MiniMax-H3-Ref2VA-Acc-8Step_pruned_comfy`](https://huggingface.co/Kijai/MiniMax-H3-experimental/blob/main/loras/MiniMax-H3-Ref2VA-Acc-8Step_pruned_comfy.safetensors) (alibaba-pai, converted by Kijai, 1.7 GB each) | **Works**, 8 steps with Euler. See [Acc 8-Step LoRAs](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Options#acc-8-step-loras). |
+| [`minimax_h3_ref2v_turbo_8step_v1.0_768p_comfyui_bf16`](https://huggingface.co/lightx2v/Minimax-h3-Turbo) (lightx2v), for Ref2VA | **Works** at 8 steps, Res Multistep. |
+| [`h3_character_swap_pro4500_1000`](https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA) (akatz-ai) | **Works**, with the Acc or turbo LoRA. See [Character Swap](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Character-Swap). |
+| [`h3-realism-people-t2v-i2v-r2v`](https://huggingface.co/fal/MiniMax-H3-Realism-People-LoRA) (fal), trigger `r34l1sm` | **Works**, with the turbo or Acc LoRA. |
 | INT8 repacks of LoRAs | Not supported yet. |
 
 See [Speed Options](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Options#turbo-loras) for the settings and the RAM note.
+
+## Fun ControlNet
+
+| File | Size | Status |
+| --- | ---: | --- |
+| [`minimax_h3_fun_controlnet_union_2.0_pruned_int8_convrot`](https://huggingface.co/Kijai/MiniMax-H3-experimental/blob/main/model_patches/minimax_h3_fun_controlnet_union_2.0_pruned_int8_convrot.safetensors) (alibaba-pai, Kijai's INT8) | 4.5 GB | **Works**, used for every control example. See [Motion Control](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Motion-Control). |
+| [`minimax_h3_fun_controlnet_union_2.0_pruned_bf16`](https://huggingface.co/Kijai/MiniMax-H3-experimental/blob/main/model_patches/minimax_h3_fun_controlnet_union_2.0_pruned_bf16.safetensors) | 8.4 GB | The same model in bf16. |
+| The first union model (`minimax_h3_fun_controlnet_union_pruned_*`) | | Older; use 2.0. |
 
 ## Community checkpoints
 

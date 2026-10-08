@@ -2,7 +2,7 @@
 
 Not every clip comes out right. These went wrong while we tested the extension, and each one taught us something. They are here so you can recognize the problem and avoid it.
 
-Click a preview to download the **MP4 with sound**. The previews are silent GIFs at a lower frame rate. Every clip was made inside Forge Neo on an NVIDIA A40 (48 GB) and is the MP4 exactly as Forge saved it. Every other clip, good or bad, is in [All Generations](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/All-Generations).
+Click a preview to download the **MP4 with sound**. The previews are silent GIFs at a lower frame rate. Every clip was made inside Forge Neo on an NVIDIA A40 (48 GB) and is the MP4 exactly as Forge saved it; the previews of 0.7.0 put the source next to the result. Every other clip, good or bad, is in [All Generations](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/All-Generations).
 
 ## Contents
 
@@ -12,6 +12,12 @@ Click a preview to download the **MP4 with sound**. The previews are silent GIFs
 - [The dog that drifted in the turn](#the-dog-that-drifted-in-the-turn)
 - [The INT4 ConvRot checkpoint](#the-int4-convrot-checkpoint)
 - [Reference pictures with 4 turbo steps](#reference-pictures-with-4-turbo-steps)
+- [The leg that never went up](#the-leg-that-never-went-up)
+- [The side profile that was not there](#the-side-profile-that-was-not-there)
+- [Fifteen seconds with a pose](#fifteen-seconds-with-a-pose)
+- [The short caption](#the-short-caption)
+- [The court in negative](#the-court-in-negative)
+- [Fifteen seconds of swap](#fifteen-seconds-of-swap)
 
 ---
 
@@ -193,6 +199,102 @@ A small bird sings on a branch in a quiet garden, natural daylight, clear bird s
 | Model | Size | Frames | Steps | Shift | Seed | Time |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | Ref2VA W4A8 + INT4 text encoder + ref2v turbo LoRA | 960×544 | 124 | 4 | 12 | 713 | 143.2 s |
+
+---
+
+## The leg that never went up
+
+[![Source, pose map and result](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/blooper-leg-lift.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/blooper-leg-lift.mp4)
+
+**What went wrong:** near the end of the dance the dancer kicks one leg high behind her. The new character follows the rest of the dance, but never lifts that leg, and some arm moves differ.
+
+**Why:** two things together. The pose map (middle) loses the leg when it goes behind the body, so the control has nothing to follow there. And the prompt described a generic routine ("arm swings, shoulder pops, quick turns"), which competed with the pose map; where the map was weak, the text won.
+
+**How to avoid it:** describe the person and the place, not the moves; add **depth** as the second control so a hidden limb keeps its volume (pose 0.7 + depth 0.3 helped the body but not this leg); for an exact copy of a move, use a [motion-only reference](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Character-Swap#with-a-motion-only-reference), which followed the dance more closely.
+
+| Model | Size | Frames | Sampler | Steps | Seed | Time |
+| --- | --- | ---: | --- | ---: | ---: | ---: |
+| Ref2VA INT8 + Acc 8-Step, pose control | 768×1344 | 124 | Euler | 8 | 1102 | 530.5 s |
+
+---
+
+## The side profile that was not there
+
+[![Source and result](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/blooper-side-profile.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/blooper-side-profile.mp4)
+
+**What went wrong:** the source dancer stands at an angle, facing the camera; the new character stands in strict side profile and later turns to the camera on her own.
+
+**Why:** we wrote the prompt from memory: "she stands in right side profile... then she turns toward the camera". A pose map does not show which way a person faces, so H3 followed the text.
+
+**How to avoid it:** with a control video, do not describe the pose or the direction the person faces; if you do, check it against the video.
+
+| Model | Size | Frames | Sampler | Steps | Seed | Time |
+| --- | --- | ---: | --- | ---: | ---: | ---: |
+| Ref2VA INT8 + Acc 8-Step, pose control | 768×1344 | 124 | Euler | 8 | 1102 | 505.5 s |
+
+---
+
+## Fifteen seconds with a pose
+
+[![Source and result, 15 seconds](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/blooper-dance-15s-pose.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/blooper-dance-15s-pose.mp4)
+
+**What went wrong:** over a whole 15-second dance the new dancer follows the motion only loosely and loses the turns to the side.
+
+**Why:** one front picture of the dancer, so H3 keeps her facing the camera; and 15 seconds is the most H3 makes in one go, where long sequences of moves drift.
+
+**How to avoid it:** a [character sheet](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Character-Swap#the-character) for the turns, and shorter shots.
+
+| Model | Size | Frames | Sampler | Steps | Seed | Time |
+| --- | --- | ---: | --- | ---: | ---: | ---: |
+| Ref2VA INT8, pose control, Sparse Attention 0.50 | 768×1344 | 362 | Res Multistep | 40 | 1102 | 6242.0 s |
+
+---
+
+## The short caption
+
+[![Source and result](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/blooper-short-caption.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/blooper-short-caption.mp4)
+
+**What went wrong:** the swap copies the dance well, the backward kick included, but the new character has long hair and a face halfway between hers and the original dancer's.
+
+**Why:** the prompt was only the Character Swap LoRA's short training caption, *"Swap the woman with long red hair and the black leather outfit in `<Video 1>` with the character in `<Picture 1>`."* It says nothing about what changes, so H3 kept some of the original.
+
+**How to avoid it:** add one sentence about the character's look (face, hair, glasses, clothes), or use the LoRA author's [full instruction](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Character-Swap#with-the-character-swap-lora).
+
+| Model | Size | Frames | Sampler | Steps | Seed | Time |
+| --- | --- | ---: | --- | ---: | ---: | ---: |
+| Ref2VA INT8 + Character Swap + Ref2V turbo 8-step | 768×1344 | 124 | Res Multistep | 8 | 1102 | 863.6 s |
+
+---
+
+## The court in negative
+
+[![Source, motion reference and result](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/blooper-dunk-mask.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/blooper-dunk-mask.mp4)
+
+**What went wrong:** the swap itself works, but the court line turns dark at the start and the hoop gets a cyan edge.
+
+**Why:** the [motion-only reference](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Character-Swap#with-a-motion-only-reference) (middle) was masked with a background remover, which picks "the main object", not "the person". On an empty court seen from above it also took the hoop and parts of the lines, and those went into the reference in negative too. H3 copies the reference scene color by color, mistakes included.
+
+**How to avoid it:** mask with a tool that knows what a person is (SAM 3 with the word "person"), and check the reference video before generating.
+
+| Model | Size | Frames | Sampler | Steps | Seed | Time |
+| --- | --- | ---: | --- | ---: | ---: | ---: |
+| Ref2VA INT8, no LoRA | 768×1344 | 124 | Res Multistep | 20 | 1106 | 777.9 s |
+
+---
+
+## Fifteen seconds of swap
+
+[![Source and result, 15 seconds](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/blooper-swap-15s.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/blooper-swap-15s.mp4)
+
+**What went wrong:** over the whole 15-second dance Miku does not hold: the original dancer shows through and the dance drifts away from the source.
+
+**Why:** the Character Swap LoRA was trained on short scenes; its author found 4-5 seconds reliable and saw the swap last about 5 seconds on a 10-second test.
+
+**How to avoid it:** swap 4-5 second shots. The clip itself ran fine on a 48 GB card with the smaller files (W4A8 and INT4) and the reference video at 288×512; at full size the reference does not fit.
+
+| Model | Size | Frames | Sampler | Steps | Seed | Time |
+| --- | --- | ---: | --- | ---: | ---: | ---: |
+| Ref2VA W4A8 + INT4 text encoder + Character Swap + Acc 8-Step | 768×1344 | 362 | Euler | 8 | 1102 | 1869.2 s |
 
 ---
 

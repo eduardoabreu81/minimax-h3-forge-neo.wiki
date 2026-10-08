@@ -5,6 +5,7 @@ A regular H3 generation uses 20 steps. These options cut the time, each with its
 | Option | Steps | Typical saving | Trade-off |
 | --- | ---: | --- | --- |
 | [Turbo LoRA](#turbo-loras) | 8 (12 with speech) | About half the time | Needs 544p or more; slightly weaker sound at 8 steps |
+| [Acc 8-Step LoRAs](#acc-8-step-loras) | 8 | About 40% less time | Euler only; one LoRA for FL2VA, one for Ref2VA |
 | [FastH3 checkpoint](#fasth3) | 8 | About half the time, no LoRA; a quarter more with its VSA | A separate 22 GB checkpoint; distilled for text-to-video |
 | [Community turbo checkpoints](#community-turbo-checkpoints) | 8 | About half the time, no LoRA | Separate checkpoints with their own look |
 | [Sparse Attention Integrated](#sparse-attention-integrated) | any | 15-25% on clips of 5 seconds and more | Set its range for turns and spins |
@@ -71,6 +72,27 @@ On the fly, Forge would rebuild each LoRA-patched INT8 weight in full precision 
 | LoRA on the fly, Forge's own path | 134 s (+21%) |
 
 The console says `on-the-fly LoRA: ... INT8 layers stay quantized` when it applies. DoRA and other LoRA variants keep Forge's own path.
+
+## Acc 8-Step LoRAs
+
+New in 0.7.0. alibaba-pai's [MiniMax-H3 Acc LoRAs](https://huggingface.co/alibaba-pai/MiniMax-H3-Acc-LoRAs) cut a generation to **8 steps** with the look of the 20-step model. They are not ordinary turbo LoRAs: each step of the model blends a block of 32 output heads trained for its part of the schedule (Parallel Decoding Distillation). The extension recognizes them by themselves, so they are used like any LoRA, and they combine with other LoRAs (a People LoRA, the Character Swap LoRA).
+
+| | |
+| --- | --- |
+| Files | Kijai's ComfyUI conversions, for the **pruned** checkpoints: [MiniMax-H3-FL2VA-Acc-8Step_pruned_comfy](https://huggingface.co/Kijai/MiniMax-H3-experimental/blob/main/loras/MiniMax-H3-FL2VA-Acc-8Step_pruned_comfy.safetensors) for FL2VA, [MiniMax-H3-Ref2VA-Acc-8Step_pruned_comfy](https://huggingface.co/Kijai/MiniMax-H3-experimental/blob/main/loras/MiniMax-H3-Ref2VA-Acc-8Step_pruned_comfy.safetensors) for Ref2VA (1.7 GB each), in `models/Lora` |
+| Prompt | `<lora:MiniMax-H3-FL2VA-Acc-8Step_pruned_comfy:1>` (or the Ref2VA one) |
+| Settings | **Euler**, Simple, **8 steps**, CFG 1, Shift 12 (the h3 preset's) |
+| LoRA modes | Merged (Automatic), on the fly (Automatic (fp16 LoRA)) and low VRAM all work; the infotext shows `H3 PDD heads: 32` |
+
+With another sampler the console warns: the heads are made for Euler's steps. The same FL2VA clip, 1344×768 with 124 frames on an A40:
+
+| Setup | Steps | Time |
+| --- | ---: | ---: |
+| Standard, Res Multistep | 20 | 526.4 s |
+| FL2VA Acc 8-Step, Euler | 8 | 318.6 s (-40%) |
+| The same in Automatic (fp16 LoRA) mode | 8 | 331.0 s |
+
+Both clips were rated excellent; see [the florist](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Videos-and-Sound#example-a-voice-from-another-clip) and [the potter](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples#turbo-lora-or-acc-lora).
 
 ## FastH3
 

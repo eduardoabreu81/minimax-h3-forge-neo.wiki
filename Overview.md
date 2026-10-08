@@ -61,6 +61,7 @@ Details: [Speed Options](https://github.com/eduardoabreu81/minimax-h3-forge-neo/
 | ck attention + Sparse Attention from 0.50 | 🟦🟦🟦🟦🟦 | 🟦🟦🟦🟦🟦 | 17% faster, the same picture |
 | Turbo LoRA merged (Forge's default) | 🟦🟦🟦🟦🟦 | 🟦🟦🟦🟦🟦 | No cost per step; needs RAM while patching |
 | Turbo LoRA on the fly (Automatic fp16 LoRA) | 🟩🟩🟩🟩 | 🟩🟩🟩🟩 | 10% slower per step (Forge's own path: 21%); no extra RAM |
+| Acc 8-Step LoRA (Euler, 8 steps) | 🟦🟦🟦🟦🟦 | 🟦🟦🟦🟦🟦 | About 40% faster than 20 steps with the same look; combines with other LoRAs |
 
 Details: [Speed Options](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Options), [Speed Comparisons](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Comparisons)
 
@@ -86,8 +87,23 @@ Details: [16 GB Cards](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wi
 | Ref2VA, 9 reference pictures | 🟩🟩🟩🟩 | 🟧🟧 | Every subject in the clip, the place rebuilt from another angle |
 | Ref2VA turbo LoRA, 4 steps | 🟧🟧 | 🟦🟦🟦🟦🟦 | Picture holds, the sound is poor |
 | Ref2VA checkpoint without pictures | 🟨🟨🟨 | 🟨🟨🟨 | Works, but nothing ties it to a reference |
+| Singularity v1.3 (Ref2VA fine-tune) | 🟦🟦🟦🟦🟦 | 🟩🟩🟩🟩 | The most natural skin in our close-ups |
 
 Details: [First and Last Frame](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/First-and-Last-Frame), [Reference Pictures](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Pictures)
+
+## Videos, sound and control
+
+| Option | Quality | Speed | Notes |
+| --- | --- | --- | --- |
+| A voice as the guide audio | 🟦🟦🟦🟦🟦 | 🟩🟩🟩🟩 | The voice is followed, lips in sync |
+| Canny control | 🟩🟩🟩🟩 | 🟨🟨🟨 | Keeps the scene and every step; new person and season |
+| Inpainting with a still mask | 🟩🟩🟩🟩 | 🟩🟩🟩🟩 | Only the masked part changes, the source's sound kept |
+| Pose control with a character sheet | 🟨🟨🟨 | 🟩🟩🟩🟩 | Head turns follow; a hidden leg can be lost; describe the person, not the moves |
+| Character Swap LoRA, 5 s | 🟩🟩🟩🟩 | 🟨🟨🟨 | Scene and position kept; expressions and fine hand details are not |
+| Character Swap LoRA, 15 s | 🟥 | 🟧🟧 | The swap does not hold that long |
+| Motion-only reference (person in negative) | 🟦🟦🟦🟦🟦 | 🟨🟨🟨 | Face and motion kept, on a street too; needs a clean mask of the person |
+
+Details: [Reference Videos and Sound](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Videos-and-Sound), [Motion Control](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Motion-Control), [Character Swap](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Character-Swap)
 
 ## The short version
 
@@ -96,3 +112,5 @@ Details: [First and Last Frame](https://github.com/eduardoabreu81/minimax-h3-for
 - **16 GB card, 32 GB of RAM:** the same files, Forge launched with `--cuda-malloc`, Never OOM for larger clips ([16 GB Cards](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/16-GB-Cards)).
 - **Drafts:** the turbo LoRA at 8 steps, Shift 6, from 544p up; final clips at 20 steps.
 - **A person or an object you already have a picture of:** a Ref2VA checkpoint with [reference pictures](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Pictures).
+- **Faster without losing quality:** the [Acc 8-Step LoRA](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Options#acc-8-step-loras) for your checkpoint, Euler, 8 steps.
+- **Follow another video:** [Motion Control](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Motion-Control) with canny to keep the scene, pose to keep only the motion; [Character Swap](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Character-Swap) to replace a person.

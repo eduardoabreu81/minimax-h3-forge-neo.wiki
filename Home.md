@@ -8,16 +8,18 @@ Generate **videos with sound** with [MiniMax H3](https://github.com/MiniMax-AI/M
 
 | | | |
 | --- | --- | --- |
-| [![Bus stop, 15 seconds](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/bus-stop-15s.gif)](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples#bus-stop-music-video-style) | [![Three reference pictures](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/ref2va-three-pictures.gif)](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Pictures) | [![Neon alley, 15 seconds](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/neon-door-15s.gif)](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples#neon-alley-and-painted-door) |
+| [![Bus stop, 15 seconds](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/bus-stop-15s.gif)](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples#bus-stop-music-video-style) | [![Three reference pictures](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/ref2va-three-pictures.gif)](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Pictures) | [![A dunk with the player swapped](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/dunk-top-compare.gif)](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Character-Swap) |
 
 > [!IMPORTANT]
-> **Work in progress - version 0.6.0.** Checked on an NVIDIA A40 (48 GB), an RTX 4090 (24 GB) and an RTX 2000 Ada (16 GB) with 32 GB of system RAM, using the [smaller files](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Models#smaller-set-for-24-gb-and-16-gb-cards). Cards under 16 GB have not been tested yet.
+> **Work in progress - version 0.7.0.** Checked on an NVIDIA A40 (48 GB), an RTX 4090 (24 GB) and an RTX 2000 Ada (16 GB) with 32 GB of system RAM, using the [smaller files](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Models#smaller-set-for-24-gb-and-16-gb-cards). Cards under 16 GB have not been tested yet.
 
 ## What it does
 
 - **Text to video with sound**, up to 15 seconds at 24 frames per second: footsteps, rain, an engine, dialogue in many languages, music.
 - **First and last frame:** start a clip from a picture, end it on another, or both.
 - **Reference pictures (Ref2VA):** up to 9 pictures of people, places and objects, kept in a new scene.
+- **Reference videos and sound:** up to 3 videos and 3 audio clips as references, a guide video or voice at any frame, and the original sound of a source kept in the result ([Reference Videos and Sound](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Videos-and-Sound)).
+- **Motion control and inpainting:** follow the pose, depth or edges of any video, or redraw part of it under a mask ([Motion Control](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Motion-Control)); swap a person in a video for another character ([Character Swap](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Character-Swap)).
 - **Native Forge:** Forge Neo's own loader, samplers, memory management, LoRAs, live preview, Never OOM and Sparse Attention. No separate program, no new tab, no extra Python packages, no Forge file changed.
 
 ## Where to start

@@ -2,13 +2,18 @@
 
 **Work in progress.** This is a working extension, not complete support for every H3 file or ComfyUI workflow. The plans below are not promises or dates.
 
-## Works now (0.6.0)
+## Works now (0.7.0)
 
 Everything here was generated on an NVIDIA A40 (48 GB) with about 50 GB of system RAM; 0.5.0 was also tested on an RTX 4090 (24 GB).
 
 - **Text to video with sound**, up to 15 seconds, on Forge Neo's own loader, samplers and memory management
 - **First and last frame**: img2img picture as the first frame, ImageStitch Integrated picture as the last, or both
 - **Reference pictures (Ref2VA)**: up to 9 pictures that define people, places and objects
+- **Reference videos and audio clips** for Ref2VA (up to 3 of each), longer videos cut to the 15 seconds H3 takes
+- **Guide**: a video or a sound anchored at a frame of the clip, with any checkpoint
+- **Soundtrack**: the original sound of a guide, control or reference video in the MP4
+- **Fun ControlNet-Union 2.0** with Forge's preprocessors (pose, depth, canny, HED, MLSD, scribble, gray), a second control and **video inpainting**
+- **Acc 8-Step LoRAs** (alibaba-pai), with other LoRAs and in every LoRA mode
 - **16 GB cards with 32 GB of RAM** with the smaller set: weights stay file-backed in system RAM when they leave VRAM
 - **ck attention** (`--use-ck-attention`), 3-10% faster
 - **Still image** and **video without sound**
@@ -25,12 +30,12 @@ Everything here was generated on an NVIDIA A40 (48 GB) with about 50 GB of syste
 - **24 GB cards** with Forge's own offloading (RTX 4090, 10-second clips up to 960×544)
 - **Smaller files**: Kijai's W4A8 checkpoint, Merserk's INT4 text encoder, tsolful's mixed INT4/INT8 checkpoint, and **GGUF checkpoints** from Q2_K to Q8_0
 
-## Next: control and references
+## Next: longer videos
 
-With text, first frame and first/last frame done, the next phase is about steering the video:
-
-- **Pose, depth and edge control** with [MiniMax-H3-Fun-Controlnet-Union](https://huggingface.co/alibaba-pai/MiniMax-H3-Fun-Controlnet-Union) (Canny, Depth, HED, MLSD, Pose and video inpainting in one control branch)
-- **Reference videos and audio** for Ref2VA: up to 3 video clips (`<Video N>`) and 3 audio clips (`<Audio N>`) next to the pictures
+- **Long videos in segments**: clips longer than 15 seconds made of shorter ones, each continuing the previous one, with color matching and a new seed at cuts.
+- **Motion-only references made for you**: the person in a reference video masked, shown in negative and shrunk automatically, as in [Character Swap](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Character-Swap#with-a-motion-only-reference); it needs a segmentation model that recognizes people.
+- **Reference video size**: an option to read reference videos smaller, for speed and memory.
+- **Camera moves**: ready-made camera motions (push in, pull back, orbit, drone) with a camera LoRA.
 
 ## Later: two-stage video ("hires fix" for video)
 
@@ -38,6 +43,8 @@ A quick draft at low resolution, then a 3D latent upscale and a short refinement
 
 ## Speed
 
+- **Spectrum**, which skips part of the model's work between steps (about 1.3× reported)
+- A **lighter video VAE** (LynnReal) for faster decoding
 - 960×544 and longer clips on 16 GB cards without Never OOM
 - Merged LoRAs already cost nothing per step; on the fly they still cost about 10%
 
@@ -59,7 +66,6 @@ Each needs its own check before it is listed as working:
 
 ## More creative controls
 
-- **Uploaded audio** that conditions the generation, rather than a soundtrack added afterwards
 - First and last frame with Still image, and image editing from a first frame
 
 ## Principles

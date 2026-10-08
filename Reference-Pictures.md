@@ -2,6 +2,8 @@
 
 H3's **Ref2VA** checkpoints take up to **9 reference pictures** that define who and what appears in the video: a person, a place, an object, a pet. Unlike [first and last frame](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/First-and-Last-Frame), the pictures are not frames of the clip: H3 keeps their identity and builds a new shot around them.
 
+Since 0.7.0 a Ref2VA checkpoint also takes **videos and sounds** as references: see [Reference Videos and Sound](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Videos-and-Sound) and [Character Swap](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Character-Swap).
+
 | References | Result |
 | --- | --- |
 | <img src="https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/ref2va-woman.jpg" alt="Picture 1: a woman with copper-red hair, glasses and a mustard sweater" width="120"> <img src="https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/ref2va-workshop.jpg" alt="Picture 2: a watchmaker's workshop" width="120"> <img src="https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/ref2va-watch.jpg" alt="Picture 3: a brass pocket watch" width="120"> | [![She winds the watch at the workbench and it starts ticking](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/ref2va-three-pictures.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/ref2va-three-pictures.mp4) |

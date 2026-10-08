@@ -43,6 +43,18 @@ Ported from ComfyUI's MiniMax H3 image-to-video node. Each picture goes to the t
 
 Ported from ComfyUI's MiniMaxH3ReferenceToVideo node. Ref2VA checkpoints have the same tensors as FL2VA ones, so the mode comes from the checkpoint's file name. The pictures come from Forge's own inputs (the img2img input image as `<Picture 1>`, then the ImageStitch Integrated gallery), up to 9. Each keeps its aspect ratio and is scaled down, never up, to the clip's pixel area with its sides rounded to 32 (ComfyUI's "match" size). Each goes to the text encoder as `<Picture i>: ` with the image, like keyframes, and the video VAE encodes it as one latent frame on its own grid. In the packed sequence the reference blocks sit between the text and the generated video and audio, so the target timeline starts after them; Sparse Attention keeps them as exact key blocks.
 
+### Reference videos, audio clips and the guide
+
+Ported from ComfyUI's MiniMaxH3ReferenceToVideo and MiniMaxH3AddGuide nodes. A reference video is read at 24 FPS on its own canvas (a 768 short edge with a 768×1344 area cap, never enlarged), cut to the clip's frames on the 17n + 5 grid, and encoded by the video VAE on its own grid; the text encoder sees one frame every half second as two-frame vision blocks after a `<Video k>: ` label and a time stamp. A kept soundtrack, and each audio clip, is encoded by the audio VAE and labelled `<Audio j>: `. Videos may last 15 seconds in all; longer ones are cut, frames and sound together. The guide is anchored at a pixel frame of the clip: its frames as one clip, its sound cut to the audio left after the anchor.
+
+### Fun ControlNet and inpainting
+
+Ported from ComfyUI's MiniMaxH3FunControlNetApply. The Union 2.0 model patch runs next to the DiT and adds its control states at the blocks it was trained for (0, 5, 10 ... 45). The control video goes through one of Forge's own preprocessors frame by frame and then the video VAE; a second control runs another condition through the same model. For inpainting, a visibility map (1 where the source stays) and the masked source join the hint. The ControlNet is guidance-distilled: CFG 1.
+
+### Acc 8-Step LoRAs (PDD)
+
+alibaba-pai's Parallel Decoding Distillation adds a bank of 32 output heads to the video and audio projections; Kijai's ComfyUI conversion stores it as a LoRA whose head patch reshapes the output layer (block 0 is the full head, the others are offsets from it). The extension reads the bank size from the patches in every LoRA mode (merged, on the fly, low VRAM) and, at each step, blends the block of four heads for that part of the schedule with alibaba-pai's dt weights; with Euler at 8 steps each step lands on a block boundary.
+
 ### Live preview
 
 H3's latent is packed, so Forge's preview cannot read it directly. The extension gives Forge the middle video frame:
@@ -67,6 +79,7 @@ H3 samples the sound on its own flow schedule, derived from the video one with i
 - **GGUF checkpoints** go through Forge Neo's own GGUF loader (the tensor names match the safetensors ones). The layers H3 keeps in fp32 are unwrapped from Forge's GGUF parameter type before they are restored.
 - **Switching models:** Forge moves the outgoing model from VRAM to system RAM before dropping it. With H3 that copy alone could exhaust RAM, so the extension releases a replaced H3 model before Forge loads the next one. Measured: a 12.4 GiB peak instead of 46.3 GiB, 7.9 s, and an identical result when switching back.
 - **File-backed weights.** Forge loads safetensors and GGUF weights as views of the mapped file. When an H3 part returns from VRAM (the text encoder after the prompt, the DiT with Never OOM), Forge would copy it into anonymous system RAM; the extension points every weight that is still the loader's view back to it instead (`native/filebacked.py`), so the pages stay reclaimable. Quantized weights are matched by their packed data. This is what fits H3 in 32 GB of RAM.
+- **Memory per stage.** Forge sizes each stage from the generated latent, as for an image model; H3 adds to it, and the extension reserves the difference through Forge's own hooks: the video VAE's working memory for control and guide clips and for reference pictures (`load_models_gpu(memory_required=...)`), the text encoder's activations for the vision tokens of reference pictures and videos (about 2,000 tokens per two frames of a 1080×1920 video), and the reference latents that join the DiT sequence, with Forge's own estimate, through `add_extra_preserved_memory_during_sampling` on the generation's copy of the UNet patcher.
 - **Settings that force a reload** while H3 is loaded make Forge reload H3 from disk instead of moving it to RAM.
 - **LoRAs:** in Forge's default mode a LoRA is merged into the INT8 weights, which costs nothing per step. In **Automatic (fp16 LoRA)** mode it is applied on the fly, with no second copy of the weights; Forge would then rebuild each patched weight in full precision at every step. For one DiT forward the extension sets plain LoRA patches aside, lets the layer run its INT8 kernel and adds strength × alpha × up(down(x)); Forge's own state is restored afterwards. This halves the cost of the on-the-fly mode. DoRA and other variants keep Forge's path.
 

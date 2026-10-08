@@ -49,6 +49,11 @@ Every session ran on an NVIDIA A40 (48 GB) unless the scene says otherwise. CFG 
 - [Beekeeper in Crete](#beekeeper-in-crete) (1)
 - [Tea on a Bosphorus ferry](#tea-on-a-bosphorus-ferry) (1)
 - [The wizard on 16 GB](#the-wizard-on-16-gb) (1)
+- [A potter in a skin close-up](#a-potter-in-a-skin-close-up) (4)
+- [A florist speaking with a guide voice](#a-florist-speaking-with-a-guide-voice) (3)
+- [A walk down a ramp: control, inpainting, motion-only swap](#a-walk-down-a-ramp-control-inpainting-motion-only-swap) (3)
+- [A K-pop dance with a new character](#a-k-pop-dance-with-a-new-character) (20)
+- [Basketball dunks with a new character](#basketball-dunks-with-a-new-character) (4)
 
 ---
 
@@ -1361,6 +1366,601 @@ integrated_multimodal_description: [Shot 1] Live-action, cinematic, epic fantasy
 overall_soundscape: A deep rumble shakes the cavern and fire roars on both sides of the bridge; his voice echoes off the stone walls; at the end the staff cracks against the stone like a thunderclap and a huge, booming explosion fills the hall.
 
 non_diegetic_music: A dramatic orchestral score with a deep male choir builds slowly under his words and hits its peak on the explosion, with booming timpani and crashing cymbals.
+```
+
+</details>
+
+---
+
+### A potter in a skin close-up
+
+Session 11 · A40 (48 GB) · Shown on [Examples](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples)
+
+|   |   |   |
+| :---: | :---: | :---: |
+| [![s11-t3-skin](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session11-s11-t3-skin.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/potter-turbo-people.mp4)<br><sub>Ref2VA INT8, ref2v turbo LoRA 8-step, People LoRA, 8 steps Res Multistep, 1 pictures<br>1472×832, 124 frames, 383 s</sub> | [![s11-t5-skin-nopeople](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session11-s11-t5-skin-nopeople.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/potter-base.mp4)<br><sub>Ref2VA INT8, ref2v turbo LoRA 8-step, 8 steps Res Multistep, 1 pictures<br>1472×832, 124 frames, 395 s</sub> | [![s11-t6-skin-singularity](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session11-s11-t6-skin-singularity.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/potter-singularity.mp4)<br><sub>Singularity v1.3, ref2v turbo LoRA 8-step, People LoRA, 8 steps Res Multistep, 1 pictures<br>1472×832, 124 frames, 431 s</sub> |
+| [![s11-t9-pdd-ref2va](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session11-s11-t9-pdd-ref2va.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/potter-acc.mp4)<br><sub>Ref2VA INT8, Acc LoRA, People LoRA, 8 steps Euler, 1 pictures<br>1472×832, 124 frames, 409 s</sub> |   |   |
+
+<details>
+<summary>Prompt: s11-t3-skin, s11-t6-skin-singularity</summary>
+
+```text
+r34l1sm
+
+subject_definitions:
+<Subject 1> is the woman from <Picture 1>, preserving her short silver-grey hair, hazel eyes, light freckles, laugh lines, clay-stained denim apron and cream linen shirt.
+
+summary:
+[reference generation] The target video is a 5-second widescreen head-and-shoulders close-up of <Subject 1> in her pottery studio, speaking two warm sentences straight to the camera while holding a freshly thrown clay bowl.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): fully_preserved - same face, hair, freckles and clothes throughout; only her head, eyes, mouth and hands move.
+<Subject 1>'s skin: fully_preserved - real unretouched skin with a dry natural matte surface and visible pores for the whole video.
+
+detailed_description:
+The target video is a 5-second single continuous widescreen shot in cinematic photorealistic live action, calm and warm.
+[Shot 1] A head-and-shoulders close-up frames <Subject 1>, her face taking about a third of the frame width, eye-level camera on a locked tripod, shallow depth of field; behind her, wooden shelves of unglazed bowls stay softly blurred. A large frontal wrap-around softbox just above the camera lights her face evenly, with a ring-shaped catchlight in her eyes. Her skin is the star of the shot: real unretouched skin with a dry natural matte surface, visible fine pores, fine peach fuzz catching the light, faint freckles and slight natural unevenness; her forehead, nose bridge, cheeks and chin are matte like powder-fresh bare skin. She lifts the wet grey clay bowl slightly into view at chest height, glances down at it with a small smile, then looks back into the lens and (S1) says in a warm, low, unhurried voice: <d>[English] Every piece starts as a lump of nothing. That's the part I love most.</d> She speaks only these lines, with accurate lip sync, and holds a gentle smile to the last frame, blinking naturally.
+
+overall_soundscape: Quiet studio room tone, a faint creak of the wooden stool, her voice close to the microphone, warm and clear.
+
+non_diegetic_music: None.
+<lora:minimax_h3_ref2v_turbo_8step_v1.0_768p_comfyui_bf16:1> <lora:h3-realism-people-t2v-i2v-r2v:1>
+```
+
+</details>
+
+<details>
+<summary>Prompt: s11-t5-skin-nopeople</summary>
+
+```text
+subject_definitions:
+<Subject 1> is the woman from <Picture 1>, preserving her short silver-grey hair, hazel eyes, light freckles, laugh lines, clay-stained denim apron and cream linen shirt.
+
+summary:
+[reference generation] The target video is a 5-second widescreen head-and-shoulders close-up of <Subject 1> in her pottery studio, speaking two warm sentences straight to the camera while holding a freshly thrown clay bowl.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): fully_preserved - same face, hair, freckles and clothes throughout; only her head, eyes, mouth and hands move.
+<Subject 1>'s skin: fully_preserved - real unretouched skin with a dry natural matte surface and visible pores for the whole video.
+
+detailed_description:
+The target video is a 5-second single continuous widescreen shot in cinematic photorealistic live action, calm and warm.
+[Shot 1] A head-and-shoulders close-up frames <Subject 1>, her face taking about a third of the frame width, eye-level camera on a locked tripod, shallow depth of field; behind her, wooden shelves of unglazed bowls stay softly blurred. A large frontal wrap-around softbox just above the camera lights her face evenly, with a ring-shaped catchlight in her eyes. Her skin is the star of the shot: real unretouched skin with a dry natural matte surface, visible fine pores, fine peach fuzz catching the light, faint freckles and slight natural unevenness; her forehead, nose bridge, cheeks and chin are matte like powder-fresh bare skin. She lifts the wet grey clay bowl slightly into view at chest height, glances down at it with a small smile, then looks back into the lens and (S1) says in a warm, low, unhurried voice: <d>[English] Every piece starts as a lump of nothing. That's the part I love most.</d> She speaks only these lines, with accurate lip sync, and holds a gentle smile to the last frame, blinking naturally.
+
+overall_soundscape: Quiet studio room tone, a faint creak of the wooden stool, her voice close to the microphone, warm and clear.
+
+non_diegetic_music: None.
+<lora:minimax_h3_ref2v_turbo_8step_v1.0_768p_comfyui_bf16:1>
+```
+
+</details>
+
+<details>
+<summary>Prompt: s11-t9-pdd-ref2va</summary>
+
+```text
+r34l1sm
+
+subject_definitions:
+<Subject 1> is the woman from <Picture 1>, preserving her short silver-grey hair, hazel eyes, light freckles, laugh lines, clay-stained denim apron and cream linen shirt.
+
+summary:
+[reference generation] The target video is a 5-second widescreen head-and-shoulders close-up of <Subject 1> in her pottery studio, speaking two warm sentences straight to the camera while holding a freshly thrown clay bowl.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): fully_preserved - same face, hair, freckles and clothes throughout; only her head, eyes, mouth and hands move.
+<Subject 1>'s skin: fully_preserved - real unretouched skin with a dry natural matte surface and visible pores for the whole video.
+
+detailed_description:
+The target video is a 5-second single continuous widescreen shot in cinematic photorealistic live action, calm and warm.
+[Shot 1] A head-and-shoulders close-up frames <Subject 1>, her face taking about a third of the frame width, eye-level camera on a locked tripod, shallow depth of field; behind her, wooden shelves of unglazed bowls stay softly blurred. A large frontal wrap-around softbox just above the camera lights her face evenly, with a ring-shaped catchlight in her eyes. Her skin is the star of the shot: real unretouched skin with a dry natural matte surface, visible fine pores, fine peach fuzz catching the light, faint freckles and slight natural unevenness; her forehead, nose bridge, cheeks and chin are matte like powder-fresh bare skin. She lifts the wet grey clay bowl slightly into view at chest height, glances down at it with a small smile, then looks back into the lens and (S1) says in a warm, low, unhurried voice: <d>[English] Every piece starts as a lump of nothing. That's the part I love most.</d> She speaks only these lines, with accurate lip sync, and holds a gentle smile to the last frame, blinking naturally.
+
+overall_soundscape: Quiet studio room tone, a faint creak of the wooden stool, her voice close to the microphone, warm and clear.
+
+non_diegetic_music: None.
+<lora:MiniMax-H3-Ref2VA-Acc-8Step_pruned_comfy:1> <lora:h3-realism-people-t2v-i2v-r2v:1>
+```
+
+</details>
+
+---
+
+### A florist speaking with a guide voice
+
+Session 11 · A40 (48 GB) · Shown on [Reference Videos and Sound](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Videos-and-Sound)
+
+|   |   |   |
+| :---: | :---: | :---: |
+| [![s11-t3b-lipsync](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session11-s11-t3b-lipsync.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/florist-voice-base.mp4)<br><sub>INT8, 20 steps Res Multistep<br>1344×768, 124 frames, 526 s</sub> | [![s11-t8-pdd-fl2va](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session11-s11-t8-pdd-fl2va.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/florist-voice-acc.mp4)<br><sub>INT8, Acc LoRA, 8 steps Euler<br>1344×768, 124 frames, 319 s</sub> | [![s11-t8b-pdd-fl2va-fly](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session11-s11-t8b-pdd-fl2va-fly.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/session11-s11-t8b-pdd-fl2va-fly.mp4)<br><sub>INT8, Acc LoRA, 8 steps Euler, LoRA on the fly<br>1344×768, 124 frames, 331 s</sub> |
+
+<details>
+<summary>Prompt: s11-t3b-lipsync</summary>
+
+```text
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, a medium close-up frames a young woman in her mid-twenties with a long dark-brown braid over one shoulder, warm brown skin and small gold hoop earrings, wearing a rust-orange knitted cardigan, standing behind her flower stall at an outdoor market at dawn, buckets of sunflowers, white tulips and eucalyptus around her, soft golden sunrise light on her face, her face clearly visible and taking about a third of the frame. She ties a ribbon around a small bouquet, looks up into the camera with a quiet smile and says in a warm, low, unhurried voice: <d>[English] Every piece starts as a lump of nothing. That's the part I love most.</d> She speaks only these lines with accurate lip sync, then holds the bouquet up slightly and smiles to the last frame. The camera stays fixed at eye level. No subtitles, no text overlays.
+
+overall_soundscape: A quiet market at dawn, distant footsteps on cobblestones, the rustle of paper wrapping and her voice close to the microphone.
+
+non_diegetic_music: None.
+```
+
+</details>
+
+<details>
+<summary>Prompt: s11-t8-pdd-fl2va, s11-t8b-pdd-fl2va-fly</summary>
+
+```text
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, a medium close-up frames a young woman in her mid-twenties with a long dark-brown braid over one shoulder, warm brown skin and small gold hoop earrings, wearing a rust-orange knitted cardigan, standing behind her flower stall at an outdoor market at dawn, buckets of sunflowers, white tulips and eucalyptus around her, soft golden sunrise light on her face, her face clearly visible and taking about a third of the frame. She ties a ribbon around a small bouquet, looks up into the camera with a quiet smile and says in a warm, low, unhurried voice: <d>[English] Every piece starts as a lump of nothing. That's the part I love most.</d> She speaks only these lines with accurate lip sync, then holds the bouquet up slightly and smiles to the last frame. The camera stays fixed at eye level. No subtitles, no text overlays.
+
+overall_soundscape: A quiet market at dawn, distant footsteps on cobblestones, the rustle of paper wrapping and her voice close to the microphone.
+
+non_diegetic_music: None.
+<lora:MiniMax-H3-FL2VA-Acc-8Step_pruned_comfy:1>
+```
+
+</details>
+
+---
+
+### A walk down a ramp: control, inpainting, motion-only swap
+
+Session 11 · A40 (48 GB) · Shown on [Character Swap](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Character-Swap), [Motion Control](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Motion-Control)
+
+|   |   |   |
+| :---: | :---: | :---: |
+| [![s11-t13-inpaint](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session11-s11-t13-inpaint.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/walk-inpaint.mp4)<br><sub>INT8, Acc LoRA, 8 steps Euler<br>1344×768, 124 frames, 416 s</sub> | [![s11-t18-walk-negative](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session11-s11-t18-walk-negative.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/walk-motion-only.mp4)<br><sub>Ref2VA INT8, 20 steps Res Multistep, 1 pictures<br>1344×768, 124 frames, 795 s</sub> | [![s11-t4-canny](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session11-s11-t4-canny.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/walk-canny.mp4)<br><sub>INT8, 40 steps Res Multistep<br>1344×768, 124 frames, 1115 s</sub> |
+
+<details>
+<summary>Prompt: s11-t13-inpaint</summary>
+
+```text
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, a full-body shot of a young woman with deep brown skin and a patterned dark headwrap, wearing a long olive-green belted shirt dress, walking toward the camera down a wide stone ramp beside a grand old granite building on a spring afternoon, a black metal handrail along the ramp, ornate iron lamp posts, and on the right side of the ramp a row of cherry trees in full pink bloom lining the street, pink petals drifting through the air and scattered on the pavement. She walks at an easy, relaxed pace and smiles, her dress swinging with each step. The camera moves backward smoothly at chest height, keeping her centered in the frame. No subtitles, no text overlays.
+
+overall_soundscape: Her shoes on the stone, light city traffic in the distance and a soft breeze through the blossoms.
+
+non_diegetic_music: None.
+<lora:MiniMax-H3-FL2VA-Acc-8Step_pruned_comfy:1>
+```
+
+</details>
+
+<details>
+<summary>Prompt: s11-t18-walk-negative</summary>
+
+```text
+subject_definitions:
+<Subject 1> is the fictional young adult Korean woman shown in <Picture 1>, a character sheet of her from the front, in side profile and from the back: a black inverted bob with bangs, round gold-rimmed glasses, a fit athletic build, a lavender track jacket, black leggings and white sneakers. The sheet only shows her appearance; it does not appear in the video.
+<Video 1> is a short continuous motion reference showing a woman walking toward the camera down a wide stone ramp beside a grand old granite building. Use only her motion, timing, the ramp, the building, the street, the camera movement and the lighting; do not preserve the original woman, her headwrap or her olive-green dress.
+<Audio 1> is the source soundtrack; preserve its timing and ambience.
+
+summary:
+[complete character replacement from frame one] Beginning on the very first frame, replace the walking woman in <Video 1> completely with <Subject 1>. The same recognizable woman from <Picture 1> walks down the ramp for the entire clip.
+
+retention_analysis:
+<Subject 1>: attribute_transfer - transfer her face, round glasses, black inverted bob with bangs, lavender track jacket, black leggings, white sneakers and body proportions consistently to every frame.
+<Video 1>: partially_preserved - preserve only the walk and its timing, the stone ramp, the black handrail, the granite building, the lamp posts, the trees, the backward camera movement and the lighting.
+<Audio 1>: preserve - preserve the source ambience and its timing.
+
+replacement_constraints:
+The opening frame must already show <Subject 1>; there must be no reveal, morph, transition or delayed replacement. Remove every trace of the original woman's headwrap and olive-green dress. Never show or blend the original woman at any moment. Maintain one stable identity and the same lavender outfit from the first frame to the last.
+
+detailed_description:
+Photorealistic continuous shot. <Subject 1>, already fully transformed in the opening frame, walks toward the camera down the wide stone ramp at the same easy, relaxed pace as <Video 1>, glances at the building beside her, then looks ahead with a calm smile, her bob swinging with each step. The camera moves backward smoothly at chest height, keeping her centered, exactly as in <Video 1>. Stable face, glasses, bob, outfit and limbs; no cuts, no identity drift, no wardrobe changes, no duplicated limbs.
+
+overall_soundscape:
+Preserve the source footsteps, light city traffic and breeze. No dialogue or invented speech.
+
+non_diegetic_music:
+None.
+```
+
+</details>
+
+<details>
+<summary>Prompt: s11-t4-canny</summary>
+
+```text
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, a full-body shot of a young woman in her late twenties with deep brown skin and an emerald-green silk headwrap, wearing a long crimson wool coat cinched at the waist with a belt and black ankle boots, walking toward the camera down a wide stone ramp beside a grand old granite building on an autumn evening, a black metal handrail along the ramp, ornate iron lamp posts glowing warm amber, the pavement wet and reflecting the lamplight after the rain, orange and golden leaves on the trees. She walks at an easy, relaxed pace, glances at the building beside her, then looks ahead with a calm smile, her coat swinging with each step. The camera moves backward smoothly at chest height, keeping her centered in the frame. No subtitles, no text overlays.
+
+overall_soundscape: Her boots clicking on the wet stone, light city traffic in the distance and a soft breeze through the leaves.
+
+non_diegetic_music: A mellow, slow jazz piano.
+```
+
+</details>
+
+---
+
+### A K-pop dance with a new character
+
+Session 11 · A40 (48 GB) · Shown on [Bloopers](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Bloopers), [Character Swap](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Character-Swap), [Motion Control](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Motion-Control)
+
+|   |   |   |
+| :---: | :---: | :---: |
+| [![s11-t1-swap](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session11-s11-t1-swap.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/dance-swap-base.mp4)<br><sub>Ref2VA INT8, Character Swap LoRA, 20 steps Res Multistep, 1 pictures<br>768×1344, 124 frames, 1940 s</sub> | [![s11-t10a-acc-front](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session11-s11-t10a-acc-front.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/blooper-leg-lift.mp4)<br><sub>Ref2VA INT8, Acc LoRA, 8 steps Euler, 1 pictures<br>768×1344, 124 frames, 530 s</sub> | [![s11-t10b-acc-front-sparse](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session11-s11-t10b-acc-front-sparse.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/session11-s11-t10b-acc-front-sparse.mp4)<br><sub>Ref2VA INT8, Acc LoRA, 8 steps Euler, 1 pictures, Sparse Attention<br>768×1344, 124 frames, 479 s</sub> |
+| [![s11-t10c-acc-sheet](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session11-s11-t10c-acc-sheet.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/dance-pose-sheet.mp4)<br><sub>Ref2VA INT8, Acc LoRA, 8 steps Euler, 1 pictures<br>768×1344, 124 frames, 513 s</sub> | [![s11-t10d-acc-views](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session11-s11-t10d-acc-views.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/dance-pose-views.mp4)<br><sub>Ref2VA INT8, Acc LoRA, 8 steps Euler, 3 pictures<br>768×1344, 124 frames, 519 s</sub> | [![s11-t10e-acc-front-pose-depth](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session11-s11-t10e-acc-front-pose-depth.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/session11-s11-t10e-acc-front-pose-depth.mp4)<br><sub>Ref2VA INT8, Acc LoRA, 8 steps Euler, 1 pictures<br>768×1344, 124 frames, 696 s</sub> |
+| [![s11-t10f-swap-short](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session11-s11-t10f-swap-short.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/blooper-short-caption.mp4)<br><sub>Ref2VA INT8, ref2v turbo LoRA 8-step, Character Swap LoRA, 8 steps Res Multistep, 1 pictures<br>768×1344, 124 frames, 864 s</sub> | [![s11-t10g-swap-identity](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session11-s11-t10g-swap-identity.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/dance-swap-nerd.mp4)<br><sub>Ref2VA INT8, ref2v turbo LoRA 8-step, Character Swap LoRA, 8 steps Res Multistep, 1 pictures<br>768×1344, 124 frames, 1284 s</sub> | [![s11-t10h-negative](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session11-s11-t10h-negative.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/dance-motion-only.mp4)<br><sub>Ref2VA INT8, 20 steps Res Multistep, 1 pictures<br>768×1344, 124 frames, 770 s</sub> |
+| [![s11-t11a-side-front](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session11-s11-t11a-side-front.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/blooper-side-profile.mp4)<br><sub>Ref2VA INT8, Acc LoRA, 8 steps Euler, 1 pictures<br>768×1344, 124 frames, 506 s</sub> | [![s11-t11b-side-sheet](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session11-s11-t11b-side-sheet.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/session11-s11-t11b-side-sheet.mp4)<br><sub>Ref2VA INT8, Acc LoRA, 8 steps Euler, 1 pictures<br>768×1344, 124 frames, 510 s</sub> | [![s11-t11c-side-views](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session11-s11-t11c-side-views.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/session11-s11-t11c-side-views.mp4)<br><sub>Ref2VA INT8, Acc LoRA, 8 steps Euler, 3 pictures<br>768×1344, 124 frames, 524 s</sub> |
+| [![s11-t12a-miku-sheet](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session11-s11-t12a-miku-sheet.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/session11-s11-t12a-miku-sheet.mp4)<br><sub>Ref2VA INT8, Acc LoRA, 8 steps Euler, 1 pictures<br>768×1344, 124 frames, 533 s</sub> | [![s11-t12b-miku-views](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session11-s11-t12b-miku-views.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/session11-s11-t12b-miku-views.mp4)<br><sub>Ref2VA INT8, Acc LoRA, 8 steps Euler, 3 pictures<br>768×1344, 124 frames, 528 s</sub> | [![s11-t12c-miku-swap](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session11-s11-t12c-miku-swap.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/dance-swap-miku-side.mp4)<br><sub>Ref2VA INT8, Acc LoRA, Character Swap LoRA, 8 steps Euler, 1 pictures<br>768×1344, 124 frames, 876 s</sub> |
+| [![s11-t12d-miku-side](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session11-s11-t12d-miku-side.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/session11-s11-t12d-miku-side.mp4)<br><sub>Ref2VA INT8, Acc LoRA, Character Swap LoRA, 8 steps Euler, 1 pictures<br>768×1344, 124 frames, 863 s</sub> | [![s11-t12e-miku-front](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session11-s11-t12e-miku-front.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/dance-swap-miku.mp4)<br><sub>Ref2VA INT8, Acc LoRA, Character Swap LoRA, 8 steps Euler, 1 pictures<br>768×1344, 124 frames, 1076 s</sub> | [![s11-t14-acc-front-end06](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session11-s11-t14-acc-front-end06.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/session11-s11-t14-acc-front-end06.mp4)<br><sub>Ref2VA INT8, Acc LoRA, 8 steps Euler, 1 pictures<br>768×1344, 124 frames, 532 s</sub> |
+| [![s11-t17b-miku-15s](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session11-s11-t17b-miku-15s.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/blooper-swap-15s.mp4)<br><sub>Ref2VA W4A8 + TE INT4, Acc LoRA, Character Swap LoRA, 8 steps Euler, 1 pictures<br>768×1344, 362 frames, 1869 s</sub> | [![s11-t7-long](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session11-s11-t7-long.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/blooper-dance-15s-pose.mp4)<br><sub>Ref2VA INT8, 40 steps Res Multistep, 1 pictures<br>768×1344, 362 frames, 6242 s</sub> |   |
+
+<details>
+<summary>Prompt: s11-t1-swap</summary>
+
+```text
+Replace only the woman with long red hair and the black leather outfit in <Video 1> with the character in <Picture 1>. Keep the replacement character's identity, outfit, and art style from <Picture 1>. Preserve the source video's camera, framing, background, lighting, objects, and all other people. Match the selected woman's position, scale, pose, and movement throughout the clip. Do not show the reference sheet or its background. <lora:h3_character_swap_pro4500_1000:1>
+```
+
+</details>
+
+<details>
+<summary>Prompt: s11-t10a-acc-front, s11-t10b-acc-front-sparse, s11-t10e-acc-front-pose-depth, s11-t14-acc-front-end06</summary>
+
+```text
+subject_definitions:
+<Subject 1> is the young woman from <Picture 1>, preserving her black inverted bob with bangs, round gold-rimmed glasses, fit athletic build, lavender track jacket, black leggings and white sneakers.
+
+summary:
+[reference generation] The target video is a 5-second vertical full-body clip in which <Subject 1> dances a sharp K-pop routine in a bright dance studio, her face lively and expressive from start to finish.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): fully_preserved - her face, round glasses, black inverted bob with bangs, lavender track jacket, black leggings and white sneakers remain clearly recognizable from every angle.
+
+detailed_description:
+The target video is a 5-second single continuous vertical shot in cinematic photorealistic live action, bright and energetic.
+[Shot 1] A full-body shot frames <Subject 1> in a dance studio with a smooth seamless backdrop glowing coral pink, a pale pink floor and a row of small white spotlights on a ceiling track, her whole body visible from head to sneakers. She hits every move on the beat: wide stance, arm swings, shoulder pops, quick turns to the side and sharp footwork, her bob swinging with each move. Her face reacts to the music the whole time: a confident smirk, a quick open grin, eyebrows lifting on the accents, looking into the camera whenever she faces it. The camera stays fixed on a tripod at chest height.
+
+overall_soundscape: Sneakers squeaking and tapping on the studio floor and the swish of her track jacket with every move.
+
+non_diegetic_music: A high-energy K-pop dance track with a punchy bass and crisp snares, from the first second to the last.
+<lora:MiniMax-H3-Ref2VA-Acc-8Step_pruned_comfy:1>
+```
+
+</details>
+
+<details>
+<summary>Prompt: s11-t10c-acc-sheet</summary>
+
+```text
+subject_definitions:
+<Subject 1> is the young woman shown in <Picture 1>, a character sheet of her from the front, in side profile and from the back, preserving her black inverted bob with bangs, round gold-rimmed glasses, fit athletic build, lavender track jacket, black leggings and white sneakers. The sheet only shows her appearance; it does not appear in the video.
+
+summary:
+[reference generation] The target video is a 5-second vertical full-body clip in which <Subject 1> dances a sharp K-pop routine in a bright dance studio, her face lively and expressive from start to finish.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): fully_preserved - her face, round glasses, black inverted bob with bangs, lavender track jacket, black leggings and white sneakers remain clearly recognizable from every angle.
+
+detailed_description:
+The target video is a 5-second single continuous vertical shot in cinematic photorealistic live action, bright and energetic.
+[Shot 1] A full-body shot frames <Subject 1> in a dance studio with a smooth seamless backdrop glowing coral pink, a pale pink floor and a row of small white spotlights on a ceiling track, her whole body visible from head to sneakers. She hits every move on the beat: wide stance, arm swings, shoulder pops, quick turns to the side and sharp footwork, her bob swinging with each move. Her face reacts to the music the whole time: a confident smirk, a quick open grin, eyebrows lifting on the accents, looking into the camera whenever she faces it. The camera stays fixed on a tripod at chest height.
+
+overall_soundscape: Sneakers squeaking and tapping on the studio floor and the swish of her track jacket with every move.
+
+non_diegetic_music: A high-energy K-pop dance track with a punchy bass and crisp snares, from the first second to the last.
+<lora:MiniMax-H3-Ref2VA-Acc-8Step_pruned_comfy:1>
+```
+
+</details>
+
+<details>
+<summary>Prompt: s11-t10d-acc-views</summary>
+
+```text
+subject_definitions:
+<Subject 1> is the young woman shown in <Picture 1> from the front, in <Picture 2> in side profile and in <Picture 3> from the back, preserving her black inverted bob with bangs, round gold-rimmed glasses, fit athletic build, lavender track jacket, black leggings and white sneakers.
+
+summary:
+[reference generation] The target video is a 5-second vertical full-body clip in which <Subject 1> dances a sharp K-pop routine in a bright dance studio, her face lively and expressive from start to finish.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): fully_preserved - her face, round glasses, black inverted bob with bangs, lavender track jacket, black leggings and white sneakers remain clearly recognizable from every angle.
+
+detailed_description:
+The target video is a 5-second single continuous vertical shot in cinematic photorealistic live action, bright and energetic.
+[Shot 1] A full-body shot frames <Subject 1> in a dance studio with a smooth seamless backdrop glowing coral pink, a pale pink floor and a row of small white spotlights on a ceiling track, her whole body visible from head to sneakers. She hits every move on the beat: wide stance, arm swings, shoulder pops, quick turns to the side and sharp footwork, her bob swinging with each move. Her face reacts to the music the whole time: a confident smirk, a quick open grin, eyebrows lifting on the accents, looking into the camera whenever she faces it. The camera stays fixed on a tripod at chest height.
+
+overall_soundscape: Sneakers squeaking and tapping on the studio floor and the swish of her track jacket with every move.
+
+non_diegetic_music: A high-energy K-pop dance track with a punchy bass and crisp snares, from the first second to the last.
+<lora:MiniMax-H3-Ref2VA-Acc-8Step_pruned_comfy:1>
+```
+
+</details>
+
+<details>
+<summary>Prompt: s11-t10f-swap-short</summary>
+
+```text
+Swap the woman with long red hair and the black leather outfit in <Video 1> with the character in <Picture 1>. <lora:h3_character_swap_pro4500_1000:1> <lora:minimax_h3_ref2v_turbo_8step_v1.0_768p_comfyui_bf16:1>
+```
+
+</details>
+
+<details>
+<summary>Prompt: s11-t10g-swap-identity</summary>
+
+```text
+Swap the woman with long red hair and the black leather outfit in <Video 1> with the character in <Picture 1>. She keeps the face, short black inverted bob with bangs, round glasses and lavender track jacket of <Picture 1>. <lora:h3_character_swap_pro4500_1000:1> <lora:minimax_h3_ref2v_turbo_8step_v1.0_768p_comfyui_bf16:1>
+```
+
+</details>
+
+<details>
+<summary>Prompt: s11-t10h-negative</summary>
+
+```text
+subject_definitions:
+<Subject 1> is the fictional young adult Korean woman shown in <Picture 1>, a character sheet of her from the front, in side profile and from the back: a black inverted bob with bangs, round gold-rimmed glasses, a fit athletic build, a lavender track jacket, black leggings and white sneakers. The sheet only shows her appearance; it does not appear in the video.
+<Video 1> is a short continuous motion reference showing a female dancer performing a K-pop routine in a coral-pink dance studio. Use only its motion, timing, studio, camera and lighting; do not preserve the dancer, her long red hair or her black leather outfit.
+<Audio 1> is the source soundtrack; preserve its timing and music.
+
+summary:
+[complete character replacement from frame one] Beginning on the very first frame, replace the dancer in <Video 1> completely with <Subject 1>. The same recognizable woman from <Picture 1> performs every move of the routine for the entire clip.
+
+retention_analysis:
+<Subject 1>: attribute_transfer - transfer her face, round glasses, black inverted bob with bangs, lavender track jacket, black leggings, white sneakers and body proportions consistently to every frame.
+<Video 1>: partially_preserved - preserve only the dance moves and their timing, the coral-pink studio, the ceiling spotlights, the camera framing and the lighting.
+<Audio 1>: preserve - preserve the source music and its timing.
+
+replacement_constraints:
+The opening frame must already show <Subject 1>; there must be no reveal, morph, transition or delayed replacement. Remove every trace of the original dancer's long red hair and black leather outfit. Never show or blend the original dancer at any moment. Maintain one stable identity and the same lavender outfit from the first frame to the last.
+
+detailed_description:
+Photorealistic continuous vertical full-body shot from a fixed camera. <Subject 1>, already fully transformed in the opening frame, dances the exact routine of <Video 1> on the beat: a hand to her chest, a wide bent-knee stance with her arms swinging out, a hair flip, hands on her hips, one arm thrown overhead, then she leans forward and kicks one leg high up behind her before stepping back into a wide stance. Every move, its direction and its timing match <Video 1>. Stable face, glasses, bob, outfit and limbs; no cuts, no identity drift, no wardrobe changes, no duplicated limbs.
+
+overall_soundscape:
+Preserve the source music and the sneakers on the studio floor. No dialogue or invented speech.
+
+non_diegetic_music:
+The source K-pop track from <Audio 1>.
+```
+
+</details>
+
+<details>
+<summary>Prompt: s11-t11a-side-front</summary>
+
+```text
+subject_definitions:
+<Subject 1> is the young woman from <Picture 1>, preserving her black inverted bob with bangs, round gold-rimmed glasses, fit athletic build, lavender track jacket, black leggings and white sneakers.
+
+summary:
+[reference generation] The target video is a 5-second vertical full-body clip in which <Subject 1> dances a sharp K-pop routine in side profile with chest isolations in a bright dance studio, her face lively and expressive from start to finish.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): fully_preserved - her face, round glasses, black inverted bob with bangs, lavender track jacket, black leggings and white sneakers remain clearly recognizable from every angle.
+
+detailed_description:
+The target video is a 5-second single continuous vertical shot in cinematic photorealistic live action, bright and energetic.
+[Shot 1] A full-body shot frames <Subject 1> in a dance studio with a smooth seamless backdrop in a soft lavender-to-sky-blue gradient, a pale floor and a row of small white spotlights on a ceiling track, her whole body visible from head to sneakers. She stands in right side profile to the camera and isolates her chest on the beat, popping it forward and back in sharp accents while her hips and legs stay still, one hand resting at her waist and the other arm bent in front of her, her bob bouncing with each pop. Then she turns toward the camera, steps into a wide low stance and leans into it. Her face stays focused and confident, with a small smirk on the accents. The camera stays fixed on a tripod at chest height.
+
+overall_soundscape: Sneakers squeaking and tapping on the studio floor and the swish of her track jacket with every move.
+
+non_diegetic_music: A high-energy K-pop dance track with a punchy bass and crisp snares, from the first second to the last.
+<lora:MiniMax-H3-Ref2VA-Acc-8Step_pruned_comfy:1>
+```
+
+</details>
+
+<details>
+<summary>Prompt: s11-t11b-side-sheet</summary>
+
+```text
+subject_definitions:
+<Subject 1> is the young woman shown in <Picture 1>, a character sheet of her from the front, in side profile and from the back, preserving her black inverted bob with bangs, round gold-rimmed glasses, fit athletic build, lavender track jacket, black leggings and white sneakers. The sheet only shows her appearance; it does not appear in the video.
+
+summary:
+[reference generation] The target video is a 5-second vertical full-body clip in which <Subject 1> dances a sharp K-pop routine in side profile with chest isolations in a bright dance studio, her face lively and expressive from start to finish.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): fully_preserved - her face, round glasses, black inverted bob with bangs, lavender track jacket, black leggings and white sneakers remain clearly recognizable from every angle.
+
+detailed_description:
+The target video is a 5-second single continuous vertical shot in cinematic photorealistic live action, bright and energetic.
+[Shot 1] A full-body shot frames <Subject 1> in a dance studio with a smooth seamless backdrop in a soft lavender-to-sky-blue gradient, a pale floor and a row of small white spotlights on a ceiling track, her whole body visible from head to sneakers. She stands in right side profile to the camera and isolates her chest on the beat, popping it forward and back in sharp accents while her hips and legs stay still, one hand resting at her waist and the other arm bent in front of her, her bob bouncing with each pop. Then she turns toward the camera, steps into a wide low stance and leans into it. Her face stays focused and confident, with a small smirk on the accents. The camera stays fixed on a tripod at chest height.
+
+overall_soundscape: Sneakers squeaking and tapping on the studio floor and the swish of her track jacket with every move.
+
+non_diegetic_music: A high-energy K-pop dance track with a punchy bass and crisp snares, from the first second to the last.
+<lora:MiniMax-H3-Ref2VA-Acc-8Step_pruned_comfy:1>
+```
+
+</details>
+
+<details>
+<summary>Prompt: s11-t11c-side-views</summary>
+
+```text
+subject_definitions:
+<Subject 1> is the young woman shown in <Picture 1> from the front, in <Picture 2> in side profile and in <Picture 3> from the back, preserving her black inverted bob with bangs, round gold-rimmed glasses, fit athletic build, lavender track jacket, black leggings and white sneakers.
+
+summary:
+[reference generation] The target video is a 5-second vertical full-body clip in which <Subject 1> dances a sharp K-pop routine in side profile with chest isolations in a bright dance studio, her face lively and expressive from start to finish.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): fully_preserved - her face, round glasses, black inverted bob with bangs, lavender track jacket, black leggings and white sneakers remain clearly recognizable from every angle.
+
+detailed_description:
+The target video is a 5-second single continuous vertical shot in cinematic photorealistic live action, bright and energetic.
+[Shot 1] A full-body shot frames <Subject 1> in a dance studio with a smooth seamless backdrop in a soft lavender-to-sky-blue gradient, a pale floor and a row of small white spotlights on a ceiling track, her whole body visible from head to sneakers. She stands in right side profile to the camera and isolates her chest on the beat, popping it forward and back in sharp accents while her hips and legs stay still, one hand resting at her waist and the other arm bent in front of her, her bob bouncing with each pop. Then she turns toward the camera, steps into a wide low stance and leans into it. Her face stays focused and confident, with a small smirk on the accents. The camera stays fixed on a tripod at chest height.
+
+overall_soundscape: Sneakers squeaking and tapping on the studio floor and the swish of her track jacket with every move.
+
+non_diegetic_music: A high-energy K-pop dance track with a punchy bass and crisp snares, from the first second to the last.
+<lora:MiniMax-H3-Ref2VA-Acc-8Step_pruned_comfy:1>
+```
+
+</details>
+
+<details>
+<summary>Prompt: s11-t12a-miku-sheet</summary>
+
+```text
+subject_definitions:
+<Subject 1> is Hatsune Miku shown in <Picture 1>, a character sheet of her from the front, in side profile and from the back, preserving her turquoise twin tails, turquoise eyes, grey sleeveless top with turquoise tie, black detached sleeves, black pleated skirt and thigh-high boots, and her 2D anime art style. The sheet only shows her appearance; it does not appear in the video.
+
+summary:
+[reference generation] The target video is a 5-second vertical full-body clip in which <Subject 1> dances a sharp K-pop routine in side profile with chest isolations in a bright anime dance studio, her face lively and expressive from start to finish.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): fully_preserved - her face, turquoise twin tails, grey top with turquoise tie, black sleeves, pleated skirt and thigh-high boots remain clearly recognizable from every angle, in the same anime art style.
+
+detailed_description:
+The target video is a 5-second single continuous vertical shot in 2D anime style with clean line art, flat cel shading and vibrant colors, bright and energetic.
+[Shot 1] A full-body shot frames <Subject 1> in a dance studio with a smooth seamless backdrop in a soft lavender-to-sky-blue gradient, a pale floor and a row of small white spotlights on a ceiling track, her whole body visible from the top of her twin tails to her boots. She stands in right side profile to the camera and isolates her chest on the beat, popping it forward and back in sharp accents while her hips and legs stay still, one hand resting at her waist and the other arm bent in front of her, her twin tails swinging with each pop. Then she turns toward the camera, steps into a wide low stance and leans into it. Her face stays focused and confident, with a small smirk on the accents. The camera stays fixed on a tripod at chest height.
+
+overall_soundscape: Sneakers squeaking and tapping on the studio floor and the swish of her skirt with every move.
+
+non_diegetic_music: A high-energy K-pop dance track with a punchy bass and crisp snares, from the first second to the last.
+<lora:MiniMax-H3-Ref2VA-Acc-8Step_pruned_comfy:1>
+```
+
+</details>
+
+<details>
+<summary>Prompt: s11-t12b-miku-views</summary>
+
+```text
+subject_definitions:
+<Subject 1> is Hatsune Miku shown in <Picture 1> from the front, in <Picture 2> in side profile and in <Picture 3> from the back, preserving her turquoise twin tails, turquoise eyes, grey sleeveless top with turquoise tie, black detached sleeves, black pleated skirt and thigh-high boots, and her 2D anime art style.
+
+summary:
+[reference generation] The target video is a 5-second vertical full-body clip in which <Subject 1> dances a sharp K-pop routine in side profile with chest isolations in a bright anime dance studio, her face lively and expressive from start to finish.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): fully_preserved - her face, turquoise twin tails, grey top with turquoise tie, black sleeves, pleated skirt and thigh-high boots remain clearly recognizable from every angle, in the same anime art style.
+
+detailed_description:
+The target video is a 5-second single continuous vertical shot in 2D anime style with clean line art, flat cel shading and vibrant colors, bright and energetic.
+[Shot 1] A full-body shot frames <Subject 1> in a dance studio with a smooth seamless backdrop in a soft lavender-to-sky-blue gradient, a pale floor and a row of small white spotlights on a ceiling track, her whole body visible from the top of her twin tails to her boots. She stands in right side profile to the camera and isolates her chest on the beat, popping it forward and back in sharp accents while her hips and legs stay still, one hand resting at her waist and the other arm bent in front of her, her twin tails swinging with each pop. Then she turns toward the camera, steps into a wide low stance and leans into it. Her face stays focused and confident, with a small smirk on the accents. The camera stays fixed on a tripod at chest height.
+
+overall_soundscape: Sneakers squeaking and tapping on the studio floor and the swish of her skirt with every move.
+
+non_diegetic_music: A high-energy K-pop dance track with a punchy bass and crisp snares, from the first second to the last.
+<lora:MiniMax-H3-Ref2VA-Acc-8Step_pruned_comfy:1>
+```
+
+</details>
+
+<details>
+<summary>Prompt: s11-t12c-miku-swap</summary>
+
+```text
+Replace only the woman with long red hair and the black leather outfit in <Video 1> with the character in <Picture 1>. Keep the replacement character's identity, outfit, and art style from <Picture 1>. Preserve the source video's camera, framing, background, lighting, objects, and all other people. Match the selected woman's position, scale, pose, and movement throughout the clip. Do not show the reference sheet or its background. <lora:h3_character_swap_pro4500_1000:1> <lora:MiniMax-H3-Ref2VA-Acc-8Step_pruned_comfy:1>
+```
+
+</details>
+
+<details>
+<summary>Prompt: s11-t12d-miku-side, s11-t12e-miku-front</summary>
+
+```text
+Replace only the woman with long red hair and the black leather outfit in <Video 1> with the character in <Picture 1>. Keep the replacement character's identity, outfit, and art style from <Picture 1>. Preserve the source video's camera, framing, background, lighting, and objects. Match the selected woman's position, scale, pose, and movement throughout the clip. Do not show the reference sheet or its background. <lora:h3_character_swap_pro4500_1000:1> <lora:MiniMax-H3-Ref2VA-Acc-8Step_pruned_comfy:1>
+```
+
+</details>
+
+<details>
+<summary>Prompt: s11-t17b-miku-15s</summary>
+
+```text
+Replace only the woman with long red hair and the black leather outfit in <Video 1> with the character in <Picture 1>. Keep the replacement character's identity, outfit, and art style from <Picture 1>. Preserve the source video's camera, framing, background, lighting, objects, and all other people. Match the selected woman's position, scale, pose, and movement throughout the clip. Keep her body movement, posture and dance moves from <Video 1>. Do not show the reference sheet or its background. <lora:h3_character_swap_pro4500_1000:1> <lora:MiniMax-H3-Ref2VA-Acc-8Step_pruned_comfy:1>
+```
+
+</details>
+
+<details>
+<summary>Prompt: s11-t7-long</summary>
+
+```text
+subject_definitions:
+<Subject 1> is the young man from <Picture 1>, preserving his short curly bleached-blond hair, round silver-rimmed glasses, oversized mustard-yellow tracksuit with white side stripes and chunky white sneakers.
+
+summary:
+[reference generation] The target video is a 15-second vertical full-body clip in which <Subject 1> dances a sharp K-pop routine in a bright dance studio, his face lively and expressive from start to finish.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): fully_preserved - his face, glasses, curly blond hair, yellow tracksuit and white sneakers remain clearly recognizable.
+
+detailed_description:
+The target video is a 15-second single continuous vertical shot in cinematic photorealistic live action, bright and energetic.
+[Shot 1] A full-body shot frames <Subject 1> in a dance studio with a smooth seamless backdrop glowing coral pink, a pale pink floor and a row of small white spotlights on a ceiling track, his whole body visible from head to sneakers. He hits every move on the beat: wide stance, arm swings, shoulder pops, a quick hair flick and sharp footwork, the tracksuit fabric swinging with each move. His face reacts to the music the whole time: a confident smirk, a quick open grin, eyebrows lifting on the accents, mouthing the beat between moves, looking straight into the camera. The camera stays fixed on a tripod at chest height.
+
+overall_soundscape: Sneakers squeaking and tapping on the studio floor and the swish of his tracksuit with every move.
+
+non_diegetic_music: A high-energy K-pop dance track with a punchy bass and crisp snares, from the first second to the last.
+```
+
+</details>
+
+---
+
+### Basketball dunks with a new character
+
+Session 11 · A40 (48 GB) · Shown on [Bloopers](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Bloopers), [Character Swap](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Character-Swap)
+
+|   |   |   |
+| :---: | :---: | :---: |
+| [![s11-t15-dunk-top-miku](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session11-s11-t15-dunk-top-miku.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/dunk-top-miku.mp4)<br><sub>Ref2VA INT8, Acc LoRA, Character Swap LoRA, 8 steps Euler, 1 pictures<br>768×1344, 124 frames, 865 s</sub> | [![s11-t15b-dunk-top-nerd](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session11-s11-t15b-dunk-top-nerd.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/dunk-top-nerd.mp4)<br><sub>Ref2VA INT8, Acc LoRA, Character Swap LoRA, 8 steps Euler, 1 pictures<br>768×1344, 124 frames, 876 s</sub> | [![s11-t15d-dunk-negative](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session11-s11-t15d-dunk-negative.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/blooper-dunk-mask.mp4)<br><sub>Ref2VA INT8, 20 steps Res Multistep, 1 pictures<br>768×1344, 124 frames, 778 s</sub> |
+| [![s11-t16-dunk-low-nerd](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session11-s11-t16-dunk-low-nerd.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/dunk-low-nerd.mp4)<br><sub>Ref2VA INT8, Acc LoRA, Character Swap LoRA, 8 steps Euler, 1 pictures<br>768×1344, 124 frames, 853 s</sub> |   |   |
+
+<details>
+<summary>Prompt: s11-t15-dunk-top-miku</summary>
+
+```text
+Replace only the basketball player in the white jersey and black shorts in <Video 1> with the character in <Picture 1>. Keep the replacement character's identity, outfit, and art style from <Picture 1>. Preserve the source video's camera, framing, background, lighting, objects, and all other people. Match the selected player's position, scale, pose, and movement throughout the clip. Do not show the reference sheet or its background. <lora:h3_character_swap_pro4500_1000:1> <lora:MiniMax-H3-Ref2VA-Acc-8Step_pruned_comfy:1>
+```
+
+</details>
+
+<details>
+<summary>Prompt: s11-t15b-dunk-top-nerd</summary>
+
+```text
+Replace only the basketball player in the white jersey and black shorts in <Video 1> with the character in <Picture 1>. Keep the replacement character's identity, outfit, and art style from <Picture 1>. Preserve the source video's camera, framing, background, lighting, and objects. Match the selected player's position, scale, pose, and movement throughout the clip. Do not show the reference sheet or its background. <lora:h3_character_swap_pro4500_1000:1> <lora:MiniMax-H3-Ref2VA-Acc-8Step_pruned_comfy:1>
+```
+
+</details>
+
+<details>
+<summary>Prompt: s11-t15d-dunk-negative</summary>
+
+```text
+subject_definitions:
+<Subject 1> is the fictional young adult Korean woman shown in <Picture 1>, a character sheet of her from the front, in side profile and from the back: a black inverted bob with bangs, round gold-rimmed glasses, a fit athletic build, a lavender track jacket, black leggings and white sneakers. The sheet only shows her appearance; it does not appear in the video.
+<Video 1> is a short continuous motion reference filmed straight down from a drone over an outdoor basketball court, showing a player jumping and dunking the ball through the hoop. Use only the player's motion and timing, the court, the hoop, the ball, the camera and the lighting; do not preserve the original player, his white jersey or his black shorts.
+<Audio 1> is the source soundtrack; preserve its timing and ambience.
+
+summary:
+[complete character replacement from frame one] Beginning on the very first frame, replace the player in <Video 1> completely with <Subject 1>. The same recognizable woman from <Picture 1> makes the whole dunk for the entire clip.
+
+retention_analysis:
+<Subject 1>: attribute_transfer - transfer her face, round glasses, black inverted bob with bangs, lavender track jacket, black leggings, white sneakers and body proportions consistently to every frame.
+<Video 1>: partially_preserved - preserve only the jump and the dunk with their timing, her hands on the ball and gripping the rim, the court, the hoop and net, the ball, the top-down camera and the lighting.
+<Audio 1>: preserve - preserve the source ambience and its timing.
+
+replacement_constraints:
+The opening frame must already show <Subject 1>; there must be no reveal, morph, transition or delayed replacement. Remove every trace of the original player's white jersey and black shorts. Never show or blend the original player at any moment. Maintain one stable identity and the same lavender outfit from the first frame to the last.
+
+detailed_description:
+Photorealistic continuous top-down shot from a drone. <Subject 1>, already fully transformed in the opening frame, leaps toward the hoop and dunks the ball through it with one hand while her other hand grips the rim, her legs spread in the air, then drops back to the court, exactly as in <Video 1>. Every move, its direction and its timing match <Video 1>. Stable face, glasses, bob, outfit, hands and limbs; no cuts, no identity drift, no wardrobe changes, no duplicated limbs.
+
+overall_soundscape:
+Preserve the source sounds of the ball, the rim and the net. No dialogue or invented speech.
+
+non_diegetic_music:
+None.
+```
+
+</details>
+
+<details>
+<summary>Prompt: s11-t16-dunk-low-nerd</summary>
+
+```text
+Replace only the shirtless basketball player with long dreadlocks and grey shorts in <Video 1> with the character in <Picture 1>. Keep the replacement character's identity, outfit, and art style from <Picture 1>. Preserve the source video's camera, framing, background, lighting, objects, and all other people. Match the selected player's position, scale, pose, and movement throughout the clip. Do not show the reference sheet or its background. <lora:h3_character_swap_pro4500_1000:1> <lora:MiniMax-H3-Ref2VA-Acc-8Step_pruned_comfy:1>
 ```
 
 </details>
