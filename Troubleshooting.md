@@ -55,6 +55,7 @@ The extension explains what is wrong instead of failing silently. Its messages a
 | `... lasts 40.00 s: H3 uses its first 15.00 s` (console) | Normal: reference videos may last 15 seconds in all, and a longer one is cut to its first seconds, sound included. |
 | `H3 reference videos may last 15 seconds in all; ... would get 0.0 of them` | The videos before it already used the 15 seconds: remove a video or use shorter ones. |
 | `Soundtrack ... needs a reference video` / `... has no sound` | The chosen **Soundtrack** needs that source, with sound; or choose **Generated**. |
+| `The second H3 control uses the Fun ControlNet of the first` on every generation | A bug in 0.7.0 and 0.7.1: the **Second preprocessor** started on the first control's choice instead of Off. Update to 0.7.2 and restart Forge Neo. On purpose, it means a second control is set without a Fun ControlNet under **Control**. |
 | `Select a Fun ControlNet model under H3 Control` / `Fun ControlNet ... was not found` | Put the Fun ControlNet in `models/ControlNet`, press 🔄 and select it. See [Motion Control](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Motion-Control#setup). |
 | `H3 inpainting needs the video to redraw` | Add the source video, or a control video, next to the mask. |
 | `Forge Neo has no ... preprocessor` | Forge's built-in ControlNet extensions must be enabled. |
