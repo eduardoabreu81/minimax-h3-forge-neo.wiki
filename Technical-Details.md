@@ -31,7 +31,7 @@ The extension works through Forge's script callbacks rather than replacing its p
 3. **Conditioning:** the prompt (and the keyframe pictures, if any) go through the text encoder; keyframes are also encoded by the video VAE.
 4. **Before sampling:** the noise is replaced by H3's packed video+audio latent, with the keyframes as fixed condition rows.
 5. **Sampling:** Forge's sampler and schedule run as for any model. The **Shift** slider sets the video flow shift; the audio shift is fixed at 3.
-6. **After sampling:** the video and audio are decoded and written to MP4 with FFmpeg (H.264 and AAC, settings in the comment field), with a JSON file next to it.
+6. **After sampling:** the video and audio are decoded and written to MP4 with FFmpeg, the frames going straight to it with no image files in between (H.264 and AAC, settings in the comment field), with a JSON file next to it.
 
 Forge swallows exceptions raised inside script callbacks, so a rejected request is stored and raised again from inside the model, where Forge shows it in the result area.
 

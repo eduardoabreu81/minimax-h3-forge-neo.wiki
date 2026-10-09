@@ -44,6 +44,24 @@ Full request time through Forge's API, which runs the same processing as the Gen
 
 The time per step grows with the number of tokens: width × height × frames, plus the audio. Going from 3 to 15 seconds multiplies the work by much more than five.
 
+### Saving the clip (0.7.1)
+
+Since 0.7.1 the finished frames go straight into the MP4 instead of being saved as pictures first. Measured on 9 October 2026 on an A40 (Forge Neo `831d242`, INT8 model set):
+
+| Clip | Saving in 0.7.0 | Saving in 0.7.1 |
+| --- | ---: | ---: |
+| 124 frames (5 s), 1344×768 | 31.4 s | 4.7 s |
+| 362 frames (15 s), 576×1024 | 55.3 s | 11.6 s |
+
+The MP4 is byte for byte the same. Whole requests on 0.7.1, with the models already loaded:
+
+| Clip | Setup | Time |
+| --- | --- | ---: |
+| Fisherman, 1152×768, 73 frames | 20 steps, Shift 12 | 216.8 s (earlier: 257.1 s) |
+| Bus stop, 576×1024, 362 frames | Turbo LoRA, 8 steps, Shift 6 | 654.8 s (earlier: 840.8 s on another A40, LoRA on the fly) |
+
+The saving accounts for about 13 s of the fisherman and 44 s of the bus stop; sampling is unchanged. The rest of the difference comes from a different Pod and settings.
+
 ### Version 0.4.0 features
 
 | Clip | Setup | Time |
