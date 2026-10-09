@@ -75,5 +75,3 @@ Each needs its own check before it is listed as working:
 - Unsupported combinations get a clear message, never silent fallbacks.
 - The model's own formats are kept as they are (for example `<Picture N>` for keyframes), without aliases.
 - The extension never edits Forge Neo's files.
-
-The [developer handover](https://github.com/eduardoabreu81/minimax-h3-forge-neo/blob/main/HANDOVER.md) has the technical order of work.

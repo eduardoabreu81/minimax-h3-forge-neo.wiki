@@ -131,5 +131,3 @@ python -m ruff check .
 | `forge_h3/native/filebacked.py` | Weights back to their file views when they leave VRAM |
 | `forge_h3/native/` | The model itself: DiT, text encoder and engine, VAEs, packed streams, Forge hooks, preset, preview decoder |
 | `tests/` | CPU tests and Forge stand-ins |
-
-The developer handover with the next steps is [HANDOVER.md](https://github.com/eduardoabreu81/minimax-h3-forge-neo/blob/main/HANDOVER.md).
