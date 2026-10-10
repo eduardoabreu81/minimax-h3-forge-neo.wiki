@@ -65,6 +65,7 @@ The panel shows up below the generation settings when an H3 checkpoint is select
 | **Reference video and audio** (Ref2VA) | Up to 3 videos and 3 audio clips as references, and **Use each video's soundtrack**. See [Reference Videos and Sound](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Videos-and-Sound). |
 | **Guide** | A video and/or a sound anchored at a frame of the clip: **Guide video**, **Use the guide video's soundtrack**, **Guide audio**, **Guide frame**. |
 | **Control** | The **Fun ControlNet**, **Control video**, **Preprocessor**, **Inpainting mask**, **Source video to redraw**, **Strength**, **Start**, **End**, and a **Second control**. See [Motion Control](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Motion-Control). |
+| **Upscale** | **Upscaler** and **Upscale by** (up to 4): enlarges the finished video frame by frame with Forge's own upscalers and saves it next to the original as `...-upscaled.mp4`. ESRGAN takes about 4 seconds per frame on an A40 (5 minutes for a 3-second clip at 1152×768, 2×); Lanczos is instant. Not used for Still image. |
 | Status line | Tells you what is missing (for example a VAE) or what the current mode does. |
 | **Components** | The checkpoint, text encoder and VAEs the extension recognized, with their quantization, and the mode: FL2VA (text, first and last frame) or Ref2VA (reference pictures). |
 | Picture note | A reminder of how the pictures are used: [first and last frame](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/First-and-Last-Frame) with an FL2VA checkpoint, [reference pictures](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Pictures) with a Ref2VA one. |
@@ -90,10 +91,11 @@ Set it with **Live Preview Method** in Forge's settings, under the live preview 
 - A `.json` file with the same name records the prompt, the negative prompt, the size, frames, sampler, schedule, steps, CFG, seed, whether sound and first/last frames were used, and the full infotext.
 - The infotext is also written into the MP4's comment field, so the settings travel with the file.
 - The video is H.264 with AAC stereo sound, written by FFmpeg.
+- With **Upscale** on, the enlarged copy is saved next to it as `h3-<seed>-<id>-upscaled.mp4`.
 
 ## Not available with H3
 
-The extension refuses these with a clear message instead of ignoring them:
+**Hires. fix** and the **Refiner** are hidden while an H3 checkpoint is selected and come back with any other model. The extension refuses these with a clear message instead of ignoring them (Hires. fix only reaches it through the API):
 
 - **Hires. fix**, **Restore faces**, **inpainting** (img2img masks), variation seed and seed resize
 - Batch Count above 1 (Frames sets the length instead)

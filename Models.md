@@ -73,7 +73,8 @@ Swap the checkpoint and the text encoder; the VAEs stay the same. Tested on an R
 | `qwen3vl_32b_minimax_h3_int8_convrot` (Comfy-Org) | 25.3 GiB | **Recommended.** Used for every example. |
 | [`qwen3vl_32b_minimax_h3_int4_convrot`](https://huggingface.co/Merserk/MiniMax-H3-INT4-ConvRot/blob/main/qwen3vl_32b_minimax_h3_int4_convrot.safetensors) (Merserk) | 13.9 GiB | **Works.** Almost the same clips as the INT8 text encoder, about 11 GiB smaller. Recommended for 24 GB cards. |
 | `qwen3vl_32b_minimax_h3_nvfp4_awq` (Comfy-Org) | | **Refused:** Forge Neo loads it without a warning, but its prompts come out wrong (a bird prompt gave a dog). |
-| GGUF text encoders | | **Refused:** llama.cpp keeps Qwen3-VL's vision part in a separate file, which first and last frame need. |
+| [`qwen3vl_32b_minimax_h3-Q2_K_M.gguf`](https://huggingface.co/unsloth/MiniMax-H3-GGUF/blob/main/qwen3vl_32b_minimax_h3-Q2_K_M.gguf) (unsloth) | 12.2 GB | **Works** (0.7.3). The vision part is inside the file, so first frame works too (tested). A different take of the same seed from the INT8 text encoder, with no visible loss; the smallest text encoder. The Q4_K_M build (17.0 GB) from the same repository should work the same way; it was not tested. |
+| llama.cpp GGUF text encoders | | **Refused:** they keep Qwen3-VL's vision part in a separate file, which first and last frame need. |
 
 The text encoder only runs while the prompt is encoded, so its precision does not change the speed of a clip; it changes the system RAM. Forge keeps it in RAM with the checkpoint. Loading it only while the prompt is encoded is on the [roadmap](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Roadmap).
 

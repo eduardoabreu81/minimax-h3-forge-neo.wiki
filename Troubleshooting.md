@@ -21,9 +21,13 @@ The extension explains what is wrong instead of failing silently. Its messages a
 | `Unrecognized H3 component: <file>` | A selected module is not an H3 file (for example a VAE from another model). Deselect it. |
 | `The selected checkpoint is not a recognized H3 diffusion model.` | The checkpoint is not H3, or uses a format that is not supported. |
 | `The NVFP4 AWQ text encoder does not encode prompts correctly in Forge Neo yet.` | Use `qwen3vl_32b_minimax_h3_int8_convrot`, or the INT4 text encoder for a smaller file. |
-| `<file>: GGUF text encoders are not supported yet.` | Select a safetensors text encoder: the INT8 one, or the [INT4 one](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Models#smaller-set-for-24-gb-and-16-gb-cards) for less RAM. |
+| `<file>: llama.cpp GGUF text encoders keep the vision part in a separate file, which H3 cannot load.` | Use [unsloth's GGUF text encoder](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Models#text-encoders), which carries it inside, or a safetensors one: the INT8, or the [INT4](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Models#smaller-set-for-24-gb-and-16-gb-cards) for less RAM. |
 | `<file> uses GGUF types Forge Neo cannot dequantize (IQ1_S...)` | Forge Neo reads GGUF builds from Q2_K to Q8_0, not the IQ ones. Pick a Q-type build. |
-| `<file>: GGUF is supported for the H3 diffusion model only.` | A GGUF VAE was selected; use the safetensors VAEs. |
+| `<file>: GGUF is supported for the H3 diffusion model and text encoder only.` | A GGUF VAE was selected; use the safetensors VAEs. |
+| `H3 sampling produced NaN or Inf values` | The generation broke down and the video would be black or noise. Try another sampler, scheduler or attention option. |
+| `The H3 video VAE produced NaN or Inf values` | The video VAE overflowed in half precision; start Forge Neo with `--fp32-vae`. |
+| `H3 audio has NaN or Inf samples` | The sound came out invalid; turn off **Include generated audio** to keep the video. |
+| `Upscaler <name> was not found` | Pick an upscaler from the **Upscale** list of the H3 panel. |
 | `Selected H3 component is unavailable: <file>. Refresh the model list.` | The file was moved or deleted. Refresh the lists. |
 | `Model file is unavailable` / `Invalid safetensors header` | The file is missing, incomplete or damaged. Download it again and compare its size. |
 | `Forge did not load the H3 model.` | Loading failed earlier; the console has the reason, usually a missing component or not enough RAM. |

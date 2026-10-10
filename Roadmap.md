@@ -2,7 +2,7 @@
 
 **Work in progress.** This is a working extension, not complete support for every H3 file or ComfyUI workflow. The plans below are not promises or dates.
 
-## Works now (0.7.2)
+## Works now (0.7.3)
 
 Everything here was generated on an NVIDIA A40 (48 GB) with about 50 GB of system RAM; 0.5.0 was also tested on an RTX 4090 (24 GB) and 0.6.0 on an RTX 2000 Ada (16 GB).
 
@@ -29,7 +29,9 @@ Everything here was generated on an NVIDIA A40 (48 GB) with about 50 GB of syste
 - On-the-fly LoRAs that keep the INT8 layers quantized
 - **Safe model switching**: H3 is released before Forge loads another model, so switching does not run out of RAM
 - **24 GB cards** with Forge's own offloading (RTX 4090, 10-second clips up to 960×544)
-- **Smaller files**: Kijai's W4A8 checkpoint, Merserk's INT4 text encoder, tsolful's mixed INT4/INT8 checkpoint, and **GGUF checkpoints** from Q2_K to Q8_0
+- **Smaller files**: Kijai's W4A8 checkpoint, Merserk's INT4 text encoder, tsolful's mixed INT4/INT8 checkpoint, **GGUF checkpoints** from Q2_K to Q8_0 and **unsloth's GGUF text encoder** (0.7.3)
+- **Upscale of the finished video** frame by frame with Forge's upscalers (0.7.3)
+- **Hires. fix and the Refiner hidden** while an H3 checkpoint is selected, and a clear message instead of a black video when a generation breaks down (0.7.3)
 - **Faster MP4 saving** (0.7.1): finished frames go straight into the MP4
 
 ## Next: longer videos and steadier sound
@@ -69,7 +71,7 @@ A separate extension that releases replaced models early for **any** large model
 Each needs its own check before it is listed as working:
 
 - The **NVFP4 AWQ text encoder** (refused today: prompts come out wrong in Forge)
-- **GGUF text encoders**, which need Qwen3-VL's separate vision file for first and last frame
+- **llama.cpp GGUF text encoders**, which keep Qwen3-VL's vision part in a separate file (unsloth's GGUF text encoder already works)
 - The **full INT8 checkpoint** (needs more RAM)
 - INT8 repacks of LoRAs
 - The **larryvrh turbo LoRAs**, which need their own key mapping and the per-block `adaln_proj` layers

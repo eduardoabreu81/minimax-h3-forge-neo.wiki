@@ -1,6 +1,6 @@
 # All generations
 
-Every clip generated while building and testing this extension, from the first test to version 0.7.2: the good ones, the variants that compare formats, samplers and speed options, and the ones that went wrong. Each was made **inside Forge Neo** on RunPod and is the MP4 exactly as Forge saved it, with sound.
+Every clip generated while building and testing this extension, from the first test to version 0.7.3: the good ones, the variants that compare formats, samplers and speed options, and the ones that went wrong. Each was made **inside Forge Neo** on RunPod and is the MP4 exactly as Forge saved it, with sound.
 
 Click a thumbnail to open the **MP4 with sound**. The prompt of each scene is under the thumbnails. The captions say the checkpoint (with **TE INT4** when the INT4 text encoder was used instead of INT8), the steps and sampler, the size, the frames and the time of the whole request. The best clips, with their full settings and what we learned from them, are in [Examples](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples); what went wrong and how to avoid it is in [Bloopers](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Bloopers).
 
@@ -13,7 +13,7 @@ Every session ran on an NVIDIA A40 (48 GB) unless the scene says otherwise. CFG 
 - [Motorcycle through a synthwave city](#motorcycle-through-a-synthwave-city) (7)
 - [Neon alley and painted door, 15 s](#neon-alley-and-painted-door-15-s) (2)
 - [A radio host](#a-radio-host) (15)
-- [Bicycle in the park, first frame](#bicycle-in-the-park-first-frame) (6)
+- [Bicycle in the park, first frame](#bicycle-in-the-park-first-frame) (7)
 - [Night train, first frame](#night-train-first-frame) (4)
 - [Cooking dinner](#cooking-dinner) (2)
 - [Two friends in a cafe](#two-friends-in-a-cafe) (2)
@@ -22,7 +22,7 @@ Every session ran on an NVIDIA A40 (48 GB) unless the scene says otherwise. CFG 
 - [Bus stop, music-video style, 15 s](#bus-stop-music-video-style-15-s) (3)
 - [Skatepark 180](#skatepark-180) (5)
 - [Golden retriever on the beach](#golden-retriever-on-the-beach) (2)
-- [Fisherman on the pier](#fisherman-on-the-pier) (3)
+- [Fisherman on the pier](#fisherman-on-the-pier) (5)
 - [Street drummer in the subway](#street-drummer-in-the-subway) (4)
 - [Jiraikei fashion in Tokyo (by the author)](#jiraikei-fashion-in-tokyo-by-the-author) (2)
 - [Red dress in a black-and-white city (by the author)](#red-dress-in-a-black-and-white-city-by-the-author) (1)
@@ -276,15 +276,16 @@ A middle-aged radio host sits in a warm, dimly lit studio, leans toward the micr
 
 ### Bicycle in the park, first frame
 
-Session 2, Session 3 · A40 (48 GB) · Shown on [Examples](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples), [Speed Comparisons](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Comparisons)
+Session 2, Session 3, Session 14 · A40 (48 GB) · Shown on [Examples](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples), [Speed Comparisons](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Comparisons)
 
 |   |   |   |
 | :---: | :---: | :---: |
-| [![k4-bike](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session2-k4-bike.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/session2-k4-bike.mp4)<br><sub>INT8, 20 steps Res Multistep, first frame<br>384×576, 73 frames, 68 s</sub> | [![e1-bike-768](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session3-e1-bike-768.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/bike-first-frame.mp4)<br><sub>INT8, 20 steps Res Multistep, first frame<br>768×1152, 73 frames</sub> | [![e3-bike-768-turbo](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session3-e3-bike-768-turbo.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/bike-first-frame-turbo.mp4)<br><sub>INT8, turbo LoRA, 8 steps Res Multistep, first frame<br>768×1152, 73 frames</sub> |
-| [![f2-fast-bike-768](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session3-f2-fast-bike-768.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/session3-f2-fast-bike-768.mp4)<br><sub>FastH3, 8 steps Res Multistep, first frame<br>768×1152, 73 frames</sub> | [![g2-eros8-bike](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session3-g2-eros8-bike.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/session3-g2-eros8-bike.mp4)<br><sub>Eros Max INT8, 8 steps Res Multistep, first frame<br>768×1152, 73 frames</sub> | [![g6-erosw4-bike](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session3-g6-erosw4-bike.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/session3-g6-erosw4-bike.mp4)<br><sub>Eros Max FP8, 8 steps Res Multistep, first frame<br>768×1152, 73 frames</sub> |
+| [![gg-bike](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session14-gg-bike.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/session14-gg-bike.mp4)<br><sub>INT8 + TE GGUF Q2_K_M, 20 steps Res Multistep, first frame<br>768×1152, 73 frames, 238 s</sub> | [![k4-bike](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session2-k4-bike.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/session2-k4-bike.mp4)<br><sub>INT8, 20 steps Res Multistep, first frame<br>384×576, 73 frames, 68 s</sub> | [![e1-bike-768](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session3-e1-bike-768.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/bike-first-frame.mp4)<br><sub>INT8, 20 steps Res Multistep, first frame<br>768×1152, 73 frames</sub> |
+| [![e3-bike-768-turbo](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session3-e3-bike-768-turbo.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/bike-first-frame-turbo.mp4)<br><sub>INT8, turbo LoRA, 8 steps Res Multistep, first frame<br>768×1152, 73 frames</sub> | [![f2-fast-bike-768](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session3-f2-fast-bike-768.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/session3-f2-fast-bike-768.mp4)<br><sub>FastH3, 8 steps Res Multistep, first frame<br>768×1152, 73 frames</sub> | [![g2-eros8-bike](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session3-g2-eros8-bike.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/session3-g2-eros8-bike.mp4)<br><sub>Eros Max INT8, 8 steps Res Multistep, first frame<br>768×1152, 73 frames</sub> |
+| [![g6-erosw4-bike](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session3-g6-erosw4-bike.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/session3-g6-erosw4-bike.mp4)<br><sub>Eros Max FP8, 8 steps Res Multistep, first frame<br>768×1152, 73 frames</sub> |   |   |
 
 <details>
-<summary>Prompt: k4-bike, e1-bike-768, f2-fast-bike-768, g2-eros8-bike, g6-erosw4-bike</summary>
+<summary>Prompt: gg-bike, k4-bike, e1-bike-768, f2-fast-bike-768, g2-eros8-bike, g6-erosw4-bike</summary>
 
 ```text
 A young woman rides her bicycle along a sunlit park path toward the camera, her hair moving in the wind and the flowers in the basket swaying. The camera slowly moves back in front of her. Sound of the bicycle chain, birds singing, a light breeze and her soft laugh. No music, no subtitles.
@@ -563,11 +564,12 @@ A golden retriever runs along the edge of the surf on a wide beach at sunset, sp
 
 ### Fisherman on the pier
 
-Session 4, Session 12 · A40 (48 GB) · Shown on [Examples](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples)
+Session 4, Session 12, Session 14 · A40 (48 GB) · Shown on [Examples](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples)
 
 |   |   |   |
 | :---: | :---: | :---: |
-| [![n3-fisher-fast-vsa](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session4-n3-fisher-fast-vsa.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/fisherman-fasth3.mp4)<br><sub>FastH3, 8 steps Res Multistep, FastH3 VSA<br>1152×768, 73 frames, 147 s</sub> | [![n3-fisher-std](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session4-n3-fisher-std.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/fisherman-standard.mp4)<br><sub>INT8, 20 steps Res Multistep<br>1152×768, 73 frames, 257 s</sub> | [![new-warmup](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session12-new-warmup.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/session12-new-warmup.mp4)<br><sub>INT8, 4 steps Res Multistep<br>448×256, 22 frames, 15 s</sub> |
+| [![gg-fisher-upscaled](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session14-gg-fisher-upscaled.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/session14-gg-fisher-upscaled.mp4)<br><sub>INT8 + TE GGUF Q2_K_M, 20 steps Res Multistep, upscaled 2x with ESRGAN<br>2304×1536, 73 frames</sub> | [![gg-fisher](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session14-gg-fisher.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/session14-gg-fisher.mp4)<br><sub>INT8 + TE GGUF Q2_K_M, 20 steps Res Multistep<br>1152×768, 73 frames, 587 s</sub> | [![n3-fisher-fast-vsa](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session4-n3-fisher-fast-vsa.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/fisherman-fasth3.mp4)<br><sub>FastH3, 8 steps Res Multistep, FastH3 VSA<br>1152×768, 73 frames, 147 s</sub> |
+| [![n3-fisher-std](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session4-n3-fisher-std.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/fisherman-standard.mp4)<br><sub>INT8, 20 steps Res Multistep<br>1152×768, 73 frames, 257 s</sub> | [![new-warmup](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session12-new-warmup.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/session12-new-warmup.mp4)<br><sub>INT8, 4 steps Res Multistep<br>448×256, 22 frames, 15 s</sub> |   |
 
 <details>
 <summary>Prompt</summary>
