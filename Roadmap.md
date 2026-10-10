@@ -2,9 +2,9 @@
 
 **Work in progress.** This is a working extension, not complete support for every H3 file or ComfyUI workflow. The plans below are not promises or dates.
 
-## Works now (0.7.0)
+## Works now (0.7.2)
 
-Everything here was generated on an NVIDIA A40 (48 GB) with about 50 GB of system RAM; 0.5.0 was also tested on an RTX 4090 (24 GB).
+Everything here was generated on an NVIDIA A40 (48 GB) with about 50 GB of system RAM; 0.5.0 was also tested on an RTX 4090 (24 GB) and 0.6.0 on an RTX 2000 Ada (16 GB).
 
 - **Text to video with sound**, up to 15 seconds, on Forge Neo's own loader, samplers and memory management
 - **First and last frame**: img2img picture as the first frame, ImageStitch Integrated picture as the last, or both
@@ -29,13 +29,16 @@ Everything here was generated on an NVIDIA A40 (48 GB) with about 50 GB of syste
 - **Safe model switching**: H3 is released before Forge loads another model, so switching does not run out of RAM
 - **24 GB cards** with Forge's own offloading (RTX 4090, 10-second clips up to 960×544)
 - **Smaller files**: Kijai's W4A8 checkpoint, Merserk's INT4 text encoder, tsolful's mixed INT4/INT8 checkpoint, and **GGUF checkpoints** from Q2_K to Q8_0
+- **Faster MP4 saving** (0.7.1): finished frames go straight into the MP4
 
-## Next: longer videos
+## Next: longer videos and steadier sound
 
 - **Long videos in segments**: clips longer than 15 seconds made of shorter ones, each continuing the previous one, with color matching and a new seed at cuts.
+- **Guide sound kept as it is**: today H3 can drift away from a guide sound halfway through (for example the music changes mid-clip), and Soundtrack only puts the original sound back in the MP4. Keeping the guide sound fixed while the video is made would let the picture follow it to the end, for lip sync and music videos.
 - **Motion-only references made for you**: the person in a reference video masked, shown in negative and shrunk automatically, as in [Character Swap](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Character-Swap#with-a-motion-only-reference); it needs a segmentation model that recognizes people.
 - **Reference video size**: an option to read reference videos smaller, for speed and memory.
 - **Camera moves**: ready-made camera motions (push in, pull back, orbit, drone) with a camera LoRA.
+- **Person removal**: akatz-ai's Person Remover LoRA, which needs the same two pieces as above (long videos in segments and a model that finds people).
 
 ## Later: two-stage video ("hires fix" for video)
 
@@ -50,7 +53,14 @@ A quick draft at low resolution, then a 3D latent upscale and a short refinement
 
 ## Memory and smaller machines
 
-Forge loads the checkpoint, text encoder and VAEs together: about 50 GiB with the INT8 set, about 31 GiB with the smaller set that runs on 24 GB cards. Loading the text encoder only while the prompt is encoded would cut the RAM needed during generation further, which is the way to 32 GB machines. Cards under 24 GB (16 and 12 GB, with GGUF checkpoints and Never OOM) come next. Each step needs measurements first.
+Forge loads the checkpoint, text encoder and VAEs together: about 50 GiB with the INT8 set, about 31 GiB with the smaller set that runs on 24 GB cards. Since 0.6.0 the weights stay file-backed in system RAM when they leave VRAM, so 16 GB cards with 32 GB of RAM already work.
+
+Next:
+
+- The 0.7 features (Fun ControlNet, reference videos and sound, Guide, Acc 8-Step LoRAs) on 24 GB and 16 GB cards: so far they were only made on the A40
+- 12 GB cards, with GGUF checkpoints and Never OOM
+
+Each step needs measurements first.
 
 A separate extension that releases replaced models early for **any** large model (Wan 2.2, Flux, Qwen-Image), not just H3, is also planned.
 
@@ -63,6 +73,7 @@ Each needs its own check before it is listed as working:
 - The **full INT8 checkpoint** (needs more RAM)
 - INT8 repacks of LoRAs
 - The **larryvrh turbo LoRAs**, which need their own key mapping and the per-block `adaln_proj` layers
+- More of Kijai's files: the ELM longlive, PDMD, DMAD and flashgen LoRAs, and the W6A8 g32 Ref2VA checkpoint
 
 ## More creative controls
 
@@ -75,3 +86,4 @@ Each needs its own check before it is listed as working:
 - Unsupported combinations get a clear message, never silent fallbacks.
 - The model's own formats are kept as they are (for example `<Picture N>` for keyframes), without aliases.
 - The extension never edits Forge Neo's files.
+- Each release is checked against the latest Forge Neo before it goes out.

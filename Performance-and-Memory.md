@@ -169,14 +169,14 @@ On the test machine (46.6 GiB limit):
 - **Out of memory:** changing the text encoder while an H3 model was loaded, and swapping the text encoder together with a LoRA. Restart Forge before changing the text encoder.
 - **Switching from H3 to another model:** Forge normally copies the old model from VRAM to RAM before dropping it, which with H3 killed the process. The extension now releases the H3 model first: the switch peaks at 12.4 GiB instead of 46.3 GiB and takes 7.9 s, and coming back to H3 gives identical results.
 
-**With less RAM** than this, loading the tested files is likely to fail; it has not been tried yet. Loading the text encoder only while the prompt is encoded would bring the need down to about 25 GiB during generation; it is planned (see the [roadmap](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Roadmap)).
+**With less RAM** than this, use the smaller set: since 0.6.0 the weights stay file-backed in system RAM when they leave VRAM, and an RTX 2000 Ada with 32 GB of RAM ran it ([16 GB Cards](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/16-GB-Cards)). The INT8 set has not been tried with less RAM.
 
 ## VRAM
 
 - On the A40 the whole checkpoint stays in VRAM between generations.
 - **Never OOM Integrated** with the UNet always offloaded ran the 6-second laundromat clip in **about 22 GB** of VRAM, 12% slower (220.2 s against 196.9 s), and also worked with first and last frame.
 - On a **24 GB RTX 4090** Forge's own offloading was enough for 10-second clips up to 960×544 with every tested format, without Never OOM ([measurements](#rtx-4090-24-gb)).
-- Cards under 24 GB have not been tested. Never OOM and the smaller files are the first things to try there.
+- **16 GB cards** work with the smaller set ([16 GB Cards](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/16-GB-Cards)). Cards under 16 GB have not been tested; Never OOM and GGUF checkpoints are the first things to try there.
 
 ## How the times were measured
 
