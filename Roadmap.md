@@ -16,6 +16,7 @@ Everything here was generated on an NVIDIA A40 (48 GB) with about 50 GB of syste
 - **Acc 8-Step LoRAs** (alibaba-pai), with other LoRAs and in every LoRA mode
 - **16 GB cards with 32 GB of RAM** with the smaller set: weights stay file-backed in system RAM when they leave VRAM
 - **ck attention** (`--use-ck-attention`), 3-10% faster
+- Forge Neo's own **Spectrum Integrated** at its defaults, 21-25% faster
 - **Still image** and **video without sound**
 - The **h3** UI preset, **Frames** in place of Batch Size, Shift on the preset slider
 - **Turbo LoRAs** (Comfy-Org FL2VA 8-step and Ref2VA 4-step), on the fly or merged
@@ -46,7 +47,6 @@ A quick draft at low resolution, then a 3D latent upscale and a short refinement
 
 ## Speed
 
-- **Spectrum**, which skips part of the model's work between steps (about 1.3× reported)
 - A **lighter video VAE** (LynnReal) for faster decoding
 - 960×544 and longer clips on 16 GB cards without Never OOM
 - Merged LoRAs already cost nothing per step; on the fly they still cost about 10%

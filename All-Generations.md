@@ -1,6 +1,6 @@
 # All generations
 
-Every clip generated while building and testing this extension, from the first test to version 0.6.0: the good ones, the variants that compare formats, samplers and speed options, and the ones that went wrong. Each was made **inside Forge Neo** on RunPod and is the MP4 exactly as Forge saved it, with sound.
+Every clip generated while building and testing this extension, from the first test to version 0.7.2: the good ones, the variants that compare formats, samplers and speed options, and the ones that went wrong. Each was made **inside Forge Neo** on RunPod and is the MP4 exactly as Forge saved it, with sound.
 
 Click a thumbnail to open the **MP4 with sound**. The prompt of each scene is under the thumbnails. The captions say the checkpoint (with **TE INT4** when the INT4 text encoder was used instead of INT8), the steps and sampler, the size, the frames and the time of the whole request. The best clips, with their full settings and what we learned from them, are in [Examples](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples); what went wrong and how to avoid it is in [Bloopers](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Bloopers).
 
@@ -19,10 +19,10 @@ Every session ran on an NVIDIA A40 (48 GB) unless the scene says otherwise. CFG 
 - [Two friends in a cafe](#two-friends-in-a-cafe) (2)
 - [A jogger in the park](#a-jogger-in-the-park) (1)
 - [A parcel at the door](#a-parcel-at-the-door) (1)
-- [Bus stop, music-video style, 15 s](#bus-stop-music-video-style-15-s) (2)
+- [Bus stop, music-video style, 15 s](#bus-stop-music-video-style-15-s) (3)
 - [Skatepark 180](#skatepark-180) (5)
 - [Golden retriever on the beach](#golden-retriever-on-the-beach) (2)
-- [Fisherman on the pier](#fisherman-on-the-pier) (2)
+- [Fisherman on the pier](#fisherman-on-the-pier) (3)
 - [Street drummer in the subway](#street-drummer-in-the-subway) (4)
 - [Jiraikei fashion in Tokyo (by the author)](#jiraikei-fashion-in-tokyo-by-the-author) (2)
 - [Red dress in a black-and-white city (by the author)](#red-dress-in-a-black-and-white-city-by-the-author) (1)
@@ -47,13 +47,14 @@ Every session ran on an NVIDIA A40 (48 GB) unless the scene says otherwise. CFG 
 - [Spice stall in Marrakech](#spice-stall-in-marrakech) (2)
 - [Banh xeo in Hanoi](#banh-xeo-in-hanoi) (1)
 - [Beekeeper in Crete](#beekeeper-in-crete) (1)
-- [Tea on a Bosphorus ferry](#tea-on-a-bosphorus-ferry) (1)
+- [Tea on a Bosphorus ferry](#tea-on-a-bosphorus-ferry) (2)
 - [The wizard on 16 GB](#the-wizard-on-16-gb) (1)
 - [A potter in a skin close-up](#a-potter-in-a-skin-close-up) (4)
 - [A florist speaking with a guide voice](#a-florist-speaking-with-a-guide-voice) (3)
 - [A walk down a ramp: control, inpainting, motion-only swap](#a-walk-down-a-ramp-control-inpainting-motion-only-swap) (3)
 - [A K-pop dance with a new character](#a-k-pop-dance-with-a-new-character) (20)
 - [Basketball dunks with a new character](#basketball-dunks-with-a-new-character) (4)
+- [Spectrum Integrated: fisherman and ferry](#spectrum-integrated-fisherman-and-ferry) (3)
 
 ---
 
@@ -409,11 +410,11 @@ A delivery driver in a brown uniform walks up to the front door of a suburban ho
 
 ### Bus stop, music-video style, 15 s
 
-Session 3 · A40 (48 GB) · Shown on [Examples](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples)
+Session 3, Session 12 · A40 (48 GB) · Shown on [Examples](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples)
 
 |   |   |   |
 | :---: | :---: | :---: |
-| [![i2-bus-eros](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session3-i2-bus-eros.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/eros-bus-stop-15s.mp4)<br><sub>Eros Max INT8, 8 steps Res Multistep<br>576×1024, 362 frames</sub> | [![i3-bus-std-turbo-fly](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session3-i3-bus-std-turbo-fly.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/bus-stop-15s.mp4)<br><sub>INT8, turbo LoRA, 8 steps Res Multistep, LoRA on the fly<br>576×1024, 362 frames</sub> |   |
+| [![i2-bus-eros](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session3-i2-bus-eros.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/eros-bus-stop-15s.mp4)<br><sub>Eros Max INT8, 8 steps Res Multistep<br>576×1024, 362 frames</sub> | [![i3-bus-std-turbo-fly](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session3-i3-bus-std-turbo-fly.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/bus-stop-15s.mp4)<br><sub>INT8, turbo LoRA, 8 steps Res Multistep, LoRA on the fly<br>576×1024, 362 frames</sub> | [![new-bus](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session12-new-bus.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/session12-new-bus.mp4)<br><sub>INT8, turbo LoRA, 8 steps Res Multistep<br>576×1024, 362 frames, 655 s</sub> |
 
 <details>
 <summary>Prompt: i2-bus-eros</summary>
@@ -468,7 +469,7 @@ A hyper-fast, aggressive electronic or breakbeat track with a heavy, distorted b
 </details>
 
 <details>
-<summary>Prompt: i3-bus-std-turbo-fly</summary>
+<summary>Prompt: i3-bus-std-turbo-fly, new-bus</summary>
 
 ```text
 subject_definitions:
@@ -562,11 +563,11 @@ A golden retriever runs along the edge of the surf on a wide beach at sunset, sp
 
 ### Fisherman on the pier
 
-Session 4 · A40 (48 GB) · Shown on [Examples](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples)
+Session 4, Session 12 · A40 (48 GB) · Shown on [Examples](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples)
 
 |   |   |   |
 | :---: | :---: | :---: |
-| [![n3-fisher-fast-vsa](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session4-n3-fisher-fast-vsa.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/fisherman-fasth3.mp4)<br><sub>FastH3, 8 steps Res Multistep, FastH3 VSA<br>1152×768, 73 frames, 147 s</sub> | [![n3-fisher-std](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session4-n3-fisher-std.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/fisherman-standard.mp4)<br><sub>INT8, 20 steps Res Multistep<br>1152×768, 73 frames, 257 s</sub> |   |
+| [![n3-fisher-fast-vsa](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session4-n3-fisher-fast-vsa.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/fisherman-fasth3.mp4)<br><sub>FastH3, 8 steps Res Multistep, FastH3 VSA<br>1152×768, 73 frames, 147 s</sub> | [![n3-fisher-std](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session4-n3-fisher-std.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/fisherman-standard.mp4)<br><sub>INT8, 20 steps Res Multistep<br>1152×768, 73 frames, 257 s</sub> | [![new-warmup](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session12-new-warmup.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/session12-new-warmup.mp4)<br><sub>INT8, 4 steps Res Multistep<br>448×256, 22 frames, 15 s</sub> |
 
 <details>
 <summary>Prompt</summary>
@@ -1326,14 +1327,14 @@ non_diegetic_music: N/A
 
 ### Tea on a Bosphorus ferry
 
-Session 9 · RTX 2000 Ada (16 GB) · Shown on [16 GB Cards](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/16-GB-Cards)
+Session 9, Session 12 · A40 (48 GB), RTX 2000 Ada (16 GB) · Shown on [16 GB Cards](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/16-GB-Cards)
 
 |   |   |   |
 | :---: | :---: | :---: |
-| [![s9-ferry-gguf-noom](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session9-s9-ferry-gguf-noom.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/rtx16gb-ferry.mp4)<br><sub>GGUF Q4_K + TE INT4, 20 steps Res Multistep, Never OOM<br>960×544, 124 frames, 881 s</sub> |   |   |
+| [![s9-ferry-gguf-noom](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session9-s9-ferry-gguf-noom.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/rtx16gb-ferry.mp4)<br><sub>GGUF Q4_K + TE INT4, 20 steps Res Multistep, Never OOM<br>960×544, 124 frames, 881 s</sub> | [![sp-ferry-5s](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session12-sp-ferry-5s.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/session12-sp-ferry-5s.mp4)<br><sub>INT8, 20 steps Res Multistep<br>1344×768, 124 frames, 668 s</sub> |   |
 
 <details>
-<summary>Prompt</summary>
+<summary>Prompt: s9-ferry-gguf-noom</summary>
 
 ```text
 integrated_multimodal_description: [Shot 1] Live-action, cinematic, a medium shot frames a tea seller on the open deck of a ferry crossing the Bosphorus at sunset, the domes and minarets of Istanbul glowing behind him and seagulls gliding alongside. He balances a round brass tray of tulip-shaped tea glasses, pours dark tea from a tall double teapot into a glass in one long, steady stream, hands it to a passenger and (S1) says in a warm, booming voice: <d>[Turkish] Buyurun, taze çay, afiyet olsun!</d> The camera trucks right with small amplitude at slow speed, following the tray as the ferry gently rocks.
@@ -1341,6 +1342,15 @@ integrated_multimodal_description: [Shot 1] Live-action, cinematic, a medium sho
 overall_soundscape: The throb of the ferry engine, waves slapping the hull, seagulls crying overhead, the clink of glasses on the brass tray and the pour of the tea.
 
 non_diegetic_music: N/A
+```
+
+</details>
+
+<details>
+<summary>Prompt: sp-ferry-5s</summary>
+
+```text
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, a medium shot frames a tea seller on the open deck of a ferry crossing the Bosphorus at sunset, the domes and minarets of Istanbul glowing behind him and seagulls gliding alongside. He balances a round brass tray of tulip-shaped tea glasses, pours dark tea from a tall double teapot into a glass in one long, steady stream, hands it to a passenger and (S1) says in a warm, booming voice: <d>[Turkish] Buyurun, taze çay, afiyet olsun!</d> The camera trucks right with small amplitude at slow speed, following the tray as the ferry gently rocks.\n\noverall_soundscape: The throb of the ferry engine, waves slapping the hull, seagulls crying overhead, the clink of glasses on the brass tray and the pour of the tea.\n\nnon_diegetic_music: N/A
 ```
 
 </details>
@@ -1961,6 +1971,34 @@ None.
 
 ```text
 Replace only the shirtless basketball player with long dreadlocks and grey shorts in <Video 1> with the character in <Picture 1>. Keep the replacement character's identity, outfit, and art style from <Picture 1>. Preserve the source video's camera, framing, background, lighting, objects, and all other people. Match the selected player's position, scale, pose, and movement throughout the clip. Do not show the reference sheet or its background. <lora:h3_character_swap_pro4500_1000:1> <lora:MiniMax-H3-Ref2VA-Acc-8Step_pruned_comfy:1>
+```
+
+</details>
+
+---
+
+### Spectrum Integrated: fisherman and ferry
+
+Session 13 · A40 (48 GB) · Shown on [Bloopers](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Bloopers), [Speed Options](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Options)
+
+|   |   |   |
+| :---: | :---: | :---: |
+| [![spec-ferry](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session13-spec-ferry.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/session13-spec-ferry.mp4)<br><sub>INT8, 20 steps Res Multistep, Spectrum, defaults<br>1344×768, 124 frames, 501 s</sub> | [![spec-fisher-w3](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session13-spec-fisher-w3.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/blooper-spectrum-window3.mp4)<br><sub>INT8, 20 steps Res Multistep, Spectrum, Cache Window 3<br>1152×768, 73 frames, 118 s</sub> | [![spec-fisher](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/all/thumbs/session13-spec-fisher.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/spectrum-fisher.mp4)<br><sub>INT8, 20 steps Res Multistep, Spectrum, defaults<br>1152×768, 73 frames, 171 s</sub> |
+
+<details>
+<summary>Prompt: spec-ferry</summary>
+
+```text
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, a medium shot frames a tea seller on the open deck of a ferry crossing the Bosphorus at sunset, the domes and minarets of Istanbul glowing behind him and seagulls gliding alongside. He balances a round brass tray of tulip-shaped tea glasses, pours dark tea from a tall double teapot into a glass in one long, steady stream, hands it to a passenger and (S1) says in a warm, booming voice: <d>[Turkish] Buyurun, taze çay, afiyet olsun!</d> The camera trucks right with small amplitude at slow speed, following the tray as the ferry gently rocks.\n\noverall_soundscape: The throb of the ferry engine, waves slapping the hull, seagulls crying overhead, the clink of glasses on the brass tray and the pour of the tea.\n\nnon_diegetic_music: N/A
+```
+
+</details>
+
+<details>
+<summary>Prompt: spec-fisher-w3, spec-fisher</summary>
+
+```text
+An old fisherman with a white beard sits on a weathered wooden pier mending a fishing net. He looks up toward the camera, smiles and says in a gravelly voice: "The sea always gives back what it takes." Seagulls cry overhead, the wood creaks and small waves lap against the posts. Golden afternoon light, close-up. No music, no subtitles.
 ```
 
 </details>

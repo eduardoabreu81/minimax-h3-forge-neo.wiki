@@ -18,6 +18,7 @@ Click a preview to download the **MP4 with sound**. The previews are silent GIFs
 - [The short caption](#the-short-caption)
 - [The court in negative](#the-court-in-negative)
 - [Fifteen seconds of swap](#fifteen-seconds-of-swap)
+- [Spectrum with a bigger Cache Window](#spectrum-with-a-bigger-cache-window)
 
 ---
 
@@ -295,6 +296,31 @@ A small bird sings on a branch in a quiet garden, natural daylight, clear bird s
 | Model | Size | Frames | Sampler | Steps | Seed | Time |
 | --- | --- | ---: | --- | ---: | ---: | ---: |
 | Ref2VA W4A8 + INT4 text encoder + Character Swap + Acc 8-Step | 768×1344 | 362 | Euler | 8 | 1102 | 1869.2 s |
+
+---
+
+## Spectrum with a bigger Cache Window
+
+[![Without Spectrum, with its defaults and with Cache Window 3](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/blooper-spectrum-window3.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/blooper-spectrum-window3.mp4)
+
+**What went wrong:** the fisherman changes his jacket for a vest, gets a different cap, and a white shape appears in his lap.
+
+**Why:** [Spectrum Integrated](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Options#spectrum-integrated) skips some steps and predicts them from the steps the model did run. With **Cache Window 3** and **Warmup Steps 4** it skipped 10 of the 20 steps, too many for the prediction, and the clip drifted into another scene. With its defaults (Cache Window 2, Warmup Steps 6) it skipped 6 and kept the scene (middle).
+
+**How to avoid it:** keep Spectrum at its defaults with H3. They saved 21-25% with the same scene; Cache Window 3 saved 45% and broke it.
+
+| Model | Size | Frames | Sampler | Steps | Seed | Time |
+| --- | --- | ---: | --- | ---: | ---: | ---: |
+| Standard (INT8), Spectrum with Cache Window 3 and Warmup Steps 4 | 1152×768 | 73 | Res Multistep | 20 | 5 | 118.4 s |
+
+<details>
+<summary>Prompt</summary>
+
+```text
+An old fisherman with a white beard sits on a weathered wooden pier mending a fishing net. He looks up toward the camera, smiles and says in a gravelly voice: "The sea always gives back what it takes." Seagulls cry overhead, the wood creaks and small waves lap against the posts. Golden afternoon light, close-up. No music, no subtitles.
+```
+
+</details>
 
 ---
 

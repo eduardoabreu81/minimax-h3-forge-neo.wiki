@@ -9,6 +9,7 @@ A regular H3 generation uses 20 steps. These options cut the time, each with its
 | [FastH3 checkpoint](#fasth3) | 8 | About half the time, no LoRA; a quarter more with its VSA | A separate 22 GB checkpoint; distilled for text-to-video |
 | [Community turbo checkpoints](#community-turbo-checkpoints) | 8 | About half the time, no LoRA | Separate checkpoints with their own look |
 | [Sparse Attention Integrated](#sparse-attention-integrated) | any | 15-25% on clips of 5 seconds and more | Set its range for turns and spins |
+| [Spectrum Integrated](#spectrum-integrated) | any | 21-25% | Keep its defaults; CFG 1 |
 | [ck attention](#ck-attention) | any | 3-10% | A Forge Neo launch flag |
 | [Fewer frames, smaller size](#fewer-frames-smaller-size) | any | Large | Shorter or softer clip |
 
@@ -141,6 +142,21 @@ Forge Neo's **Sparse Attention Integrated** skips the least useful parts of the 
 The result is a different take, not a degraded copy: with the same seed the picture changes as with any change of attention. With **Verbose** on, the console shows which steps ran sparse.
 
 With a FastH3 checkpoint the same switch turns on its [VSA attention](#fasth3).
+
+## Spectrum Integrated
+
+Forge Neo's own **Spectrum Integrated** (an accordion under the generation settings) skips some of the steps and predicts their result from the steps the model did run. It works with H3 as it is, nothing to install: turn it on and leave its settings at their defaults.
+
+[![Without Spectrum and with its defaults](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/spectrum-fisher.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/spectrum-fisher.mp4)
+
+| Clip, regular model (INT8), 20 steps, A40 | Without Spectrum | Spectrum, defaults |
+| --- | ---: | ---: |
+| Tea seller on a ferry, 1344×768, 124 frames | 668.5 s (28.6 s per step) | 500.6 s (19.9 s per step), -25% |
+| Fisherman, 1152×768, 73 frames | 216.8 s | 171.3 s, -21% |
+
+With the defaults (Cache Window 2, Warmup Steps 6, Stop Caching Step 0.9) it skips 6 of 20 steps. The scene, the person and the sharpness stay the same; small details change, as with any other speed option. A bigger **Cache Window** skips more and breaks the clip: with Cache Window 3 and Warmup Steps 4 the fisherman turned into another scene ([Bloopers](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Bloopers#spectrum-with-a-bigger-cache-window)).
+
+Use it with **CFG 1**, as the h3 preset sets. With CFG above 1, H3 runs the prompt and the negative prompt as separate calls, and Spectrum would predict them as one; this was not tested.
 
 ## ck attention
 
