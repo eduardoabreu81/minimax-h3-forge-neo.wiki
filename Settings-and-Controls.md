@@ -65,7 +65,7 @@ The panel shows up below the generation settings when an H3 checkpoint is select
 | **Reference video and audio** (Ref2VA) | Up to 3 videos and 3 audio clips as references, and **Use each video's soundtrack**. See [Reference Videos and Sound](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Videos-and-Sound). |
 | **Guide** | A video and/or a sound anchored at a frame of the clip: **Guide video**, **Use the guide video's soundtrack**, **Guide audio**, **Guide frame**. |
 | **Control** | The **Fun ControlNet**, **Control video**, **Preprocessor**, **Inpainting mask**, **Source video to redraw**, **Strength**, **Start**, **End**, and a **Second control**. See [Motion Control](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Motion-Control). |
-| **Upscale** | **Upscaler** and **Upscale by** (up to 4): enlarges the finished video frame by frame with Forge's own upscalers and saves it next to the original as `...-upscaled.mp4`. ESRGAN takes about 4 seconds per frame on an A40 (5 minutes for a 3-second clip at 1152×768, 2×); Lanczos is instant. Not used for Still image. |
+| **Upscale** | **Upscaler** and **Upscale by** (up to 4): enlarges the finished video frame by frame with Forge's own upscalers and saves it next to the original as `...-upscaled.mp4`. Use **4x-UltraSharp** for detail or **Lanczos** for a clean, instant enlargement; see [Choosing an upscaler](#choosing-an-upscaler). Not used for Still image. |
 | Status line | Tells you what is missing (for example a VAE) or what the current mode does. |
 | **Components** | The checkpoint, text encoder and VAEs the extension recognized, with their quantization, and the mode: FL2VA (text, first and last frame) or Ref2VA (reference pictures). |
 | Picture note | A reminder of how the pictures are used: [first and last frame](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/First-and-Last-Frame) with an FL2VA checkpoint, [reference pictures](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Pictures) with a Ref2VA one. |
@@ -92,6 +92,27 @@ Set it with **Live Preview Method** in Forge's settings, under the live preview 
 - The infotext is also written into the MP4's comment field, so the settings travel with the file.
 - The video is H.264 with AAC stereo sound, written by FFmpeg.
 - With **Upscale** on, the enlarged copy is saved next to it as `h3-<seed>-<id>-upscaled.mp4`.
+
+## Choosing an upscaler
+
+The **Upscale** list holds Forge's own upscalers, plus any model you put in `models/ESRGAN`. Each frame is enlarged on its own, so a model that invents detail also changes it a little from frame to frame. The same 2× enlargement of the fisherman clip (a 384×256 part of it, 2 seconds):
+
+[![Lanczos, ESRGAN, 4x-UltraSharp and RealESRGAN x4plus](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/upscalers-compare.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/upscalers-compare.mp4)
+
+| Upscaler | Result | Flicker of fine detail |
+| --- | --- | ---: |
+| **Lanczos** (built in) | Clean and a little soft; instant | 0.68 |
+| **ESRGAN** (built in, downloaded the first time) | A grid texture on the beard and jagged edges on the horizon | 1.26 |
+| **[4x-UltraSharp](https://huggingface.co/Kim2091/UltraSharp/blob/main/4x-UltraSharp.safetensors)** | **The sharpest without artifacts**: natural beard and cap texture | 1.28 |
+| [RealESRGAN x4plus](https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth) | Over-smoothed, the post and the beard look painted | 1.47 |
+
+(Flicker: how much the finest detail changes between consecutive frames; lower is steadier.)
+
+- For **detail**, download **4x-UltraSharp** into `models/ESRGAN`, refresh, and pick it.
+- For a **clean** enlargement with no invented detail, use **Lanczos**.
+- Model upscalers take time: ESRGAN needed about 4 seconds per frame on an A40 (5 minutes for a 3-second 1152×768 clip, 2×). Lanczos is instant.
+
+The ESRGAN clip was made in Forge on an A40; the 4x-UltraSharp and RealESRGAN ones with the same models and the same steps (4× by the model, then Lanczos down to 2×), outside Forge. A two-stage "hires fix" for video, which enlarges the clip with H3 itself and keeps the detail consistent across frames, is on the [roadmap](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Roadmap).
 
 ## Not available with H3
 
