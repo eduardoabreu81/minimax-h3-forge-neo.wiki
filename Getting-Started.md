@@ -7,10 +7,10 @@ This guide takes you from a working Forge Neo to your first H3 video. It describ
 | | |
 | --- | --- |
 | **Forge Neo** | The `neo` branch at revision `d70373e` (3 October 2026) or later, which ships comfy-kitchen 0.2.37. Tested with Python 3.13 and Torch 2.13 with CUDA 13.0. |
-| **FFmpeg** | Needed to write the MP4. On the `PATH`, or set its path in **Settings → MiniMax H3**. |
+| **FFmpeg** | Writes the MP4. If your machine has none, the extension installs it when Forge starts. To use your own, keep it on the `PATH` or set its path in **Settings → MiniMax H3**. |
 | **Disk** | About 50 GiB for the four model files (about 31 GiB with the [smaller set](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Models#smaller-set-for-24-gb-and-16-gb-cards)), plus 1.8 GiB per turbo LoRA. |
 | **System RAM** | Forge keeps the checkpoint, text encoder and both VAEs in RAM. On a 48 GB card the INT8 set peaked at about 46 GiB; on a 24 GB card the smaller set used about 35 GB and the INT8 checkpoint with the INT4 text encoder about 67 GB. |
-| **GPU** | Tested on an NVIDIA A40 (48 GB) and an RTX 4090 (24 GB). On the 4090, Forge's own offloading ran 10-second clips with every tested file; the [smaller set](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Models#smaller-set-for-24-gb-and-16-gb-cards) is the fastest there. A 16 GB card with 32 GB of RAM works with the smaller set and Forge's `--cuda-malloc` flag ([16 GB Cards](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/16-GB-Cards)); cards under 16 GB have not been tested. |
+| **GPU** | Tested on an NVIDIA A40 (48 GB) and an RTX 4090 (24 GB). On the 4090, Forge's own offloading ran 10-second clips with every tested file; the [smaller set](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Models#smaller-set-for-24-gb-and-16-gb-cards) is the fastest there. A 16 GB card with 32 GB of RAM works with the smaller set and Forge's `--cuda-malloc` flag ([16 GB Cards](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/16-GB-Cards)); we have not tested cards under 16 GB, but [Signal Flag "Z"](https://www.youtube.com/watch?v=eBVHwCJ0DgQ) ran a short clip on a 12 GB RTX 4070 Ti ([16 GB Cards](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/16-GB-Cards#under-16-gb)). |
 
 > [!NOTE]
 > The extension adds no Python packages to Forge Neo. If you used version 0.1.2, the DiffSynth packages and the `models/H3/processor` folder it installed are no longer used; they do not affect anything and can stay.

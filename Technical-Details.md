@@ -37,7 +37,7 @@ Forge swallows exceptions raised inside script callbacks, so a rejected request 
 
 ### First and last frame
 
-Ported from ComfyUI's MiniMax H3 image-to-video node. Each picture goes to the text encoder as `<Picture 1>: ` or `<Picture 2>: ` followed by the image, before the prompt, each text segment tokenized on its own and the vision blocks tagged as video. The video VAE also encodes each picture into a condition at frame 0 or at the last frame. Pictures go into both the prompt and the negative prompt. In img2img, Forge's own resize gives the first frame; the last frame is read from the ImageStitch Integrated arguments and cover-cropped to the output size.
+Ported from ComfyUI's MiniMax H3 image-to-video node. Each picture goes to the text encoder as `<Picture 1>: ` or `<Picture 2>: ` followed by the image, before the prompt, each text segment tokenized on its own and the vision blocks tagged as video. The video VAE also encodes each picture into a condition at frame 0 or at the last frame. Pictures go into both the prompt and the negative prompt. In img2img, Forge's own resize gives the first frame; the last frame is read from the ImageStitch Integrated arguments and goes through Forge's resize with the same Resize mode (cover-cropped to the output size in txt2img, which has none). Preserve Aspect Ratio settles the output size on the grid of 32 before the request, then uses Resize and fill.
 
 ### Reference pictures (Ref2VA)
 

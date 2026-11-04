@@ -64,3 +64,7 @@ The Forge process then peaked at 28.6 GiB, mostly pages the system can reclaim. 
 - Start with 640×384 and 73 frames, then go larger with Never OOM.
 - Keep the prompt and change the seed between tries: the text encoder only goes back to the card when the prompt changes.
 - A fast drive helps: weights the system dropped from RAM are read again from disk on the next step that needs them.
+
+## Under 16 GB
+
+We have not tested these cards ourselves. [Signal Flag "Z"](https://www.youtube.com/watch?v=eBVHwCJ0DgQ) ran H3 on a **12 GB RTX 4070 Ti**: a 704×384 clip of 56 frames with the INT8 checkpoint and text encoder and a turbo LoRA at 4 steps, and a 5-second clip from a first and a last frame. They describe it as running right at the limit of the card, and suggest starting with a small size.

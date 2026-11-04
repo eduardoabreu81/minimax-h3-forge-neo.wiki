@@ -18,7 +18,7 @@ H3 can start a video from a picture, end it on another picture, or both. For pic
 
 1. Select the H3 checkpoint and components as usual (see [Getting Started](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Getting-Started#select-the-model)).
 2. Open **img2img** and put your picture in the image input.
-3. Set **Width** and **Height** for the video. **Resize mode** decides how the picture is fitted: the default, **Just resize**, stretches it to the video size, like ComfyUI's node; **Crop and resize** keeps the proportions and crops.
+3. Set **Width** and **Height** for the video. **Resize mode** decides how the picture is fitted: the default, **Just resize**, stretches it to the video size, like ComfyUI's node; **Crop and resize** keeps the proportions and crops; **Resize and fill** keeps the whole picture and fills what is left from its edges; **Preserve Aspect Ratio** gives the video the proportions of the picture, inside the Width and Height you set.
 4. Set **Frames**, write a prompt that describes the **motion and the sound**, and click **Generate**.
 
 **Denoising strength is not used:** H3 always generates the whole clip, and the picture is held fixed as the first frame.
@@ -29,7 +29,7 @@ H3 can start a video from a picture, end it on another picture, or both. For pic
 2. Add **one** image to its gallery. If there are more, H3 uses the first one and says so in the console.
 3. Generate as usual.
 
-The last-frame picture is resized to cover the video size and cropped at the center, so use a picture with the framing you want in the video.
+In img2img the last-frame picture follows the same **Resize mode** as the first frame. With **Preserve Aspect Ratio** it is fitted like **Resize and fill**, at the size the first frame gives the video. In txt2img, which has no Resize mode, it is resized to cover the video size and cropped at the center, so use a picture with the framing you want in the video.
 
 | Last frame | Result |
 | --- | --- |

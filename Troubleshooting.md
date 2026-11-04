@@ -71,7 +71,7 @@ The extension explains what is wrong instead of failing silently. Its messages a
 
 | Message or symptom | What to do |
 | --- | --- |
-| `FFmpeg is missing.` | Install FFmpeg and make sure it is on the `PATH`, or set **H3 FFmpeg executable** in **Settings → MiniMax H3**. |
+| `FFmpeg is missing.` | The automatic install did not work (the console says why when Forge starts). Restart Forge with internet access, install FFmpeg and make sure it is on the `PATH`, or set **H3 FFmpeg executable** in **Settings → MiniMax H3**. |
 | `H3 FFmpeg executable does not exist.` | The path in **Settings → MiniMax H3** is wrong. Correct it or clear it. |
 | `H3 video export failed: ...` | FFmpeg could not write the file. The message ends with FFmpeg's own error; check disk space and the output folder. |
 | The MP4 has no sound | Check that **Include generated audio** is on. Some players mute videos by default. |
