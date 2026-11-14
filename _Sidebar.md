@@ -16,6 +16,7 @@
 - [16 GB Cards](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/16-GB-Cards)
 - [Speed Options](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Options)
 - [Examples](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples)
+- [Still Images](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Still-Images)
 - [Bloopers](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Bloopers)
 - [All Generations](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/All-Generations)
 
