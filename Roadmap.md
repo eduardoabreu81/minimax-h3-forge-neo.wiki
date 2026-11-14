@@ -49,6 +49,7 @@ A quick draft at low resolution, then a 3D latent upscale and a short refinement
 
 ## Speed
 
+- **[Veda](https://github.com/veda-sparse/Veda-on-ComfyUI) sparse attention** ([#9](https://github.com/eduardoabreu81/minimax-h3-forge-neo/issues/9)): a learned predictor that picks about 10% of the attention tiles, with its own INT8 Triton kernel, reported 1.5 to 2 times faster than default and Sage attention at about 1 MP and 10 to 15 seconds. First a comparison on a rented GPU against Sage and the extension's own sparse attention, for speed and quality; then a port if it pays off. It needs an RTX 30 card or newer (SM80+) and Triton, and was trained with the 8-step Turbo LoRA
 - A **lighter video VAE** (LynnReal) for faster decoding
 - 960×544 and longer clips on 16 GB cards without Never OOM
 - Merged LoRAs already cost nothing per step; on the fly they still cost about 10%
