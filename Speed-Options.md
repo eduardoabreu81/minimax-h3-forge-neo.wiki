@@ -72,7 +72,9 @@ On the fly, Forge would rebuild each LoRA-patched INT8 weight in full precision 
 | LoRA on the fly, 0.4.0 | 122 s (+10%) |
 | LoRA on the fly, Forge's own path | 134 s (+21%) |
 
-The console says `on-the-fly LoRA: ... INT8 layers stay quantized` when it applies. DoRA and other LoRA variants keep Forge's own path.
+The console says `on-the-fly LoRA: ... quantized layers keep their quantized matmul` when it applies. DoRA and other LoRA variants keep Forge's own path.
+
+The same applies to layers Forge keeps in system RAM: with **Never OOM Integrated** (UNet always offloaded), or when the checkpoint loads only partly, Forge merges the LoRA into every offloaded layer at every step, in either Diffusion in Low Bits mode. The extension now keeps their INT8 or W4A8 matmul too, with the LoRA moved to the card at each call as Forge does, so it takes no VRAM between calls (update the extension to get it).
 
 ## Acc 8-Step LoRAs
 

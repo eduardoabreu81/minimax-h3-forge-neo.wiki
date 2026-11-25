@@ -50,7 +50,7 @@ The extension explains what is wrong instead of failing silently. Its messages a
 | `the prompt is longer than the text encoder accepts` | Shorten the prompt. |
 | `FastH3 checkpoint: use 8 steps and Shift 10; turn on Sparse Attention Integrated for its VSA attention` (console) | A reminder, not an error. |
 | `Sparse Attention Integrated: H3 sparse attention (...)` (console) | H3's own sparse attention is in use. With **Verbose** on, each block reports whether it ran sparse or dense and why. |
-| `on-the-fly LoRA: N INT8 layers stay quantized` (console) | Normal in **Automatic (fp16 LoRA)** mode: the LoRA is added as a separate term. |
+| `on-the-fly LoRA: N quantized layers keep their quantized matmul` (console) | Normal in **Automatic (fp16 LoRA)** mode, or with a LoRA and **Never OOM** / a partly loaded checkpoint: the LoRA is added as a separate term. |
 | A person or object "morphs" while turning, with Sparse Attention on | Set its **Timestep Range** to 0.50 - 1.00 and **Extra Tokens** to 256, or turn it off for that clip. See [Speed Options](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Options#sparse-attention-integrated). |
 | `N images in ImageStitch Integrated: H3 uses the first one as the last frame.` (console) | With an FL2VA checkpoint the gallery holds one last frame. Keep only one image, or select a Ref2VA checkpoint for [reference pictures](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Pictures). |
 | `A Ref2VA checkpoint takes reference pictures, not a first or last frame.` | Select an FL2VA checkpoint for first and last frame, or write a reference prompt for the Ref2VA one. |
