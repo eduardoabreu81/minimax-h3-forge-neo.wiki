@@ -17,6 +17,7 @@
 - [Speed Options](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Options)
 - [Examples](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples)
 - [Still Images](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Still-Images)
+- [Smaller Text Encoders](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Smaller-Text-Encoders)
 - [Bloopers](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Bloopers)
 - [All Generations](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/All-Generations)
 

@@ -11,7 +11,7 @@ Generate **videos with sound** with [MiniMax H3](https://github.com/MiniMax-AI/M
 | [![Bus stop, 15 seconds](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/bus-stop-15s.gif)](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples#bus-stop-music-video-style) | [![Three reference pictures](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/ref2va-three-pictures.gif)](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Pictures) | [![A dunk with the player swapped](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/dunk-top-compare.gif)](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Character-Swap) |
 
 > [!IMPORTANT]
-> **Work in progress - version 0.7.5.** Checked on an NVIDIA A40 (48 GB), an RTX 4090 (24 GB) and an RTX 2000 Ada (16 GB) with 32 GB of system RAM, using the [smaller files](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Models#smaller-set-for-24-gb-and-16-gb-cards). We have not tested cards under 16 GB yet, but [Signal Flag "Z"](https://www.youtube.com/watch?v=eBVHwCJ0DgQ) ran a 704×384, 56-frame clip on a 12 GB RTX 4070 Ti.
+> **Work in progress - version 0.10.0.** Checked on an NVIDIA A40 (48 GB), an RTX 4090 (24 GB) and an RTX 2000 Ada (16 GB) with 32 GB of system RAM, using the [smaller files](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Models#smaller-set-for-24-gb-and-16-gb-cards). We have not tested cards under 16 GB yet, but [Signal Flag "Z"](https://www.youtube.com/watch?v=eBVHwCJ0DgQ) ran a 704×384, 56-frame clip on a 12 GB RTX 4070 Ti.
 
 ## What it does
 
@@ -28,6 +28,7 @@ Generate **videos with sound** with [MiniMax H3](https://github.com/MiniMax-AI/M
 | --- | --- |
 | New here | [Getting Started](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Getting-Started), then [Writing Prompts](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Writing-Prompts) |
 | A 16 GB card | [16 GB Cards](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/16-GB-Cards): the files, `--cuda-malloc` and the times |
+| A smaller text encoder | [Smaller Text Encoders](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Smaller-Text-Encoders): Qwen 3.5 2B-9B with Plato's Key in place of the 32B (experimental) |
 | Which files and settings | The [Overview](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Overview) rates every tested option from 1 to 5 |
 | See what it can do | [Examples](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples), what went wrong in [Bloopers](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Bloopers), and every test clip in [All Generations](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/All-Generations) |
 | Something went wrong | [Troubleshooting](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Troubleshooting) |

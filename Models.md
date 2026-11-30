@@ -75,6 +75,7 @@ Swap the checkpoint and the text encoder; the VAEs stay the same. Tested on an R
 | `qwen3vl_32b_minimax_h3_nvfp4_awq` (Comfy-Org) | | **Refused:** Forge Neo loads it without a warning, but its prompts come out wrong (a bird prompt gave a dog). |
 | [`qwen3vl_32b_minimax_h3-Q2_K_M.gguf`](https://huggingface.co/unsloth/MiniMax-H3-GGUF/blob/main/qwen3vl_32b_minimax_h3-Q2_K_M.gguf) (unsloth) | 12.2 GB | **Works** (0.7.3). The vision part is inside the file, so first frame works too (tested). A different take of the same seed from the INT8 text encoder, with no visible loss; the smallest text encoder. The Q4_K_M build (17.0 GB) from the same repository should work the same way; it was not tested. |
 | llama.cpp GGUF text encoders | | **Refused:** they keep Qwen3-VL's vision part in a separate file, which first and last frame need. |
+| Qwen 3.5 2B, 4B, 9B or Qwen 3.8 27B with its Plato's Key (Comfy-Org, Alissonerdx) | 4.5-17.3 GB | **Works, experimental** (0.10.0): a smaller language model and a key file in place of the 32B, also for MiniMax-H3-Image and P-H3-Image. See [Smaller Text Encoders](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Smaller-Text-Encoders). |
 
 The text encoder only runs while the prompt is encoded, so its precision does not change the speed of a clip; it changes the system RAM. Forge keeps it in RAM with the checkpoint. Loading it only while the prompt is encoded is on the [roadmap](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Roadmap).
 
