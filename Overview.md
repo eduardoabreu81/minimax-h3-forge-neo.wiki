@@ -111,7 +111,7 @@ Details: [Reference Videos and Sound](https://github.com/eduardoabreu81/minimax-
 - **48 GB card:** INT8 or W4A8 checkpoint, either text encoder, the h3 preset; turn on Sparse Attention from 0.50 for clips of 5 seconds and more.
 - **24 GB card:** W4A8 checkpoint + INT4 text encoder, about 35 GB of system RAM.
 - **16 GB card, 32 GB of RAM:** the same files, Forge launched with `--cuda-malloc`, Never OOM for larger clips ([16 GB Cards](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/16-GB-Cards)).
-- **8 GB card, 32 GB of RAM (still images):** MiniMax-H3-Image W4A8 with a Qwen 3.5 2B or 9B (w4a8) and its key, about a minute and a half per 2048x1152 image ([Smaller Text Encoders](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Smaller-Text-Encoders#on-an-8-gb-card)).
+- **8 GB card, 32 GB of RAM (still images):** MiniMax-H3-Image W4A8 with a Qwen 3.5 2B or 9B (w4a8) and its key, about a minute and a half per 2048x1152 image and 2 minutes 20 seconds at 2688x1536 ([Smaller Text Encoders](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Smaller-Text-Encoders#on-an-8-gb-card)).
 - **Drafts:** the turbo LoRA at 8 steps, Shift 6, from 544p up; final clips at 20 steps.
 - **A person or an object you already have a picture of:** a Ref2VA checkpoint with [reference pictures](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Pictures).
 - **Faster without losing quality:** the [Acc 8-Step LoRA](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Options#acc-8-step-loras) for your checkpoint, Euler, 8 steps.

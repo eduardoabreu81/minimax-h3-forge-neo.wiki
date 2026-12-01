@@ -218,6 +218,77 @@ MiniMax-H3-Image fits on an **8 GB card with 32 GB of system RAM** with a small 
 - The 9B in w4a8 (`qwen3.5_9b_w4a8_gptq`, from Comfy-Org's MiniMax-H3-Image files) works with the same key as the 9B in INT8, and it is the smallest 9B file. The 4B in INT8 is a copy made outside Comfy-Org; the 4B in bf16 from the table above should behave the same, with more system RAM.
 - In this test the 4B mixed up the two people (the woman is missing); the 2B and the 9B followed the prompt. One seed, so take it as one sample, not a ranking.
 
+### 4 megapixels
+
+The same card and settings at **2688x1536** (4.1 megapixels), four new prompts, 2B and 9B (w4a8) side by side:
+
+| Text encoder + key | Time per image | VRAM peak (of 8 GB) | System RAM peak (of 32 GB) |
+| --- | ---: | ---: | ---: |
+| Qwen 3.5 2B (bf16) + key | 138-159 s | 5.9-6.5 GiB | 24.8-25.4 GiB |
+| Qwen 3.5 9B (w4a8) + key | 142-170 s | 7.4-7.7 GiB | 26.0-27.1 GiB |
+
+About 2 minutes 20 seconds per image, against about 1 minute 40 at 2048x1152: almost twice the pixels for about 40% more time. The first image after switching text encoders takes 15-25 seconds longer, since it loads the model.
+
+#### Anime: Hatsune Miku on a rooftop stage
+
+[![Anime: Hatsune Miku on a rooftop stage, 2B and 9B](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/pk/pk-8gb-4mp-miku.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/pk/pk-8gb-4mp-miku.jpg)
+
+Both get the character, the outfit and the screen text "MIKU LIVE 2026" right.
+
+<details>
+<summary>Prompt</summary>
+
+```text
+Anime key visual, clean cel shading with soft gradients, Hatsune Miku singing on an open-air rooftop stage in Shibuya at blue hour. Her very long turquoise twin tails swing out to the left in a wide arc, held by black and pink hair ties; she wears her grey sleeveless top with a turquoise tie, black detached sleeves with turquoise trim, a black pleated skirt and thigh-high black boots, and a slim headset microphone. Her right arm points to the sky, her eyes are closed, mouth open on a high note. Behind her a huge LED wall shows a turquoise waveform and the words "MIKU LIVE 2026" in bold white letters. Thousands of turquoise glow sticks fill the crowd below the stage, the neon skyline of Tokyo glows under a violet and orange sky, and confetti catches the stage lights. Dynamic low angle, sharp line art, vibrant saturated colors, detailed background, official illustration quality.
+```
+
+</details>
+
+#### Photo realism: a woodblock printmaker in Kyoto
+
+[![Photo realism: a woodblock printmaker in Kyoto, 2B and 9B](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/pk/pk-8gb-4mp-printmaker.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/pk/pk-8gb-4mp-printmaker.jpg)
+
+Skin, glasses, wood shavings and window light hold up with both; the 9B also puts ink on the block, as the prompt asks.
+
+<details>
+<summary>Prompt</summary>
+
+```text
+A close-up documentary photograph of an elderly Japanese woodblock printmaker in his small Kyoto workshop. He is in his late seventies, with a short white beard, deep wrinkles around his eyes, a faded indigo samue jacket and round steel-rimmed glasses pushed down his nose. He leans over a cherry wood block, carving a wave with a small V-gouge; curled wood shavings gather around his ink-stained fingertips. Soft north light from a paper shoji window falls from the left and shows every pore and grey hair; the background falls into warm shadow with rows of chisels on the wall and a stack of washi paper. Shot on a 90mm lens at f/2.8, shallow depth of field, natural colors, fine film grain, true to life skin texture.
+```
+
+</details>
+
+#### Landscape: the Lofoten Islands in winter
+
+[![Landscape: the Lofoten Islands in winter, 2B and 9B](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/pk/pk-8gb-4mp-lofoten.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/pk/pk-8gb-4mp-lofoten.jpg)
+
+Red cabins, pink peaks, the boat and its wake, the fading aurora: all there with both. The 2B lines up too many cabins.
+
+<details>
+<summary>Prompt</summary>
+
+```text
+A wide landscape photograph of the Lofoten Islands in Norway on a clear winter morning. In the foreground, a row of red wooden fishing cabins on stilts stands at the edge of a calm turquoise bay, with snow on their roofs and wooden racks of drying cod beside them. Jagged snow-covered granite peaks rise straight out of the sea in the middle distance, their tops lit pink and gold by the low sun while the valleys stay in cold blue shadow. Thin mist drifts over the water, a small white fishing boat leaves a long wake, and the last green trace of an aurora fades in the pale sky above. Mirror-like reflections, crisp air, sharp from front to back, shot on a 16mm wide angle lens, natural colors, high dynamic range.
+```
+
+</details>
+
+#### Fine detail: a pocket watch movement
+
+[![Fine detail: a pocket watch movement, 2B and 9B](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/pk/pk-8gb-4mp-watch.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/pk/pk-8gb-4mp-watch.jpg)
+
+The 9B engraves "Geneve 1897" on the bridge; the 2B draws an unreadable flourish there. Jewels, blued screws and tweezers come out with both.
+
+<details>
+<summary>Prompt</summary>
+
+```text
+A macro photograph of a watchmaker's bench, looking down at an open mechanical pocket watch movement. Polished steel wheels with fine teeth, deep red ruby jewels set in gold chatons, blued steel screws and a balance wheel frozen mid-swing. The bridge is engraved in a delicate script with the words "Geneve 1897" and a pattern of Geneva stripes. A pair of brass tweezers holds a tiny screw just above the movement, and a black loupe lies on the green leather bench mat beside a small brass oiler and a few loose gears. Cool daylight from a window on the right, crisp focus on the engraving, soft falloff toward the edges, every scratch and reflection visible, 100mm macro lens, studio product photography.
+```
+
+</details>
+
 ## How close it is to the 32B
 
 Over 56 prompts in eight languages, compared with the 32B INT8 position by position: the 9B and the 27B keys come to a cosine similarity of 0.89 on average, the 4B 0.88, the 2B 0.87; the prompt as a whole, 0.95-0.96. The key's author reports about 0.97-0.98 against the 32B in bf16, which did not fit in the test pod's 43 GB of system RAM; the difference is not settled yet. In the clips and stills above it does not show.
