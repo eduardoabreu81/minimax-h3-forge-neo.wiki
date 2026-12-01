@@ -11,6 +11,7 @@ The keys and the method come from [ComfyUI-H3-Text-Encoders](https://github.com/
 - [Video: the same prompt and seed with each text encoder](#video-the-same-prompt-and-seed-with-each-text-encoder)
 - [Still images](#still-images)
 - [Memory and speed](#memory-and-speed)
+- [On an 8 GB card](#on-an-8-gb-card)
 - [How close it is to the 32B](#how-close-it-is-to-the-32b)
 - [Limits](#limits)
 
@@ -198,7 +199,24 @@ A wooden chalkboard sign outside a small coffee shop in Melbourne that reads 'TO
 
 A clip takes the same time with any of them (5.4-6.1 minutes here): the text encoder only runs while the prompt is read. Reading a prompt takes from half a second (2B, 9B) to three seconds (27B) longer with a key, which does not show next to the sampling. Stills took 8-22 seconds on MiniMax-H3-Image and 13-18 seconds on P-H3-Image with every text encoder.
 
-On a 48 GB card Forge keeps the text encoder on the card next to the checkpoint, so these peaks are higher than what a smaller card needs; the point of the smaller text encoders is the 8, 12 and 16 GB cards, which were not tested yet.
+On a 48 GB card Forge keeps the text encoder on the card next to the checkpoint, so these peaks are higher than what a smaller card needs. On a smaller card Forge moves the text encoder off the card while the checkpoint runs: see the 8 GB card below.
+
+## On an 8 GB card
+
+MiniMax-H3-Image fits on an **8 GB card with 32 GB of system RAM** with a small text encoder and its key. Measured on an RTX 2070 (8 GB) with 32 GB of RAM: the W4A8 checkpoint ([minimax_h3_image_pruned_w4a8](https://huggingface.co/Comfy-Org/MiniMax-H3-Image/blob/main/diffusion_models/minimax_h3_image_pruned_w4a8.safetensors), 12.5 GB), the image VAE, H3-Image LCM, Simple, 6 steps, 2048x1152, seed 20261205, the lantern prompt from [Still images](#still-images).
+
+| Text encoder + key | File | Time per image | VRAM peak (of 8 GB) | System RAM peak (of 32 GB) |
+| --- | ---: | ---: | ---: | ---: |
+| Qwen 3.5 2B (bf16) + key | 4.5 GB | 99 s | 6.7 GiB | 22.3 GiB |
+| Qwen 3.5 4B (INT8) + key | 4.7 GB | 94 s | 6.7 GiB | 22.7 GiB |
+| Qwen 3.5 9B ([w4a8](https://huggingface.co/Comfy-Org/Qwen3.5/blob/main/text_encoders/qwen3.5_9b_w4a8_gptq.safetensors)) + key | 7.3 GB | 105 s | 7.3 GiB | 24.6 GiB |
+
+[![MiniMax-H3-Image on an 8 GB card with the 2B, 4B and 9B](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/pk/pk-8gb-h3-image.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/pk/pk-8gb-h3-image.jpg)
+
+- About a minute and a half per 2048x1152 image with any of the three; the text encoder size barely changes the time.
+- The VRAM peaks include about 1.1 GiB the desktop was already using.
+- The 9B in w4a8 (`qwen3.5_9b_w4a8_gptq`, from Comfy-Org's MiniMax-H3-Image files) works with the same key as the 9B in INT8, and it is the smallest 9B file. The 4B in INT8 is a copy made outside Comfy-Org; the 4B in bf16 from the table above should behave the same, with more system RAM.
+- In this test the 4B mixed up the two people (the woman is missing); the 2B and the 9B followed the prompt. One seed, so take it as one sample, not a ranking.
 
 ## How close it is to the 32B
 
@@ -209,5 +227,5 @@ The 32B puts a near-constant value on the first position of every prompt, which 
 ## Limits
 
 - **Text only.** The keys' vision part (`pk_lora_vision`) is not used: pictures and reference videos reach H3 through the VAE only, and the text encoder does not see them. First frame works (above); Ref2VA with a key was not tested yet
-- Tested on a 48 GB card only; 8-16 GB cards are next
+- Tested on a 48 GB card and, for MiniMax-H3-Image, on an 8 GB card; H3 video on 12-24 GB cards with a key is next
 - Qwen 3.5 0.8B needs a model folder in the transformers layout and was not tested
