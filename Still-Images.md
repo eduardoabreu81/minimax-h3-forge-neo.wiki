@@ -8,6 +8,9 @@ Three models make stills:
 - **[P-H3-Image](https://huggingface.co/PrunaAI/P-H3-Image-Comfy)** by PrunaAI - the **ph3** preset, with its own text encoder and VAE
 - **H3 itself**, with **Output: Still image** in the H3 panel - the **h3** preset and H3's video files
 
+> [!TIP]
+> For a cleaner picture at 100% zoom, MiniMax-H3-Image can be decoded through the FLUX.2 VAE with Steppe, or with the Ostris VAE: see [Image Decoders](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Image-Decoders).
+
 ## Contents
 
 - [The same prompt with each model, and two edits](#the-same-prompt-with-each-model-and-two-edits)

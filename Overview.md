@@ -33,6 +33,8 @@ Details: [Models](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Mo
 | Text encoder INT8 (Comfy-Org) | 🟦🟦🟦🟦🟦 | 🟨🟨🟨 | Speed here means system RAM: about 13 GB more than INT4 |
 | **Text encoder INT4** (Merserk) - recommended | 🟦🟦🟦🟦🟦 | 🟩🟩🟩🟩 | Almost the same clips as INT8 |
 | Qwen 3.5 2B-9B or Qwen 3.8 27B + Plato's Key (experimental) | 🟩🟩🟩🟩 | 🟦🟦🟦🟦🟦 | 4.8-16 GiB of VRAM to read a prompt instead of 27.5; speech kept whole in the tests. [Smaller Text Encoders](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Smaller-Text-Encoders) |
+| MiniMax-H3-Image decoded by Steppe + FLUX.2 VAE (experimental) | 🟦🟦🟦🟦🟦 | 🟩🟩🟩🟩 | No grain at 100% zoom, texture kept; about 10% slower. [Image Decoders](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Image-Decoders) |
+| Ostris H3 Image VAE in place of MiniMax-H3-Image's (experimental) | 🟩🟩🟩🟩 | 🟦🟦🟦🟦🟦 | Less grain at no cost, slightly softer texture |
 | Text encoder NVFP4 AWQ | 🟥 | n/a | Refused: prompts come out wrong in Forge |
 | Video VAE INT8 (Kijai) | 🟦🟦🟦🟦🟦 | 🟩🟩🟩🟩 | Matched the fp16 VAE at 47.9 dB PSNR |
 | taeh3 live preview (TAESD) | 🟩🟩🟩🟩 | 🟩🟩🟩🟩 | Clear from about step 10 of 20 |
