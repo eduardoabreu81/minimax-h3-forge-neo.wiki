@@ -48,6 +48,9 @@ A photograph of a small corner bakery in Lisbon in the early morning. A baker in
 
 MiniMax-H3-Image is made for large pictures: MiniMax gives a range of about 4 to 20 megapixels. These are **3872x2176** (8.4 MP), Euler, 8 steps, H3-Image 8-step, H3's text encoder, about **30 seconds** each.
 
+> [!TIP]
+> Forge's Width and Height sliders usually stop at 2048. [Resolution Plus](https://github.com/eduardoabreu81/sd-resolution-plus-neo) raises them to 8192, with presets by megapixels (4, 8, 16 MP) and a ratio lock.
+
 [![A surfer seen from behind his shoulder rides a wave toward a beach packed with a cheering crowd](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/stills/surfer-8mp.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/stills/surfer-8mp.jpg)
 
 Seed 504: the wave, the spray and the jersey hold up close, and the "GO KAI!" banner is written right.

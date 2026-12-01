@@ -35,6 +35,7 @@ The default is 124 frames (about 5 seconds). **Steps** stays the quality control
 - The model was trained around a 1K canvas; **768 pixels on the short side** gives the best results: 1152×768, 768×1152, 1024×576, 576×1024.
 - Small sizes are fine for quick checks, but below about 544 on the short side the picture degrades, and with the turbo LoRA it can distort.
 - Wide and tall formats both work. Sizes used in the [examples](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples): 576×1024, 1024×576, 768×1152, 1152×768, 960×544, 448×672, 640×384.
+- **Still images** with MiniMax-H3-Image and P-H3-Image go well past 2048, but Forge's Width and Height sliders usually stop there. [Resolution Plus](https://github.com/eduardoabreu81/sd-resolution-plus-neo) raises them to 8192 and adds presets by megapixels (4, 8, 16 MP) and a ratio lock.
 
 ## Shift
 
