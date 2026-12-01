@@ -31,7 +31,7 @@ Everything here was generated on an NVIDIA A40 (48 GB) with about 50 GB of syste
 - **24 GB cards** with Forge's own offloading (RTX 4090, 10-second clips up to 960×544)
 - **Smaller files**: Kijai's W4A8 checkpoint, Merserk's INT4 text encoder, tsolful's mixed INT4/INT8 checkpoint, **GGUF checkpoints** from Q2_K to Q8_0 and **unsloth's GGUF text encoder** (0.7.3)
 - **Smaller text encoders** (experimental): Qwen 3.5 2B, 4B or 9B, or Qwen 3.8 27B, with a Plato's Key in place of the 32B, for H3, MiniMax-H3-Image and P-H3-Image (0.10.0)
-- **Cleaner MiniMax-H3-Image stills** (experimental): TensorForger's Steppe translator decodes them through the FLUX.2 VAE; the Ostris H3 Image VAE works as a swap (0.11.0)
+- **Cleaner MiniMax-H3-Image stills** (experimental): TensorForger's Steppe translator decodes them through the FLUX.2 VAE; the Ostris H3 Image VAE works as a swap (0.10.0)
 - **Upscale of the finished video** frame by frame with Forge's upscalers (0.7.3)
 - **Hires. fix and the Refiner hidden** while an H3 checkpoint is selected, and a clear message instead of a black video when a generation breaks down (0.7.3)
 - **Faster MP4 saving** (0.7.1): finished frames go straight into the MP4

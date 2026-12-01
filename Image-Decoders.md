@@ -1,6 +1,6 @@
 # Image Decoders
 
-MiniMax-H3-Image's own VAE leaves a fine grain over the picture, which shows at 100% zoom: on skin, on a clear sky, on a blurred background. Two community options decode the same picture more cleanly. Both are **experimental**, since 0.11.0, and both are for MiniMax-H3-Image stills only.
+MiniMax-H3-Image's own VAE leaves a fine grain over the picture, which shows at 100% zoom: on skin, on a clear sky, on a blurred background. Two community options decode the same picture more cleanly. Both are **experimental**, since 0.10.0, and both are for MiniMax-H3-Image stills only.
 
 | Decoder | What it does | Extra cost |
 | --- | --- | --- |
