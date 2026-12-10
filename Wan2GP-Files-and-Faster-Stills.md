@@ -12,6 +12,7 @@ Every picture and clip on this page was made **inside Forge Neo** by this extens
 - [Below 4 MP](#below-4-mp)
 - [Faces at 1080p](#faces-at-1080p)
 - [Wan2GP's VAEs](#wan2gps-vaes)
+- [Wan2GP's image VAE and int8 text encoder](#wan2gps-image-vae-and-int8-text-encoder)
 - [P-H3-Image's text encoder for video](#p-h3-images-text-encoder-for-video)
 - [LoRAs for the other build](#loras-for-the-other-build)
 - [Writing the long prompt](#writing-the-long-prompt)
@@ -129,6 +130,21 @@ The `qkv_split` files store their attention in another order with the same names
 
 *1152x768, 73 frames, 20 steps, W4A8 checkpoint. Click for the MP4 with sound.*
 
+## Wan2GP's image VAE and int8 text encoder
+
+Version 0.14.1 loads two more of Wan2GP's files for MiniMax-H3-Image ([#15](https://github.com/eduardoabreu81/minimax-h3-forge-neo/issues/15)):
+
+| File (Wan2GP) | Before 0.14.1 | Now |
+| --- | --- | --- |
+| [`minimax_h3_image_vae_fp16`](https://huggingface.co/DeepBeepMeep/MiniMax-H3/blob/main/minimax_h3_image/minimax_h3_image_vae_fp16.safetensors) (in its `minimax_h3_image` folder) | stopped with `size mismatch for video.post_quant_conv.weight` | **Works**, in place of Comfy-Org's file of the same name |
+| [`Qwen3-VL-32B-Instruct-layer50_quanto_bf16_int8`](https://huggingface.co/DeepBeepMeep/MiniMax-H3/blob/main/Qwen3-VL-32B-Instruct/Qwen3-VL-32B-Instruct-layer50_quanto_bf16_int8.safetensors) | Forge closed without a message | **Works** as an int8 text encoder, with no extra RAM |
+
+Wan2GP's VAE keeps one 1x1 convolution of the decoder in 3D, where Comfy-Org's file keeps it in 2D; on a single picture both do the same thing, so the extension reshapes it on load. The text encoder is saved in optimum-quanto's format: int8 weights with one scale per row, the same numbers Comfy-Org's int8 layout holds under other names. The extension renames them on load and Forge runs the file as its own int8. Layers sampled from the file came within about 1% of Wan2GP's bf16 build of the same encoder, the usual int8 rounding.
+
+[![Wan2GP's quanto 32B and P-H3-Image's 4B text encoder, same seed](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/wan2gp-quanto-te-compare.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/wan2gp-quanto-te-compare.jpg)
+
+*Wan2GP's pruned checkpoint and image VAE, 2048x2048, H3-Image LCM, 6 steps, same seed. Left: the quanto 32B text encoder, 63 s including loading (about 23 s of it is Forge computing the checkpoint hash on first use). Right: P-H3-Image's 4B text encoder, 29 s. Peak VRAM 41.5 GB for both. Extension 0.14.1, Forge Neo `ff4c88e4`, A40.*
+
 ## P-H3-Image's text encoder for video
 
 P-H3-Image's text encoder, a Qwen3-VL 4B (about 5 GB in INT8), can take the place of H3's 32B (about 27 GB) in front of the **video** checkpoints, as Wan2GP offers. Select it with H3's video and audio VAEs; the console and the infotext mark it as an experiment. In our test the clip kept the scene, the motion and the Spanish line. Wan2GP notes that it follows long prompts less closely than the 32B; for a smaller encoder that stays closer to the 32B, see [Smaller Text Encoders](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Smaller-Text-Encoders).
@@ -155,3 +171,4 @@ MiniMax-H3-Image and P-H3-Image follow **long, detailed English descriptions** o
 - **Wan2GP's bf16 checkpoints**: 40 GB and more each. The reordering was checked bit for bit on the CPU against the real files.
 - **Converting a LoRA for the other build** with both builds present: the full checkpoint is 34 GB. Leaving the layers out (no file of the other build) was tested on the GPU.
 - The decoding time of the **Sol VAE** on its own: the clip times above include loading each VAE.
+- Wan2GP's quanto text encoder with the **full** checkpoint (34 GB): tested with the pruned one only. The two together need a lot of system RAM.
