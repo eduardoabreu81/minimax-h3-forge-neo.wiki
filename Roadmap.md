@@ -2,6 +2,15 @@
 
 **Work in progress.** This is a working extension, not complete support for every H3 file or ComfyUI workflow. The plans below are not promises or dates.
 
+## New in 0.14.0
+
+- Wan2GP's H3 checkpoints, VAEs and LoRAs load as they are
+- **pDMD**: MiniMax-H3-Image and P-H3-Image in 2 or 4 steps
+- **Regenerate 2K Detail** for still images through Hires. fix - a two-stage pass for stills; the one for video is still ahead
+- MiniMax-H3-Image below 4 MP on a 4 MP canvas, P-H3-Image's text encoder for video, Wan2GP's Sol and LightVAE decoders, LoRAs across the full and pruned builds
+
+See [Wan2GP Files and Faster Stills](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Wan2GP-Files-and-Faster-Stills).
+
 ## Works now (0.7.3)
 
 Everything here was generated on an NVIDIA A40 (48 GB) with about 50 GB of system RAM; 0.5.0 was also tested on an RTX 4090 (24 GB) and 0.6.0 on an RTX 2000 Ada (16 GB).

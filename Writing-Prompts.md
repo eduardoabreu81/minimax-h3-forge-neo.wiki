@@ -52,6 +52,10 @@ Pictures are numbered as the model expects: `<Picture 1>`, `<Picture 2>` and so 
 - **First and last frame:** describe the path between them, preferably in one continuous shot, and let the final shot land on the last frame.
 - **Last frame only:** describe a plausible earlier state and how the scene converges on the picture at the end.
 
+## Letting a language model write it
+
+[Prompt Refiner](https://github.com/eduardoabreu81/sd-webui-prompt-refiner), another Forge Neo extension, turns a short idea into these layouts with a text encoder you already have (P-H3-Image's 4B, or Comfy-Org's Qwen 3.5 9B): its **MiniMax H3 video** preset writes the three fields with shots, speakers and `<d>[Language] ...</d>` lines, and its **Auto** preset picks the MiniMax one when an H3 checkpoint is selected. For a first or last frame, add the instruction line above in front of its result. Read the result before generating.
+
 ## Tips
 
 **Describe every person.** A detail given to one person may be copied to the others: when only the first woman's Flamengo shirt was described, both came out in Flamengo shirts. Give each one their own clothes and hair.

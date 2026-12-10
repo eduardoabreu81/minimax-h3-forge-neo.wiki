@@ -9,6 +9,9 @@ Three models make stills:
 - **H3 itself**, with **Output: Still image** in the H3 panel - the **h3** preset and H3's video files
 
 > [!TIP]
+> From 0.14.0: Wan2GP's checkpoints load as they are, the **pDMD** LoRA makes both image models finish in 2 or 4 steps, Forge's **Hires. fix** runs Regenerate 2K Detail, and MiniMax-H3-Image pictures below 4 MP are made on a 4 MP canvas. See [Wan2GP Files and Faster Stills](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Wan2GP-Files-and-Faster-Stills).
+
+> [!TIP]
 > For a cleaner picture at 100% zoom, MiniMax-H3-Image can be decoded through the FLUX.2 VAE with Steppe, or with the Ostris VAE: see [Image Decoders](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Image-Decoders).
 
 ## Contents

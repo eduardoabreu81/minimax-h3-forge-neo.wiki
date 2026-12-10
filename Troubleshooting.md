@@ -30,6 +30,10 @@ The extension explains what is wrong instead of failing silently. Its messages a
 | `Upscaler <name> was not found` | Pick an upscaler from the **Upscale** list of the H3 panel. |
 | `Selected H3 component is unavailable: <file>. Refresh the model list.` | The file was moved or deleted. Refresh the lists. |
 | `Model file is unavailable` / `Invalid safetensors header` | The file is missing, incomplete or damaged. Download it again and compare its size. |
+| `KeyError: 'model.diffusion_model.final_layer.video_out.weight'` with a Wan2GP checkpoint | Update to 0.14.0 or later: Wan2GP's MiniMax-H3-Image files load as they are. |
+| `Regenerate 2K Detail ...` with a setting to change | The message names it: Upscale by 2, a Latent upscaler, Use same checkpoint and modules. See [Regenerate 2K Detail](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Wan2GP-Files-and-Faster-Stills#regenerate-2k-detail). |
+| `Regenerate 2K Detail needs the Open-H3 Regenerate 2K LoRA` | Put `open_h3_regenerate_2k_lora.safetensors` (6.2 GB) in `models/Lora` and refresh. |
+| `... adaLN layers are made for the full build ... left out` (or the pruned build) | The LoRA was made for the other build. Use the version for your checkpoint, or keep a checkpoint of the other build in your checkpoints folder to convert it. |
 | `Forge did not load the H3 model.` | Loading failed earlier; the console has the reason, usually a missing component or not enough RAM. |
 
 ## Generating
@@ -95,6 +99,7 @@ The extension explains what is wrong instead of failing silently. Its messages a
 | Symptom | What to do |
 | --- | --- |
 | The live preview stays blurry | Set **Live Preview Method** to **TAESD**; the taeh3 decoder downloads by itself to `models/VAE-taesd`. |
+| MiniMax-H3-Image faces or text look poor | Write a long, detailed English description (a short or JSON prompt gives weaker pictures), and keep **[H3] MiniMax-H3-Image below 4 MP** on its default. See [Faces at 1080p](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Wan2GP-Files-and-Faster-Stills#faces-at-1080p). |
 | Distorted or melting picture | Use a larger size: 768 on the short side is best, at least 544 with a turbo LoRA. |
 | Weak or garbled speech | Use 20 steps, or at least 12 with a turbo LoRA. Keep the line short for the clip length. |
 | Invented text or signs | Common at 8 steps; add "no subtitles, no text" to the prompt or use more steps. |

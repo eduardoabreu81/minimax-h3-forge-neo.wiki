@@ -117,15 +117,19 @@ The ESRGAN clip was made in Forge on an A40; the 4x-UltraSharp and RealESRGAN on
 
 ## Not available with H3
 
-**Hires. fix** and the **Refiner** are hidden while an H3 checkpoint is selected and come back with any other model. The extension refuses these with a clear message instead of ignoring them (Hires. fix only reaches it through the API):
+**Hires. fix** and the **Refiner** are hidden while an H3 video checkpoint is selected and come back with any other model. With **MiniMax-H3-Image** and **P-H3-Image**, Hires. fix stays and runs [Regenerate 2K Detail](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Wan2GP-Files-and-Faster-Stills#regenerate-2k-detail). The extension refuses these with a clear message instead of ignoring them:
 
-- **Hires. fix**, **Restore faces**, **inpainting** (img2img masks), variation seed and seed resize
+- **Hires. fix** with H3 video, **Restore faces**, **inpainting** (img2img masks), variation seed and seed resize
 - Batch Count above 1 (Frames sets the length instead)
 - Generation **scripts** (the Script dropdown must be None)
 - The **Just resize (latent upscale)** resize mode in img2img
 - First or last frame with **Still image** output
 
 A two-stage "hires fix" for video (a quick low-resolution pass, then a latent upscale and a short refinement) is the next big feature on the [roadmap](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Roadmap).
+
+## Settings tab
+
+**Settings → MiniMax H3** holds the FFmpeg path, the **Output scale** of still images, the **LCM noise** of the H3-Image LCM sampler and, from 0.14.0, **[H3] MiniMax-H3-Image below 4 MP**: a smaller Width x Height is generated at 4 MP and scaled down (the default), or at the size asked. See [Below 4 MP](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Wan2GP-Files-and-Faster-Stills#below-4-mp).
 
 ## Writing prompts
 

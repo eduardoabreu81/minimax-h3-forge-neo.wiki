@@ -19,6 +19,7 @@
 - [Still Images](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Still-Images)
 - [Smaller Text Encoders](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Smaller-Text-Encoders)
 - [Image Decoders](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Image-Decoders)
+- [Wan2GP Files and Faster Stills](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Wan2GP-Files-and-Faster-Stills)
 - [Bloopers](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Bloopers)
 - [All Generations](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/All-Generations)
 

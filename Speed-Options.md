@@ -13,6 +13,8 @@ A regular H3 generation uses 20 steps. These options cut the time, each with its
 | [ck attention](#ck-attention) | any | 3-10% | A Forge Neo launch flag |
 | [Fewer frames, smaller size](#fewer-frames-smaller-size) | any | Large | Shorter or softer clip |
 
+For still images, the **pDMD** LoRA finishes MiniMax-H3-Image and P-H3-Image in 2 or 4 steps, and Wan2GP's **Sol VAE** is a faster video decoder (experimental): see [Wan2GP Files and Faster Stills](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Wan2GP-Files-and-Faster-Stills).
+
 ## Turbo LoRAs
 
 A turbo LoRA is a distillation: it teaches H3 to finish in 8 steps instead of 20. Put the file in `models/Lora` and add it to the prompt with Forge's usual syntax:

@@ -40,6 +40,8 @@ The **`pk_lora`** keys are the ones to use: they carry a small LoRA for the text
    - **P-H3-Image:** the Qwen 3.5, the key and its VAE, in place of its own text encoder
 3. Generate as usual. The console and the infotext mark the run as experimental
 
+From 0.14.0, **P-H3-Image's own text encoder** (a Qwen3-VL 4B, no key needed) can also drive the H3 video checkpoints, as Wan2GP offers; see [P-H3-Image's text encoder for video](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Wan2GP-Files-and-Faster-Stills#p-h3-images-text-encoder-for-video).
+
 If the key does not match the text encoder (another size, or a Gemma 4 key), the extension says so before anything loads. A Qwen 3.5 selected without a key is taken for the prompt expander it usually is, and the extension says that too.
 
 ---
