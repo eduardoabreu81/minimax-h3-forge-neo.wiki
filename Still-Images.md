@@ -4,9 +4,9 @@ Every picture on this page was made **inside Forge Neo** by this extension, from
 
 Three models make stills:
 
-- **[MiniMax-H3-Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image)**, MiniMax's image model - the **h3i** preset, with H3's text encoder (or P-H3-Image's, as an experiment)
-- **[P-H3-Image](https://huggingface.co/PrunaAI/P-H3-Image-Comfy)** by PrunaAI - the **ph3** preset, with its own text encoder and VAE
-- **H3 itself**, with **Output: Still image** in the H3 panel - the **h3** preset and H3's video files
+- **[MiniMax-H3-Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image)**, MiniMax's image model - the **MiniMax-H3-Image** preset (**h3i** on an older Forge Neo), with H3's text encoder (or P-H3-Image's, as an experiment)
+- **[P-H3-Image](https://huggingface.co/PrunaAI/P-H3-Image-Comfy)** by PrunaAI - the **P-H3-Image** preset (**ph3** on an older Forge Neo), with its own text encoder and VAE
+- **H3 itself**, with **Output: Still image** in the H3 panel - the **MiniMax H3** preset (**h3** on an older Forge Neo) and H3's video files
 
 > [!TIP]
 > From 0.14.0: Wan2GP's checkpoints load as they are, the **pDMD** LoRA makes both image models finish in 2 or 4 steps, Forge's **Hires. fix** runs Regenerate 2K Detail, and MiniMax-H3-Image pictures below 4 MP are made on a 4 MP canvas. See [Wan2GP Files and Faster Stills](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Wan2GP-Files-and-Faster-Stills).

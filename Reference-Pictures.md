@@ -10,7 +10,7 @@ Since 0.7.0 a Ref2VA checkpoint also takes **videos and sounds** as references: 
 
 ## What you need
 
-A Ref2VA checkpoint in place of the FL2VA one; the text encoder, the VAEs and the h3 preset stay the same.
+A Ref2VA checkpoint in place of the FL2VA one; the text encoder, the VAEs and the MiniMax H3 preset (h3 on an older Forge Neo) stay the same.
 
 | File | Size | Notes |
 | --- | ---: | --- |
@@ -54,7 +54,7 @@ Write `<Picture N>` exactly as the model expects; the extension passes the promp
 
 ## Examples
 
-All on one NVIDIA A40 with the W4A8 Ref2VA checkpoint, the INT4 text encoder and the h3 preset (Res Multistep, Simple, 20 steps, CFG 1, Shift 12), 960×544. The reference pictures were made with Krea 2 Turbo in Forge Neo. Times are sampling only.
+All on one NVIDIA A40 with the W4A8 Ref2VA checkpoint, the INT4 text encoder and the MiniMax H3 preset (Res Multistep, Simple, 20 steps, CFG 1, Shift 12), 960×544. The reference pictures were made with Krea 2 Turbo in Forge Neo. Times are sampling only.
 
 ### One picture: a person in a new place
 

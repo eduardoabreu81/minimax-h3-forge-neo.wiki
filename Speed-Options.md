@@ -86,7 +86,7 @@ New in 0.7.0. alibaba-pai's [MiniMax-H3 Acc LoRAs](https://huggingface.co/alibab
 | --- | --- |
 | Files | Kijai's ComfyUI conversions, for the **pruned** checkpoints: [MiniMax-H3-FL2VA-Acc-8Step_pruned_comfy](https://huggingface.co/Kijai/MiniMax-H3-experimental/blob/main/loras/MiniMax-H3-FL2VA-Acc-8Step_pruned_comfy.safetensors) for FL2VA, [MiniMax-H3-Ref2VA-Acc-8Step_pruned_comfy](https://huggingface.co/Kijai/MiniMax-H3-experimental/blob/main/loras/MiniMax-H3-Ref2VA-Acc-8Step_pruned_comfy.safetensors) for Ref2VA (1.7 GB each), in `models/Lora` |
 | Prompt | `<lora:MiniMax-H3-FL2VA-Acc-8Step_pruned_comfy:1>` (or the Ref2VA one) |
-| Settings | **Euler**, Simple, **8 steps**, CFG 1, Shift 12 (the h3 preset's) |
+| Settings | **Euler**, Simple, **8 steps**, CFG 1, Shift 12 (the MiniMax H3 preset's) |
 | LoRA modes | Merged (Automatic), on the fly (Automatic (fp16 LoRA)) and low VRAM all work; the infotext shows `H3 PDD heads: 32` |
 
 With another sampler the console warns: the heads are made for Euler's steps. The same FL2VA clip, 1344×768 with 124 frames on an A40:
@@ -160,7 +160,7 @@ Forge Neo's own **Spectrum Integrated** (an accordion under the generation setti
 
 With the defaults (Cache Window 2, Warmup Steps 6, Stop Caching Step 0.9) it skips 6 of 20 steps. The scene, the person and the sharpness stay the same; small details change, as with any other speed option. A bigger **Cache Window** skips more and breaks the clip: with Cache Window 3 and Warmup Steps 4 the fisherman turned into another scene ([Bloopers](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Bloopers#spectrum-with-a-bigger-cache-window)).
 
-Use it with **CFG 1**, as the h3 preset sets. With CFG above 1, H3 runs the prompt and the negative prompt as separate calls, and Spectrum would predict them as one; this was not tested.
+Use it with **CFG 1**, as the MiniMax H3 preset sets. With CFG above 1, H3 runs the prompt and the negative prompt as separate calls, and Spectrum would predict them as one; this was not tested.
 
 ## ck attention
 

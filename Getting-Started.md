@@ -57,7 +57,7 @@ Neither changes the result; they change how memory and attention are handled. Wi
 
 ## Select the model
 
-1. In the **UI** preset selector at the top, pick **h3**. It sets Res Multistep, Simple, 20 steps, CFG 1 and Shift 12.
+1. In the **UI** preset selector at the top, pick **MiniMax H3** (**h3** on an older Forge Neo). It sets Res Multistep, Simple, 20 steps, CFG 1 and Shift 12.
 2. In the checkpoint selector, pick **minimax_h3_fl2va_pruned_int8_convrot**.
 3. Under **VAE / Text Encoder**, select **all three**: the text encoder, the video VAE and the audio VAE.
 
@@ -95,7 +95,7 @@ Once the bird works, try a 3-second clip at the model's size:
 
 - **Width × Height:** 1152 × 768 (landscape) or 768 × 1152 (portrait)
 - **Frames:** 73
-- **Sampler / Steps:** Res Multistep / 20 (the h3 preset)
+- **Sampler / Steps:** Res Multistep / 20 (the MiniMax H3 preset)
 - A prompt that says what happens, how the camera moves and what we hear. The [Examples](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples) page has many to start from.
 
 That takes about 5-6 minutes on the A40, or under 3 minutes with the [turbo LoRA](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Options#turbo-loras).

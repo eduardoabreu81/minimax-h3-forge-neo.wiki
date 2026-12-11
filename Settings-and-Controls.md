@@ -2,9 +2,9 @@
 
 H3 uses Forge Neo's normal controls. This page explains what each one does for a video and what the **MiniMax H3** panel adds. How to write the prompt is on its own page: [Writing Prompts](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Writing-Prompts).
 
-## The h3 preset
+## The MiniMax H3 preset
 
-Pick **h3** in the **UI** preset selector at the top of Forge. It sets the starting point of the reference workflows:
+Pick **MiniMax H3** (**h3** on an older Forge Neo) in the **UI** preset selector at the top of Forge. It sets the starting point of the reference workflows:
 
 | Setting | Value |
 | --- | --- |
@@ -14,7 +14,7 @@ Pick **h3** in the **UI** preset selector at the top of Forge. It sets the start
 | CFG | 1 |
 | Shift | 12 |
 
-Every Forge sampler and schedule works with H3; these are just the tested defaults. With the turbo LoRA, ER SDE with the Beta schedule at 9 steps is an alternative to Res Multistep at 8 ([comparison](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Comparisons)). Euler at 12 steps also gives good results (see the [motorcycle clip](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples#motorcycle-through-a-synthwave-city)). When you select an H3 checkpoint without the preset, the extension still switches the sampler to Res Multistep, the schedule to Simple and CFG to 1 once; you can change them afterwards.
+Every Forge sampler and schedule works with H3; these are just the tested defaults. With the turbo LoRA, ER SDE with the Beta schedule at 9 steps is an alternative to Res Multistep at 8 ([comparison](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Comparisons)). Euler at 12 steps also gives good results (see the [motorcycle clip](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples#motorcycle-through-a-synthwave-city)). When you select an H3 checkpoint without the preset, the extension still switches the sampler to Res Multistep, the schedule to Simple and CFG to 1 once; you can change them afterwards. A preset of your own made from **MiniMax H3** in Forge's **Preset Editor** works the same.
 
 ## Frames: the length of the video
 
@@ -39,7 +39,7 @@ The default is 124 frames (about 5 seconds). **Steps** stays the quality control
 
 ## Shift
 
-With the h3 preset, Forge's **Shift** slider sets H3's video flow shift.
+With the MiniMax H3 preset, Forge's **Shift** slider sets H3's video flow shift.
 
 | Use | Shift |
 | --- | ---: |
@@ -47,7 +47,7 @@ With the h3 preset, Forge's **Shift** slider sets H3's video flow shift.
 | Turbo LoRA at 8 steps, from 544p up | 6 |
 | FastH3 8-step checkpoint | 10 |
 
-Outside the h3 preset the Shift slider belongs to the other preset (for example as Distilled CFG) and H3 keeps 12. The sound has its own shift, the **Audio shift** slider in the H3 panel (below).
+Outside the MiniMax H3 preset the Shift slider belongs to the other preset (for example as Distilled CFG) and H3 keeps 12. The sound has its own shift, the **Audio shift** slider in the H3 panel (below).
 
 ## CFG and the negative prompt
 
