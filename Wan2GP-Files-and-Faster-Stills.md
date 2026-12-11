@@ -82,6 +82,10 @@ Wan2GP's two-pass method for P-H3-Image, through Forge's own **Hires. fix**: the
 
 Other values are refused with a message that says which one to change. The Hires. fix upscaler and Schedule type are not used.
 
+[![P-H3-Image: direct, 2K Detail at 0.7 and at 0.5, whole pictures](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/2k-detail-p-h3-image.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/2k-detail-p-h3-image.jpg)
+
+*P-H3-Image, the whole pictures, same prompt and seed. Left: 2048x1536 directly, Euler, 8 steps. Middle and right: 1024x768 with 2K Detail at Denoising 0.7 and 0.5. The sign "EPICES HASSAN" comes out right in all three. With the models already loaded, the 2K Detail picture took 17.6 s on the A40.*
+
 [![P-H3-Image: direct, 2K Detail at 0.7 and at 0.5](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/2k-detail-p-h3-image-crop.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/2k-detail-p-h3-image-crop.jpg)
 
 *P-H3-Image, crops at 100%. Left: 2048x1536 directly. Middle and right: 1024x768 with 2K Detail at Denoising 0.7 and 0.5. The face changes in the detail pass, as Wan2GP warns; the composition differs because the first pass starts smaller.*
@@ -153,6 +157,8 @@ P-H3-Image's text encoder, a Qwen3-VL 4B (about 5 GB in INT8), can take the plac
 | --- | --- |
 | [![32B](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/musician-te32b.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/musician-te32b.mp4) | [![4B](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/musician-te4b.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/musician-te4b.mp4) |
 
+*W4A8 checkpoint, Res Multistep, Simple, 20 steps, Shift 12, 1152x768, 73 frames, seed 20261209. 248 s with the 32B and 214 s with the 4B, both including loading the text encoder; GPU peak 45.0 GB and 41.6 GB on the A40. Click for the MP4 with sound: listen to both to compare the speech.*
+
 ## LoRAs for the other build
 
 H3 comes in two builds: the **full** one and the smaller **pruned** one, which stores the per-block modulation layers in a compact shared form. A LoRA that changes those layers fits only the build it was made for. From 0.14.0:
@@ -161,6 +167,14 @@ H3 comes in two builds: the **full** one and the smaller **pruned** one, which s
 - without it, those layers are left out with **one** message in the console, and the rest of the LoRA applies - before, Forge printed an error for each layer.
 
 The conversion matched the LoRA on its own build within 1e-5 in our CPU checks. When you can, use the LoRA made for your build, such as Kijai's `_pruned_comfy` Acc LoRAs for pruned checkpoints.
+
+On the GPU, the Acc 8-step LoRA made for the **full** build ran on the pruned W4A8 checkpoint with no full checkpoint present: the console said once that its 50 modulation layers were left out, and the clip came out clean, next to the one made with the LoRA for the pruned build:
+
+| Full-build LoRA, modulation layers left out | Pruned-build LoRA |
+| --- | --- |
+| [![Acc LoRA for the full build on the pruned checkpoint](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/musician-acc-full.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/musician-acc-full.mp4) | [![Acc LoRA for the pruned build](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/musician-acc-pruned.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/musician-acc-pruned.mp4) |
+
+*`MiniMax-H3-FL2VA-Acc-8Step_comfy` (left) and `MiniMax-H3-FL2VA-Acc-8Step_pruned_comfy` (right) on `minimax_h3_fl2va_pruned_w4a8_mixed`, the 32B INT8 text encoder, Euler, Simple, 8 steps, CFG 1, Shift 12, 1152x768, 73 frames, seed 20261209 - the same prompt as the clips above. 141 s and 111 s on the A40, both including loading the LoRA. Click for the MP4 with sound.*
 
 ## Writing the long prompt
 
