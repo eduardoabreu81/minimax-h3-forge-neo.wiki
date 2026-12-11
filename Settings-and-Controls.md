@@ -88,11 +88,11 @@ Set it with **Live Preview Method** in Forge's settings, under the live preview 
 
 ## Output files
 
-- The MP4 is saved in the usual output folder for txt2img or img2img, named `h3-<seed>-<id>.mp4`.
+- From 0.11.0 the MP4 is saved where Forge Neo saves its own videos: the **Output directory for videos**, or the single **Output directory** when Settings sets one, in the same subfolder pattern as the images when **Save Images to Subdirectory** is on. It is named like Forge's images, the counter and then the images' file name pattern: `00042-<seed>.mp4` by default. Without the counter, a repeated name gets `-1`, `-2` instead of replacing a file. Up to 0.10.0 it went to the txt2img or img2img folder as `h3-<seed>-<id>.mp4`.
 - A `.json` file with the same name records the prompt, the negative prompt, the size, frames, sampler, schedule, steps, CFG, seed, whether sound and first/last frames were used, and the full infotext.
 - The infotext is also written into the MP4's comment field, so the settings travel with the file.
 - The video is H.264 with AAC stereo sound, written by FFmpeg.
-- With **Upscale** on, the enlarged copy is saved next to it as `h3-<seed>-<id>-upscaled.mp4`.
+- With **Upscale** on, the enlarged copy is saved next to it with `-upscaled` added to the name.
 
 ## Choosing an upscaler
 

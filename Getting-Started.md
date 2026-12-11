@@ -89,7 +89,7 @@ In the **MiniMax H3** panel keep **Output** on **Video** and **Include generated
 
 On the A40 this took **53.5 seconds** including loading the model. The first load reads about 50 GiB from disk, so it can take much longer on a slow drive; later generations reuse the loaded model.
 
-The MP4 plays in Forge's usual result area. It is saved in the txt2img (or img2img) output folder as `h3-<seed>-<id>.mp4`, with a `.json` file next to it that records the prompt and every setting. The settings are also in the MP4 itself, in its comment field.
+The MP4 plays in Forge's usual result area. From 0.11.0 it is saved where Forge Neo saves its own videos (the output directory for videos, or the single output directory when Settings sets one), named like Forge's images: `00042-123.mp4` by default, the counter and then the file name pattern from Settings. A `.json` file next to it records the prompt and every setting. The settings are also in the MP4 itself, in its comment field.
 
 ## A real clip
 

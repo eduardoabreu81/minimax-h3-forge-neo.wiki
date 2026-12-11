@@ -81,7 +81,7 @@ The extension explains what is wrong instead of failing silently. Its messages a
 | `H3 FFmpeg executable does not exist.` | The path in **Settings → MiniMax H3** is wrong. Correct it or clear it. |
 | `H3 video export failed: ...` | FFmpeg could not write the file. The message ends with FFmpeg's own error; check disk space and the output folder. |
 | The MP4 has no sound | Check that **Include generated audio** is on. Some players mute videos by default. |
-| Where is the MP4? | In the txt2img or img2img output folder, as `h3-<seed>-<id>.mp4`; the result area also says where it was saved. |
+| Where is the MP4? | From 0.11.0, in Forge Neo's videos output folder, named like the images (`00042-<seed>.mp4` by default); up to 0.10.0, in the txt2img or img2img output folder as `h3-<seed>-<id>.mp4`. The result area also says where it was saved. |
 | Generation was interrupted | No MP4 is written. The next generation works normally. |
 
 ## Memory
