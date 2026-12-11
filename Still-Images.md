@@ -16,11 +16,99 @@ Three models make stills:
 
 ## Contents
 
+- [Setting up MiniMax-H3-Image and P-H3-Image](#setting-up-minimax-h3-image-and-p-h3-image)
 - [The same prompt with each model, and two edits](#the-same-prompt-with-each-model-and-two-edits)
 - [8 megapixels: surfer and beach](#8-megapixels-surfer-and-beach)
 - [Editing with P-H3-Image: write the change in detail](#editing-with-p-h3-image-write-the-change-in-detail)
 - [H3's video checkpoint as a still model](#h3s-video-checkpoint-as-a-still-model)
 - [Speed and memory](#speed-and-memory)
+
+---
+
+## Setting up MiniMax-H3-Image and P-H3-Image
+
+Both image models are **experimental**, since 0.9.0. They make still images only, from text or edited from pictures.
+
+### Files
+
+| Model | Checkpoint (`models/Stable-diffusion`) | Text encoder (`models/text_encoder`) | VAE (`models/VAE`) |
+| --- | --- | --- | --- |
+| **MiniMax-H3-Image** | `minimax_h3_image_pruned_*` from [Comfy-Org/MiniMax-H3-Image](https://huggingface.co/Comfy-Org/MiniMax-H3-Image/tree/main): bf16, int8_convrot or w4a8 | H3's own `qwen3vl_32b_minimax_h3_int8_convrot`, the same file as for video | `minimax_h3_image_vae_fp16`, from the same repository |
+| **P-H3-Image** | `p-h3-image_*` from [PrunaAI/P-H3-Image-Comfy](https://huggingface.co/PrunaAI/P-H3-Image-Comfy/tree/main): bf16, int8_convrot or w4a8; or H3's FL2VA checkpoint with `p-h3-image_lora_bf16` | its own Qwen3-VL 4B text encoder from the same repository: bf16, int8_convrot or w4a8 | its own VAE from the same repository: bf16 or int8_convrot |
+
+No video VAE and no audio VAE: the image models do not use them.
+
+- MiniMaxAI's original image VAE (`vae/diffusion_pytorch_model.safetensors` in [MiniMaxAI/MiniMax-H3-Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image)) has the same tensors and works too. MiniMaxAI's original `transformer/` folder is split into several files and cannot be selected: use Comfy-Org's single file.
+- The NVFP4 text encoder is refused, as for H3 ([Troubleshooting](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Troubleshooting#selecting-the-model)).
+- Other files that work: Wan2GP's checkpoints, image VAE and int8 text encoder ([Wan2GP Files and Faster Stills](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Wan2GP-Files-and-Faster-Stills)), a small Qwen 3.5 with its key in place of either text encoder ([Smaller Text Encoders](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Smaller-Text-Encoders)), and two cleaner decoders for MiniMax-H3-Image ([Image Decoders](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Image-Decoders)).
+
+### Presets
+
+| UI preset | Sampler | Schedule type | Steps | CFG | Size |
+| --- | --- | --- | ---: | ---: | --- |
+| **MiniMax-H3-Image** (**h3i** on an older Forge Neo) | H3-Image LCM | Simple | 6 | 1 | 2048x2048 |
+| **P-H3-Image** (**ph3** on an older Forge Neo) | Euler | not used | 8 | 1 | 2048x2048 |
+
+Neither preset has a Shift slider. Forge Neo keeps a checkpoint and a **VAE / Text Encoder** selection for each preset: select the files once in each one, and from then on switching between **MiniMax H3**, **P-H3-Image** and **MiniMax-H3-Image** switches the files too. The presets show in Forge's **Preset Editor** (Settings > System), where you can change them. A preset is a convenience: the files you select decide which model runs.
+
+### How the extension tells them apart
+
+- **By the files.** P-H3-Image's checkpoint cannot be told from H3's, so the text encoder and VAE selected under **VAE / Text Encoder** decide. MiniMax-H3-Image's checkpoint has no audio stream, and its VAE's decoder is half as wide as P-H3-Image's.
+- The **Components** section of the MiniMax H3 panel shows **Mode: MiniMax-H3-Image** or **Mode: P-H3-Image**, and the infotext records `H3 Variant`.
+- Mixing P-H3-Image's files with H3's, or adding H3's video or audio VAE to an image model, is refused with a message that says what to deselect.
+- With MiniMax-H3-Image, **P-H3-Image's text encoder** (about 5 GB in INT8, against 25.3 GiB for H3's) and **P-H3-Image's VAE** are accepted in place of its own, as experiments; the console and the infotext (`H3 Experimental`) say so. Both come from [aoleg's fork](https://github.com/aoleg/pruna-P-H3-Image-forge-neo).
+- **Output** is set to **Still image** by itself and locked while these files are selected; an API request that asks for Video gets a still too.
+
+### Editing
+
+- In **img2img**, the input image is `<Picture 1>` and the **ImageStitch Integrated** gallery holds the next ones: up to **16** pictures in all for MiniMax-H3-Image, **9** for P-H3-Image. Name them in the prompt: "put the hat from `<Picture 2>` on the man in `<Picture 1>`".
+- **MiniMax-H3-Image** gets the pictures before the prompt, labelled `Picture 1:`, `Picture 2:` as ComfyUI does, and the prompt as you wrote it. Its text encoder sees each picture at 1024 pixels on the short side, its VAE at 1024 to 2048, whatever the picture's size.
+- **P-H3-Image:** an instruction that does not start with `Edit <Picture` is sent as `Edit <Picture 1>. ` followed by your text, as in PrunaAI's workflow. Describe the result in detail: see [Editing with P-H3-Image](#editing-with-p-h3-image-write-the-change-in-detail).
+- The guide, the Fun ControlNet and reference videos and audio are refused with the image models.
+- **Snapback** (0.13.0): with aoleg's stand-alone [Snapback](https://github.com/aoleg/sd-forge-neo-Snapback) extension installed, an edit of `<Picture 1>` gets the parts it did not change put back from the original, pixel for pixel, so a chain of edits does not drift. It applies when the input image has the proportions of the output (within 2%), with both image models; Snapback's own settings decide the rest. An H3 edit comes back zoomed by 0.5 to 0.8% about the centre, so Snapback lines the two pictures up before comparing them. Checked on the CPU.
+
+### Samplers and schedules
+
+**MiniMax-H3-Image** carries six output heads, one for each stretch of the denoising. Its default, **H3-Image LCM** on **Simple** at **6 steps**, follows the grid the checkpoint declares for them (MiniMax's published one when a file has none) and is MiniMax's own recipe. LCM adds fresh noise after each step, so the picture comes out clean where Euler leaves speckle at the grid's last step.
+
+For **Euler** and **Heun**, the **Schedule type** list adds four schedules, each ending at a noise level of 0.42 or above, where the picture stays clean (from aoleg's same-seed tests, [#8](https://github.com/eduardoabreu81/minimax-h3-forge-neo/issues/8)):
+
+| Schedule type | Result |
+| --- | --- |
+| **H3-Image 8-step** | The crispest; followed a long description a little more closely in our tests |
+| **H3-Image 8-step softer** | Between the 8-step and P-H3-Image's grid on sharpness and fine grain |
+| **H3-Image 6-step** | The checkpoint's own grid, with its last step lifted |
+| **P-H3-Image** | P-H3-Image's grid, softer still |
+
+Forge's own schedules follow the checkpoint's grid too, and each step blends the heads of the stretches it spans. There is no flow shift and no CFG: MiniMax's own servers accept only 6 steps and guidance 1. The infotext's `H3 Sigmas` names the schedule used.
+
+**LCM noise** (0.13.0): **Settings → MiniMax H3 → [H3] LCM noise, first step** and **[H3] LCM noise, last step**, 1.10 and 0.90 by default, from 0.5 to 2.0, set how much fresh noise the H3-Image LCM sampler adds between steps: higher adds fine texture, lower smooths. The steps between run linearly from one value to the other. The infotext records values other than the defaults, and pasting it sets them back. Other samplers do not use them.
+
+**P-H3-Image** always samples on its own grid (read off the same curve for another step count), whatever the Schedule type, with both flow shifts at 1, whatever the Shift and Audio shift sliders. Use Euler, 8 steps, CFG 1.
+
+### Blank reference (experimental)
+
+A **Blank reference** section in the MiniMax H3 panel (0.12.0), for MiniMax-H3-Image in text to image: the model gets a black 1024x1024 picture as `<Picture 1>`, as if for an edit, without editing anything. **From** and **to** set the part of the denoising that sees it, in percent; each sixth is one of the model's six steps, at any step count or schedule.
+
+- The default, **33 to 100**, keeps the composition of the plain prompt, and in aoleg's tests at 16 MP gave about 12% less pixel-level grit and a little more colour.
+- **0 to 100** gives denser colour and deeper shadows, but changes the composition as another seed would.
+- With the blank reference, aoleg found LCM noise at 1.2 and 0.9 gave the least grit.
+- The infotext records the range (or `off`), and pasting it sets the panel back; an infotext made before 0.12.0 leaves the panel as it is.
+- An edit keeps its own pictures and does not use it; nor do P-H3-Image and H3. With a [Plato's Key](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Smaller-Text-Encoders) the text encoder does not see the picture, but the checkpoint still does.
+
+From [aoleg's fork](https://github.com/aoleg/pruna-P-H3-Image-forge-neo), whose tests the numbers above come from. Checked on the CPU, not yet on a GPU with this extension.
+
+### Sizes
+
+- **MiniMax-H3-Image:** MiniMax gives a working range of about 4 to 20 megapixels, best around 16 MP: 4096x4096, 4736x3552, 5472x3072, 6272x2688. A smaller size is generated on a 4 MP canvas and scaled down ([Below 4 MP](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Wan2GP-Files-and-Faster-Stills#below-4-mp)). The VAE decodes in 256-pixel tiles, as MiniMax's configuration does.
+- **P-H3-Image:** up to about 8 megapixels; 2048x2048 is its preset size.
+- Forge's Width and Height sliders usually stop at 2048: [Resolution Plus](https://github.com/eduardoabreu81/sd-resolution-plus-neo) raises them to 8192.
+
+### Not included
+
+- The **prompt expanders**: MiniMax-H3-Image-PE, the Qwen 3.5 9B Comfy-Org suggests, and PrunaAI's 9B prompt upsampler. Write the long description yourself, or let [Prompt Refiner](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Wan2GP-Files-and-Faster-Stills#writing-the-long-prompt) write it.
+- ComfyUI's attention choice stored in the int8 MiniMax-H3-Image checkpoint (`comfy_attention.config`) is dropped at load: Forge's own attention runs.
+- P-H3-Image's int8 and w4a8 text encoders store the word table in ConvRot INT8; it is turned back into a plain bf16 table when it loads (about 0.8 GB).
 
 ---
 

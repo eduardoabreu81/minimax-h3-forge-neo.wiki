@@ -4,7 +4,7 @@ How version 0.6.0 runs MiniMax H3 inside Forge Neo. For everyday use, see [Getti
 
 ## Overview
 
-Forge Neo itself loads the H3 checkpoint, text encoder and both VAEs with its own loader, samples with its own samplers and schedules, and manages memory as it does for any model. The extension teaches Forge what H3 is, at runtime, and writes the MP4 with sound at the end. It installs no Python packages and **changes no Forge Neo file**: everything is added by hooks when the extension starts, and anything that is not H3 goes through Forge's original code untouched.
+Forge Neo itself loads the H3 checkpoint, text encoder and both VAEs with its own loader, samples with its own samplers and schedules, and manages memory as it does for any model. The extension teaches Forge what H3 is, at runtime, and writes the MP4 with sound at the end. It installs no Python packages - except `imageio-ffmpeg`, and only on a machine with no FFmpeg - and **changes no Forge Neo file**: everything is added by hooks when the extension starts, and anything that is not H3 goes through Forge's original code untouched.
 
 The H3 implementation is a port of ComfyUI's (revision `e9027f2`), following the pattern of the [Qwen-Image 2.1 extension](https://github.com/eduardoabreu81/qwen2.1-forge-neo) for how Forge Neo's internals are used.
 
@@ -96,14 +96,16 @@ At startup, before hooking anything, the extension checks that the running Forge
 | Python / Torch | 3.13 / 2.13 with CUDA 13.0 |
 | comfy-kitchen | 0.2.37, CUDA backend |
 | Attention | PyTorch SDPA |
-| Port source | ComfyUI `e9027f2` |
-| Model files | Comfy-Org/MiniMax-H3 `e5eb578`, MiniMaxAI/MiniMax-H3 `42ed227` |
+| Port source | ComfyUI `e9027f2` for H3: `comfy/ldm/minimax/`, `comfy/text_encoders/minimax.py`, `comfy/model_base.py` (`MiniMaxH3`), `comfy_extras/nodes_minimax_h3.py` |
+| Port source, P-H3-Image | ComfyUI `0decb39`: `PH3ImageQwen3VL` and `TextConnector` (`comfy/text_encoders/minimax.py`), `PH3ImageVAE` (`comfy/ldm/minimax/vae.py`), `comfy/sd.py`, `PH3ImageConditioning` (`comfy_extras/nodes_minimax_h3.py`) |
+| Port source, MiniMax-H3-Image | ComfyUI `ede4e5f`: `MiniMaxH3ImageModel` and the output-head grid (`comfy/ldm/minimax/model.py`), `comfy/ldm/minimax/sampling.py`, `MiniMaxH3ImageVAE` (`comfy/ldm/minimax/vae.py`), `picture_label` (`comfy/text_encoders/minimax.py`), `MiniMaxH3ImageConditioning` (`comfy_extras/nodes_minimax_h3.py`) |
+| Model files | Comfy-Org/MiniMax-H3 `e5eb578`, MiniMaxAI/MiniMax-H3 `42ed227`; PrunaAI/P-H3-Image and P-H3-Image-Comfy (configs, workflows and file headers, read on 8 November 2026); MiniMaxAI/MiniMax-H3-Image and Comfy-Org/MiniMax-H3-Image (configs, README and file headers, read on 10 November 2026) |
 
 ## Tests
 
 101 CPU tests run without a GPU or model weights:
 
-- the DiT, text encoder and VAE layouts against the real tensor names and shapes of nine published files (headers only);
+- the DiT, text encoder and VAE layouts against the real tensor names and shapes of nine published files (headers only); later versions add the headers of eight P-H3-Image and five MiniMax-H3-Image files (`tests/fixtures/*_headers.json.gz`, no weights);
 - toy-sized forward passes of both modulation forms, the packed sequence against the per-stream forward, masked rows, and the VAE frame grid and audio rate;
 - keyframe tokens and condition rows, reference sizes, order and limits;
 - Forge's generation order replayed with stand-ins and the real engine at toy size: txt2img, img2img, last frame, both, and the refusals;

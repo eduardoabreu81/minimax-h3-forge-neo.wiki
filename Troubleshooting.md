@@ -19,6 +19,8 @@ The extension explains what is wrong instead of failing silently. Its messages a
 | `Select the H3 text encoder in Forge's VAE / Text Encoder field.` (or video VAE, audio VAE) | Select all three components under **VAE / Text Encoder**. |
 | `More than one H3 ... is selected.` | Keep only one text encoder, one video VAE and one audio VAE. |
 | `Unrecognized H3 component: <file>` | A selected module is not an H3 file (for example a VAE from another model). Deselect it. |
+| `P-H3-Image and MiniMax H3 components are mixed` | Select either P-H3-Image's text encoder and VAE, or H3's text encoder, video VAE and audio VAE. See [Setting up MiniMax-H3-Image and P-H3-Image](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Still-Images#setting-up-minimax-h3-image-and-p-h3-image). |
+| `MiniMax-H3-Image does not take the ...` / `The MiniMax-H3-Image diffusion model needs its own image VAE` | With a MiniMax-H3-Image checkpoint select only H3's text encoder (or P-H3-Image's) and `minimax_h3_image_vae_fp16`: no video VAE, no audio VAE. |
 | `The selected checkpoint is not a recognized H3 diffusion model.` | The checkpoint is not H3, or uses a format that is not supported. |
 | `The NVFP4 AWQ text encoder does not encode prompts correctly in Forge Neo yet.` | Use `qwen3vl_32b_minimax_h3_int8_convrot`, or the INT4 text encoder for a smaller file. |
 | `<file>: llama.cpp GGUF text encoders keep the vision part in a separate file, which H3 cannot load.` | Use [unsloth's GGUF text encoder](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Models#text-encoders), which carries it inside, or a safetensors one: the INT8, or the [INT4](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Models#smaller-set-for-24-gb-and-16-gb-cards) for less RAM. |
@@ -45,7 +47,7 @@ The extension explains what is wrong instead of failing silently. Its messages a
 | `H3 currently supports Batch Count = 1.` | Set Batch Count to 1; Frames sets the length. |
 | `Disable Hires. fix for H3 generation.` / `Disable Restore faces for H3 generation.` | Turn them off. |
 | `Disable variation seed and seed resize for H3.` | Turn off the extra seed options. |
-| `Select Script: None for H3 generation.` | Generation scripts are not supported with H3 yet. |
+| `Forge's scripts (X/Y/Z plot, Prompts from file...) work with H3 still images only for now. For video, select Script: None.` | Set the Script dropdown to None for a video. |
 | `H3 inpainting is not implemented.` | Remove the mask; use the plain img2img image input. |
 | `Add an input image for H3 image-to-video: it becomes the first frame.` | In img2img, add a picture, or use txt2img. |
 | `H3 does not take the latent upscale resize mode.` | Choose another **Resize mode** in img2img. |
@@ -75,7 +77,7 @@ The extension explains what is wrong instead of failing silently. Its messages a
 
 | Message or symptom | What to do |
 | --- | --- |
-| `FFmpeg is missing.` | The automatic install did not work (the console says why when Forge starts). Restart Forge with internet access, install FFmpeg and make sure it is on the `PATH`, or set **H3 FFmpeg executable** in **Settings → MiniMax H3**. |
+| `FFmpeg is missing.` | The automatic install did not work (the console says why when Forge starts), or Forge was started with `--skip-install`, which skips it. Restart Forge with internet access, install FFmpeg and make sure it is on the `PATH`, or set **H3 FFmpeg executable** in **Settings → MiniMax H3**. |
 | `H3 FFmpeg executable does not exist.` | The path in **Settings → MiniMax H3** is wrong. Correct it or clear it. |
 | `H3 video export failed: ...` | FFmpeg could not write the file. The message ends with FFmpeg's own error; check disk space and the output folder. |
 | The MP4 has no sound | Check that **Include generated audio** is on. Some players mute videos by default. |

@@ -1,6 +1,6 @@
 # Models
 
-H3 needs four parts: the **checkpoint** (the diffusion model), the **text encoder** (Qwen3-VL 32B), the **video VAE** and the **audio VAE**. This page lists the files that were checked, where they go and what is not supported yet.
+H3 needs four parts: the **checkpoint** (the diffusion model), the **text encoder** (Qwen3-VL 32B), the **video VAE** and the **audio VAE**. This page lists the files that were checked, where they go and what is not supported yet. The image models, MiniMax-H3-Image and P-H3-Image, have files of their own: see [Setting up MiniMax-H3-Image and P-H3-Image](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Still-Images#setting-up-minimax-h3-image-and-p-h3-image).
 
 The extension recognizes files by their **tensor layout and quantization**, not by their name. A file called H3 on Civitai or Hugging Face may still be another architecture or format; if the extension cannot use a file, it says so instead of generating garbage.
 

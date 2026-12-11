@@ -59,7 +59,7 @@ The panel shows up below the generation settings when an H3 checkpoint is select
 
 | Control | What it does |
 | --- | --- |
-| **Output** (txt2img) | **Video** writes an MP4. **Still image** returns a single picture, the first frame of a short 5-frame generation, as a PNG. |
+| **Output** | **Video** writes an MP4. **Still image** returns a single picture as a PNG: a true single frame, with any H3 checkpoint, so the same seed gives another picture than the 5-frame still of older versions. In img2img, with Still image, the input image and the ImageStitch gallery are reference pictures (`<Picture 1>`, `<Picture 2>`...) for an edit, not a first or last frame. With MiniMax-H3-Image and P-H3-Image, Output is set to Still image by itself. |
 | **Include generated audio** | On: the MP4 has stereo sound. Off: the MP4 has no audio track. H3 always computes picture and sound together, so turning it off does not make generation faster. |
 | **Audio shift** | The flow shift of the sound, 3 by default (as in ComfyUI). Other values give another take of the same sound: at 6 the same line was delivered with a different rhythm, with a pause after the first words, and a little louder. Neither is better; try both. Values other than 3 are saved in the infotext. |
 | **Soundtrack** | The MP4's sound: **Generated** (H3's own), or the original sound of the **Guide**, the **Control video** or **Reference video 1**. See [Reference Videos and Sound](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Videos-and-Sound#soundtrack). |
@@ -121,7 +121,7 @@ The ESRGAN clip was made in Forge on an A40; the 4x-UltraSharp and RealESRGAN on
 
 - **Hires. fix** with H3 video, **Restore faces**, **inpainting** (img2img masks), variation seed and seed resize
 - Batch Count above 1 (Frames sets the length instead)
-- Generation **scripts** (the Script dropdown must be None)
+- Generation **scripts** (X/Y/Z plot, Prompts from file...) for video: they work with still images only, so set the Script dropdown to None for a video
 - The **Just resize (latent upscale)** resize mode in img2img
 - First or last frame with **Still image** output
 

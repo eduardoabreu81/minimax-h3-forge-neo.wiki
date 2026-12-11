@@ -7,13 +7,13 @@ This guide takes you from a working Forge Neo to your first H3 video. It describ
 | | |
 | --- | --- |
 | **Forge Neo** | The `neo` branch at revision `d70373e` (3 October 2026) or later, which ships comfy-kitchen 0.2.37. Tested with Python 3.13 and Torch 2.13 with CUDA 13.0. |
-| **FFmpeg** | Writes the MP4. If your machine has none, the extension installs it when Forge starts. To use your own, keep it on the `PATH` or set its path in **Settings → MiniMax H3**. |
+| **FFmpeg** | Writes the MP4. If your machine has none on the `PATH`, the extension installs the `imageio-ffmpeg` package into Forge's Python environment when Forge starts (about 30 MB, internet needed once). To use your own, keep it on the `PATH` or set the full path of the executable in **Settings → MiniMax H3**. Forge started with `--skip-install` installs nothing. |
 | **Disk** | About 50 GiB for the four model files (about 31 GiB with the [smaller set](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Models#smaller-set-for-24-gb-and-16-gb-cards)), plus 1.8 GiB per turbo LoRA. |
 | **System RAM** | Forge keeps the checkpoint, text encoder and both VAEs in RAM. On a 48 GB card the INT8 set peaked at about 46 GiB; on a 24 GB card the smaller set used about 35 GB and the INT8 checkpoint with the INT4 text encoder about 67 GB. |
 | **GPU** | Tested on an NVIDIA A40 (48 GB) and an RTX 4090 (24 GB). On the 4090, Forge's own offloading ran 10-second clips with every tested file; the [smaller set](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Models#smaller-set-for-24-gb-and-16-gb-cards) is the fastest there. A 16 GB card with 32 GB of RAM works with the smaller set and Forge's `--cuda-malloc` flag ([16 GB Cards](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/16-GB-Cards)); we have not tested cards under 16 GB, but [Signal Flag "Z"](https://www.youtube.com/watch?v=eBVHwCJ0DgQ) ran a short clip on a 12 GB RTX 4070 Ti ([16 GB Cards](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/16-GB-Cards#under-16-gb)). |
 
 > [!NOTE]
-> The extension adds no Python packages to Forge Neo. If you used version 0.1.2, the DiffSynth packages and the `models/H3/processor` folder it installed are no longer used; they do not affect anything and can stay.
+> The only Python package the extension may add to Forge Neo is `imageio-ffmpeg`, and only when the machine has no FFmpeg. If you used version 0.1.2, the DiffSynth packages and the `models/H3/processor` folder it installed are no longer used; they do not affect anything and can stay. The original MiniMax VAEs used with 0.1.2 still work, so there is no need to download Comfy-Org's VAEs if you have them.
 
 ## Install the extension
 
@@ -25,6 +25,8 @@ This guide takes you from a working Forge Neo to your first H3 video. It describ
    - `[MiniMax H3] This Forge Neo is too old for the extension` - nothing was changed and the extension stays off. Update Forge Neo (`git pull` on the `neo` branch) and restart; the lines below the message say what is missing.
 
 ## Download the model files
+
+This section is for the **H3 video** model. For the image models, MiniMax-H3-Image and P-H3-Image, see [Setting up MiniMax-H3-Image and P-H3-Image](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Still-Images#setting-up-minimax-h3-image-and-p-h3-image).
 
 H3 is split into four files. All four are needed, from the [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3/tree/e5eb578a89295337b8ff433a035929ce0279e0b6) repository:
 
