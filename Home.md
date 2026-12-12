@@ -34,6 +34,7 @@ Generate **videos with sound** with [MiniMax H3](https://github.com/MiniMax-AI/M
 | Which files and settings | The [Overview](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Overview) rates every tested option from 1 to 5 |
 | See what it can do | [Examples](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples), what went wrong in [Bloopers](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Bloopers), and every test clip in [All Generations](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/All-Generations) |
 | Something went wrong | [Troubleshooting](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Troubleshooting) |
+| What changed in each version | [Changelog](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Changelog) |
 
 ## What to expect
 
