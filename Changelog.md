@@ -2,6 +2,10 @@
 
 See also the [releases](https://github.com/eduardoabreu81/minimax-h3-forge-neo/releases).
 
+## v0.15.1 - Ready For Forge Neo's Own MiniMax-H3
+
+- **Ready for Forge Neo's own MiniMax-H3 support** - Forge Neo is getting built-in MiniMax-H3 support ([#1715](https://github.com/Haoming02/sd-webui-forge-classic/pull/1715)). Once it lands, your H3, P-H3-Image and MiniMax-H3-Image checkpoints keep loading through the extension, so I2V, FL2V, Ref2VA, Fun Control, the alternative formats and every other extension option stay available instead of the checkpoint failing to load or silently losing them
+
 ## v0.15.0 - Forge Neo's New Presets
 
 - **Works with Forge Neo's new UI presets** - after Forge Neo's [presets update](https://github.com/Haoming02/sd-webui-forge-classic/pull/1680) the extension stayed disabled; it now loads on the new Forge Neo and on older ones. The presets are now called **MiniMax H3**, **P-H3-Image** and **MiniMax-H3-Image**, and show in Forge's **Preset Editor** (Settings > System), where you can change them
