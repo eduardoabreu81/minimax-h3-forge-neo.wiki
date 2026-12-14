@@ -22,7 +22,7 @@ The extension explains what is wrong instead of failing silently. Its messages a
 | `P-H3-Image and MiniMax H3 components are mixed` | Select either P-H3-Image's text encoder and VAE, or H3's text encoder, video VAE and audio VAE. See [Setting up MiniMax-H3-Image and P-H3-Image](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Still-Images#setting-up-minimax-h3-image-and-p-h3-image). |
 | `MiniMax-H3-Image does not take the ...` / `The MiniMax-H3-Image diffusion model needs its own image VAE` | With a MiniMax-H3-Image checkpoint select only H3's text encoder (or P-H3-Image's) and `minimax_h3_image_vae_fp16`: no video VAE, no audio VAE. |
 | `The selected checkpoint is not a recognized H3 diffusion model.` | The checkpoint is not H3, or uses a format that is not supported. |
-| `The NVFP4 AWQ text encoder does not encode prompts correctly in Forge Neo yet.` | Use `qwen3vl_32b_minimax_h3_int8_convrot`, or the INT4 text encoder for a smaller file. |
+| `The NVFP4 AWQ text encoder does not encode prompts correctly in Forge Neo.` | Use `qwen3vl_32b_minimax_h3_int8_convrot`, or the INT4 text encoder for a smaller file. |
 | `<file>: llama.cpp GGUF text encoders keep the vision part in a separate file, which H3 cannot load.` | Use [unsloth's GGUF text encoder](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Models#text-encoders), which carries it inside, or a safetensors one: the INT8, or the [INT4](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Models#smaller-set-for-24-gb-and-16-gb-cards) for less RAM. |
 | `<file> uses GGUF types Forge Neo cannot dequantize (IQ1_S...)` | Forge Neo reads GGUF builds from Q2_K to Q8_0, not the IQ ones. Pick a Q-type build. |
 | `<file>: GGUF is supported for the H3 diffusion model and text encoder only.` | A GGUF VAE was selected; use the safetensors VAEs. |
@@ -44,15 +44,15 @@ The extension explains what is wrong instead of failing silently. Its messages a
 | --- | --- |
 | `H3 width and height must be multiples of 32, at least 64.` | Use sizes like 640×384, 1152×768 or 576×1024. |
 | `H3 Frames must follow 17n + 5, from 5 to 362` | Use the Frames slider, which moves in steps of 17 (22, 73, 124, 158 ...). |
-| `H3 currently supports Batch Count = 1.` | Set Batch Count to 1; Frames sets the length. |
-| `Disable Hires. fix for H3 generation.` / `Disable Restore faces for H3 generation.` | Turn them off. |
+| `H3 makes one video per run: set Batch Count to 1.` | Set Batch Count to 1; Frames sets the length. |
+| `Disable Hires. fix for H3 video generation.` / `Disable Restore faces for H3 generation.` | Turn them off. |
 | `Disable variation seed and seed resize for H3.` | Turn off the extra seed options. |
-| `Forge's scripts (X/Y/Z plot, Prompts from file...) work with H3 still images only for now. For video, select Script: None.` | Set the Script dropdown to None for a video. |
-| `H3 inpainting is not implemented.` | Remove the mask; use the plain img2img image input. |
-| `Add an input image for H3 image-to-video: it becomes the first frame.` | In img2img, add a picture, or use txt2img. |
+| `Forge's scripts (X/Y/Z plot, Prompts from file...) work with H3 still images. For video, select Script: None.` | Set the Script dropdown to None for a video. |
+| `H3 does not inpaint: remove the mask and use the plain img2img image input.` | Remove the mask; use the plain img2img image input. |
+| `Add an input image for H3 in img2img: it becomes the first frame.` | In img2img, add a picture, or use txt2img. |
 | `H3 does not take the latent upscale resize mode.` | Choose another **Resize mode** in img2img. |
 | `The img2img input image did not reach H3.` | Set **Settings → VAE → VAE for Encoding** to **Full** and check the console for an earlier error. |
-| `H3 Still image does not take a first or last frame yet.` | Choose **Video**, or turn off ImageStitch Integrated. |
+| `H3 Still image takes reference pictures, not a first or last frame.` | Choose **Video**, or turn off ImageStitch Integrated. |
 | `the prompt is longer than the text encoder accepts` | Shorten the prompt. |
 | `FastH3 checkpoint: use 8 steps and Shift 10; turn on Sparse Attention Integrated for its VSA attention` (console) | A reminder, not an error. |
 | `Sparse Attention Integrated: H3 sparse attention (...)` (console) | H3's own sparse attention is in use. With **Verbose** on, each block reports whether it ran sparse or dense and why. |
