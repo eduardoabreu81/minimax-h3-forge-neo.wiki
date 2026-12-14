@@ -113,7 +113,7 @@ The **Upscale** list holds Forge's own upscalers, plus any model you put in `mod
 - For a **clean** enlargement with no invented detail, use **Lanczos**.
 - Model upscalers take time: ESRGAN needed about 4 seconds per frame on an A40 (5 minutes for a 3-second 1152×768 clip, 2×). Lanczos is instant.
 
-The ESRGAN clip was made in Forge on an A40; the 4x-UltraSharp and RealESRGAN ones with the same models and the same steps (4× by the model, then Lanczos down to 2×), outside Forge. A two-stage "hires fix" for video, which enlarges the clip with H3 itself and keeps the detail consistent across frames, is on the [roadmap](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Roadmap).
+The ESRGAN clip was made in Forge on an A40; the 4x-UltraSharp and RealESRGAN ones with the same models and the same steps (4× by the model, then Lanczos down to 2×), outside Forge.
 
 ## Not available with H3
 
@@ -124,8 +124,6 @@ The ESRGAN clip was made in Forge on an A40; the 4x-UltraSharp and RealESRGAN on
 - Generation **scripts** (X/Y/Z plot, Prompts from file...) for video: they work with still images only, so set the Script dropdown to None for a video
 - The **Just resize (latent upscale)** resize mode in img2img
 - First or last frame with **Still image** output
-
-A two-stage "hires fix" for video (a quick low-resolution pass, then a latent upscale and a short refinement) is the next big feature on the [roadmap](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Roadmap).
 
 ## Settings tab
 

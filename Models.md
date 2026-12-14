@@ -83,7 +83,7 @@ Swap the checkpoint and the text encoder; the VAEs stay the same. Tested on an R
 | [`p-h3-image_text_encoder_int8_convrot`](https://huggingface.co/PrunaAI/P-H3-Image-Comfy/blob/main/text_encoders/p-h3-image_text_encoder_int8_convrot.safetensors) (PrunaAI), with the **video** checkpoints | 5.1 GB | **Works, experimental** (0.14.0): P-H3-Image's 4B in place of the 32B for H3 video, as Wan2GP offers. See [Wan2GP Files and Faster Stills](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Wan2GP-Files-and-Faster-Stills#p-h3-images-text-encoder-for-video). |
 | Qwen 3.5 2B, 4B, 9B or Qwen 3.8 27B with its Plato's Key (Comfy-Org, Alissonerdx) | 4.5-17.3 GB | **Works, experimental** (0.10.0): a smaller language model and a key file in place of the 32B, also for MiniMax-H3-Image and P-H3-Image. See [Smaller Text Encoders](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Smaller-Text-Encoders). |
 
-The text encoder only runs while the prompt is encoded, so its precision does not change the speed of a clip; it changes the system RAM. Forge keeps it in RAM with the checkpoint. Loading it only while the prompt is encoded is on the [roadmap](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Roadmap).
+The text encoder only runs while the prompt is encoded, so its precision does not change the speed of a clip; it changes the system RAM. Forge keeps it in RAM with the checkpoint.
 
 ## VAEs
 

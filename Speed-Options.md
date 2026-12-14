@@ -186,5 +186,3 @@ Time grows faster than the clip: every frame attends to every other frame and to
 - Use **73 frames** (3 seconds) until the prompt works, then go longer.
 - Use a smaller size for drafts, but not below 544p with a turbo LoRA.
 - Keep the seed, and change one thing at a time.
-
-A two-stage workflow (a quick low-resolution draft, then a latent upscale and a short refinement) is the next big feature on the [roadmap](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Roadmap).

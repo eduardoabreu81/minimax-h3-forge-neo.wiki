@@ -34,7 +34,6 @@
 - [Performance and Memory](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Performance-and-Memory)
 - [Troubleshooting](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Troubleshooting)
 - [Technical Details](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Technical-Details)
-- [Roadmap](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Roadmap)
 - [Changelog](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Changelog)
 
 [Repository](https://github.com/eduardoabreu81/minimax-h3-forge-neo) · [Issues](https://github.com/eduardoabreu81/minimax-h3-forge-neo/issues)

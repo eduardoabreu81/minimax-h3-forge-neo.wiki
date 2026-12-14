@@ -200,5 +200,5 @@ Each picture adds tokens to the prompt and to the sequence the model attends to:
 
 ## Not yet supported
 
-- **Reference videos and audio** (`<Video N>`, `<Audio N>`): Ref2VA also takes up to 3 video clips and 3 audio clips as references. Only pictures are supported for now; see the [roadmap](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Roadmap).
+- **Reference videos and audio** (`<Video N>`, `<Audio N>`): Ref2VA also takes up to 3 video clips and 3 audio clips as references. The extension takes pictures only.
 - **Still image** output with reference pictures is accepted but has not been tested.
