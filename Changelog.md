@@ -2,6 +2,10 @@
 
 See also the [releases](https://github.com/eduardoabreu81/minimax-h3-forge-neo/releases).
 
+## v0.15.2 - Clearer Messages
+
+- **Error messages say what to do, without promises** - Batch Count above 1, a mask in img2img and the NVFP4 AWQ text encoder now get a plain message with the fix ("H3 makes one video per run: set Batch Count to 1", "H3 does not inpaint: remove the mask..."), instead of "currently", "not implemented" or "yet"
+
 ## v0.15.1 - Ready For Forge Neo's Own MiniMax-H3
 
 - **Ready for Forge Neo's own MiniMax-H3 support** - Forge Neo is getting built-in MiniMax-H3 support ([#1715](https://github.com/Haoming02/sd-webui-forge-classic/pull/1715)). Once it lands, your H3, P-H3-Image and MiniMax-H3-Image checkpoints keep loading through the extension, so I2V, FL2V, Ref2VA, Fun Control, the alternative formats and every other extension option stay available instead of the checkpoint failing to load or silently losing them
