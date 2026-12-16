@@ -1,6 +1,6 @@
 # Writing prompts
 
-H3 reads plain natural language through a large vision-language text encoder, and it was trained on long, detailed descriptions in a few fixed layouts. Plain prose works, and every tip on this page applies to it; the model's own layouts work best. The extension passes the prompt to the model unchanged, with no template added.
+H3 reads plain natural language through a large vision-language text encoder, and it was trained on long, detailed descriptions in a few fixed layouts. Plain prose works, and every tip on this page applies to it; the model's own layouts work best. The extension passes the prompt to the model as you wrote it; with a first or last frame it puts MiniMax's instruction line in front, unless you turn that off.
 
 ## The model's layouts
 
@@ -14,7 +14,7 @@ MiniMax publishes the layouts H3 was trained with in two guides: the [video prom
 | A video that ends on a picture | Instruction line C, then the three fields |
 | A video from [reference pictures](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Pictures) | Six sections, starting with `subject_definitions:` |
 
-The instruction lines, exactly as the guide gives them:
+From 0.16.0 the extension adds the right instruction line by itself on Forge Neo, with the shot and the length filled in (**Add MiniMax's frame instruction to the prompt**, in the MiniMax H3 panel). Write it yourself only through the API, or on reForge. The lines, exactly as the guide gives them:
 
 ```text
 A: For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
@@ -54,7 +54,7 @@ Pictures are numbered as the model expects: `<Picture 1>`, `<Picture 2>` and so 
 
 ## Letting a language model write it
 
-[Prompt Refiner](https://github.com/eduardoabreu81/sd-webui-prompt-refiner), another Forge Neo extension, turns a short idea into these layouts with a text encoder you already have (P-H3-Image's 4B, or Comfy-Org's Qwen 3.5 9B): its **MiniMax H3 video** preset writes the three fields with shots, speakers and `<d>[Language] ...</d>` lines, and its **Auto** preset picks the MiniMax one when an H3 checkpoint is selected. For a first or last frame, add the instruction line above in front of its result. Read the result before generating.
+[Prompt Refiner](https://github.com/eduardoabreu81/sd-webui-prompt-refiner), another Forge Neo extension, turns a short idea into these layouts with a text encoder you already have (P-H3-Image's 4B, or Comfy-Org's Qwen 3.5 9B): its **MiniMax H3 video** preset writes the three fields with shots, speakers and `<d>[Language] ...</d>` lines, and its **Auto** preset picks the MiniMax one when an H3 checkpoint is selected. Read the result before generating.
 
 ## Tips
 

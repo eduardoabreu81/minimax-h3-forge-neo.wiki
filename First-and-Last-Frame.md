@@ -1,6 +1,6 @@
 # First and last frame
 
-H3 can start a video from a picture, end it on another picture, or both. For pictures that define a person, a place or an object instead of a frame, see [Reference Pictures](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Pictures). First and last frame work the same way Forge Neo handles Wan 2.2: the picture for the **first frame** goes in img2img, and the picture for the **last frame** goes in **ImageStitch Integrated**, which Forge Neo already has.
+H3 can start a video from a picture, end it on another picture, or both. For pictures that define a person, a place or an object instead of a frame, see [Reference Pictures](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Pictures). The picture for the **first frame** goes in img2img, and the picture for the **last frame** in the **Last frame** field of the MiniMax H3 panel (0.16.0). One image in **ImageStitch Integrated**, which Forge Neo already has, works too, as for Wan 2.2.
 
 | Input picture | Result |
 | --- | --- |
@@ -11,8 +11,10 @@ H3 can start a video from a picture, end it on another picture, or both. For pic
 | You want | Tab | First frame | Last frame |
 | --- | --- | --- | --- |
 | A video that **starts** on your picture | img2img | the img2img input image | - |
-| A video that **ends** on your picture | txt2img | - | one image in ImageStitch Integrated |
-| A video that goes **from one picture to another** | img2img | the img2img input image | one image in ImageStitch Integrated |
+| A video that **ends** on your picture | txt2img | - | the panel's **Last frame** field |
+| A video that goes **from one picture to another** | img2img | the img2img input image | the panel's **Last frame** field |
+
+The line at the top of the panel says what you are about to make, for example **Mode: First and last frame, 5.17 s**.
 
 ## First frame (img2img)
 
@@ -23,11 +25,12 @@ H3 can start a video from a picture, end it on another picture, or both. For pic
 
 **Denoising strength is not used:** H3 always generates the whole clip, and the picture is held fixed as the first frame.
 
-## Last frame (ImageStitch Integrated)
+## Last frame
 
-1. Open the **ImageStitch Integrated** section (in txt2img or img2img) and turn it on.
-2. Add **one** image to its gallery. If there are more, H3 uses the first one and says so in the console.
-3. Generate as usual.
+1. Open the **MiniMax H3** panel (in txt2img or img2img) and drop the picture in **Last frame**. The field shows with an FL2VA checkpoint and **Output: Video**.
+2. Generate as usual.
+
+Or use **ImageStitch Integrated**: turn it on and add **one** image to its gallery. If there are more, H3 uses the first one and says so in the console. When both hold a picture, the panel's field is used.
 
 In img2img the last-frame picture follows the same **Resize mode** as the first frame. With **Preserve Aspect Ratio** it is fitted like **Resize and fill**, at the size the first frame gives the video. In txt2img, which has no Resize mode, it is resized to cover the video size and cropped at the center, so use a picture with the framing you want in the video.
 
@@ -52,7 +55,7 @@ non_diegetic_music: A low, swelling string chord rises when the lamp comes on.
 
 ## Both ends
 
-Do both: the img2img picture is the first frame and the ImageStitch picture is the last. The prompt should describe how the scene gets from one to the other.
+Do both: the img2img picture is the first frame and the **Last frame** picture is the last. The prompt should describe how the scene gets from one to the other.
 
 | First frame | Last frame | Result |
 | --- | --- | --- |
@@ -60,7 +63,7 @@ Do both: the img2img picture is the first frame and the ImageStitch picture is t
 
 ## Tips
 
-- **Start the prompt with the model's instruction line.** H3 was trained with a fixed first line that says where each picture sits in the clip, for example `For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.` for a first frame. The three lines are in [Writing Prompts](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Writing-Prompts#the-models-layouts).
+- **The model's instruction line is added for you** (0.16.0). H3 was trained with a fixed first line that says where each picture sits in the clip. With **Add MiniMax's frame instruction to the prompt** on, the default, the model reads it before your prompt, which stays as you wrote it; a line already in the prompt is not repeated. In a test with the same pictures and seed, the clip was nearly the same with and without it: the action came a few frames earlier without. The infotext records the choice, and pasting the infotext of an older clip turns the box off, so the same seed gives the same clip. Requests through the API get no line. The three lines are in [Writing Prompts](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Writing-Prompts#the-models-layouts).
 - **Use the model's size.** 768 pixels on the short side (768×1152 or 1152×768) gives clean results. The same pictures at 384×576 came out distorted, especially with the turbo LoRA. Make or crop your picture to the same proportions as the video.
 - **Describe what changes, not what is already there.** The picture shows the person and the place; the prompt should say what they do, how the camera moves and what we hear. See the [bicycle and train prompts](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples#starting-from-a-picture).
 - **Any picture works,** not only frames from H3: photos and images from other models were followed with their identity and framing.
@@ -69,6 +72,7 @@ Do both: the img2img picture is the first frame and the ImageStitch picture is t
 - **Make the pictures the natural ends of the action.** The clip always lands on the last picture, so whatever does not fit is forced in: a vase held in a hand, while the prompt grew it on the blowpipe, appeared out of nowhere; a second person in the picture appeared in the clip.
 - **Check the pictures for extras.** Everything in a keyframe is kept, people and objects you did not ask for included.
 - **For both ends, keep what does not change identical.** A last frame redrawn from the first with img2img changed the tent's shape, and the clip morphed it. An image editing model that changes only the light and the person keeps the rest.
+- **Let the background move on.** When the subject travels, as on a galloping horse, the place behind it should not be the same in both pictures: the clip has to bring the old background back, and cross-fades it halfway.
 - **Give the clip time.** H3 was trained on clips of about 5 to 15 seconds. In a sub-second test (22 frames) the last frame was not reached; the tested clips with pictures are 73 frames and longer.
 - **Cost:** a first or last frame adds about 15% to the time (59.9 s → 68.9 s on a short clip); both ends 21% (72.4 s).
 - **See it go wrong:** the tent that changed shape, the vase that appeared out of nowhere and the clip too short to reach its last frame are in [Bloopers](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Bloopers).
@@ -84,7 +88,7 @@ The pictures go into both the prompt and the negative prompt, so CFG above 1 als
 
 ## Limits
 
-- **Still image** output does not take a first or last frame yet.
+- **Still image** output does not take a first or last frame.
 - The **Just resize (latent upscale)** resize mode is refused; any other resize mode works.
 - **Inpainting** (img2img masks) is not supported.
 - If the console says `The img2img input image did not reach H3`, set **Settings → VAE → VAE for Encoding** to **Full**.

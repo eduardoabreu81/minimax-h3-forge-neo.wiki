@@ -2,6 +2,16 @@
 
 See also the [releases](https://github.com/eduardoabreu81/minimax-h3-forge-neo/releases).
 
+## v0.16.0 - reForge And A Clearer Panel
+
+- **Works on reForge** - on [reForge](https://github.com/Panchovix/stable-diffusion-webui-reForge) (Gradio 6), which runs MiniMax H3 itself, the extension adds what reForge lacks: editing with MiniMax-H3-Image, P-H3-Image, motion control and inpainting, a guide voice or video, pDMD, Regenerate 2K Detail and Wan2GP's files. See [reForge](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/reForge)
+- **Edits with the seed that made the picture** - editing a picture with the same seed that generated it came out with harsh contrast and burned colours, with both image models. Any seed now gives a clean edit. **An edit made with an older version and repeated with the same settings comes out different**; pictures and videos from text stay exactly the same
+- **The panel says what you are about to make** - a line at the top, such as *Mode: First and last frame, 5.17 s*, follows the checkpoint, the pictures and the Frames slider
+- **Last frame field** - the last picture of the video has its own place in the MiniMax H3 panel, in txt2img and img2img. ImageStitch Integrated still works
+- **MiniMax's instruction line is added for you** - with a first or last frame, the model reads the line it was trained with before your prompt, which stays as you wrote it. A clip made with an older version comes out a little different with the line; a checkbox turns it off, and the infotext records it
+- **Progress inside each step** - long steps show how far they are, as *Step 3/20, block 24/50*, with no loss of speed
+- **No more out of memory on the second clip** - on a 48 GB card, a second first-and-last-frame clip in a row could stop with an out-of-memory error. The extension now keeps enough VRAM free for the pictures the text encoder reads, also with reference pictures and edits
+
 ## v0.15.2 - Clearer Messages
 
 - **Error messages say what to do, without promises** - Batch Count above 1, a mask in img2img and the NVFP4 AWQ text encoder now get a plain message with the fix ("H3 makes one video per run: set Batch Count to 1", "H3 does not inpaint: remove the mask..."), instead of "currently", "not implemented" or "yet"

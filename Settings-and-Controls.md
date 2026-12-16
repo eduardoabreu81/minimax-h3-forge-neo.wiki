@@ -59,7 +59,10 @@ The panel shows up below the generation settings when an H3 checkpoint is select
 
 | Control | What it does |
 | --- | --- |
+| **Mode** line (0.16.0) | What the current settings will make, and how long it is: **Text to video**, **First and last frame**, **References (2 pictures)**, **Still image edited from 1 picture**... with the guide and the motion control when they are set. It follows the checkpoint, the pictures and the Frames slider. |
 | **Output** | **Video** writes an MP4. **Still image** returns a single picture as a PNG: a true single frame, with any H3 checkpoint, so the same seed gives another picture than the 5-frame still of older versions. In img2img, with Still image, the input image and the ImageStitch gallery are reference pictures (`<Picture 1>`, `<Picture 2>`...) for an edit, not a first or last frame. With MiniMax-H3-Image and P-H3-Image, Output is set to Still image by itself. |
+| **Last frame** (0.16.0) | The last picture of the video, with an FL2VA checkpoint. It wins over a picture in ImageStitch Integrated. See [First and Last Frame](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/First-and-Last-Frame#last-frame). |
+| **Add MiniMax's frame instruction to the prompt** (0.16.0) | On by default. With a first or last frame, the model reads the line it was trained with before your prompt, which stays as you wrote it. Turn it off to repeat a clip made before 0.16.0. |
 | **Include generated audio** | On: the MP4 has stereo sound. Off: the MP4 has no audio track. H3 always computes picture and sound together, so turning it off does not make generation faster. |
 | **Audio shift** | The flow shift of the sound, 3 by default (as in ComfyUI). Other values give another take of the same sound: at 6 the same line was delivered with a different rhythm, with a pause after the first words, and a little louder. Neither is better; try both. Values other than 3 are saved in the infotext. |
 | **Soundtrack** | The MP4's sound: **Generated** (H3's own), or the original sound of the **Guide**, the **Control video** or **Reference video 1**. See [Reference Videos and Sound](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Videos-and-Sound#soundtrack). |
@@ -74,6 +77,12 @@ The panel shows up below the generation settings when an H3 checkpoint is select
 ## Seeds and reproducibility
 
 The seed works as usual: the same seed, prompt and settings give the same video on the same setup. The noise comes from Forge's RNG (the **Random number generator source** setting), so a seed does not give the same video as in ComfyUI. Keep the seed fixed while you compare settings.
+
+An **edit** of a still image gets noise of its own (0.16.0), so the seed that made the picture is as good as any other: see [Editing with the same seed](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Still-Images#editing-with-the-same-seed). Edits made with an older version come out different with the same settings; pictures and videos from text do not change.
+
+## Progress
+
+A step of a long clip takes many seconds, so the progress bar also counts inside it (0.16.0): **Step 3/20, block 24/50**. H3 runs its 50 blocks once per step. It costs no time: 2.10 s per step with and without it on a short clip.
 
 ## Live preview
 
@@ -124,6 +133,8 @@ The ESRGAN clip was made in Forge on an A40; the 4x-UltraSharp and RealESRGAN on
 - Generation **scripts** (X/Y/Z plot, Prompts from file...) for video: they work with still images only, so set the Script dropdown to None for a video
 - The **Just resize (latent upscale)** resize mode in img2img
 - First or last frame with **Still image** output
+
+This page is about Forge Neo. What differs on reForge is on its own page: [reForge](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/reForge).
 
 ## Settings tab
 

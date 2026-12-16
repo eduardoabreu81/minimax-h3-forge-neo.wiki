@@ -13,6 +13,7 @@ Click a preview to download the **MP4 with sound**. The previews are silent GIFs
 - [People and speech](#people-and-speech)
 - [Around the world](#around-the-world)
 - [Motion](#motion)
+- [Three shots in one clip](#three-shots-in-one-clip)
 - [FastH3](#fasth3)
 - [Community checkpoint: H3 Eros Max](#community-checkpoint-h3-eros-max)
 - [More from the author](#more-from-the-author)
@@ -341,6 +342,31 @@ A rotation in the air is hard for video models: the skater has to turn half arou
 
 ```text
 A young skateboarder rolls across a sunny concrete skatepark toward a low ramp, pops an ollie and spins a full 180 degrees in the air, landing backwards and rolling away from the camera. The camera tracks him at waist height. Sound of the urethane wheels on concrete, the snap of the tail, the landing clack and a light echo off the bowl. No music, no subtitles.
+```
+
+</details>
+
+---
+
+## Three shots in one clip
+
+[![Two fencers salute, clash and one lifts her mask smiling](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/fencing-three-shots.gif)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/fencing-three-shots.mp4)
+
+A wide shot, a lunge from the side and a close-up, with a line of English at the end. Each `[Shot N]` gives the time of its cut, and the cuts came within two frames of it. The shot list was laid out with the H3 timeline of [Regional Boxes](https://github.com/eduardoabreu81/sd-regional-boxes-neo); written by hand, the same text does the same.
+
+| Model | Size | Frames | Sampler | Steps | Shift | Seed | Time |
+| --- | --- | ---: | --- | ---: | ---: | ---: | ---: |
+| W4A8, INT8 text encoder | 1152×768 | 124 (5.17 s) | Res Multistep | 20 | 12 | 2301 | 446 s of sampling |
+
+<details>
+<summary>Prompt</summary>
+
+```text
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, a wide shot of two fencers in white uniforms facing each other on a lit strip in a dark sports hall; on the left a tall woman in her twenties with a red glove (S1), on the right a man in his twenties with a blue glove (S2). They salute and lower their masks. [Shot 2] At 00:01.500, the camera cuts to a low medium shot from the side as the woman lunges forward, the blades clash twice and the man steps back. The camera trucks left with medium amplitude at fast speed. [Shot 3] At 00:03.500, the camera cuts to a close-up of the woman as a green light flashes on her; she lifts her mask, her face sweaty and smiling, and says, out of breath: <d>[English] That one was mine!</d> No subtitles, no text overlays.
+
+overall_soundscape: Shoes squeaking on the strip, two sharp clashes of steel, a loud electronic buzz on the hit and the cheer of a small crowd.
+
+non_diegetic_music: N/A
 ```
 
 </details>

@@ -48,7 +48,7 @@ The pDMD LoRA finishes MiniMax-H3-Image and P-H3-Image pictures in 2 or 4 steps.
 
 1. Put [`minimax_h3_pdmd_2nfe_bf16`](https://huggingface.co/DeepBeepMeep/MiniMax-H3/blob/main/loras/minimax_h3_pdmd_2nfe_bf16.safetensors) (1.4 GB) in `models/Lora`.
 2. Add `<lora:minimax_h3_pdmd_2nfe_bf16:1>` to the prompt.
-3. Pick **Euler**, **2** or **4** steps, CFG 1. The Schedule type is not used: the steps follow the schedule the LoRA was trained on (flow shift 12), and the infotext says `H3 pDMD`.
+3. Pick **Euler**, **4** steps (or 2, see below), CFG 1. The Schedule type is not used: the steps follow the schedule the LoRA was trained on (flow shift 12), and the infotext says `H3 pDMD`.
 
 At the model's own step count (6 for MiniMax-H3-Image, 8 for P-H3-Image) the model's schedule stays, as in Wan2GP.
 
@@ -60,7 +60,7 @@ At the model's own step count (6 for MiniMax-H3-Image, 8 for P-H3-Image) the mod
 
 *P-H3-Image, 2048x1536. Left to right: 8 steps, pDMD 4 steps, pDMD 2 steps.*
 
-4 steps are crisper than 2. Each count gives a different picture for the same seed. At 4 MP the whole picture is only a little faster - 12.6 s at 4 steps against 14.3 s at 6 steps for MiniMax-H3-Image on the A40 - because reading the prompt and decoding take as long as before; Wan2GP reports about 25%. P-H3-Image took 9.9 s at 4 steps.
+**Use 4 steps with MiniMax-H3-Image.** They are crisper than 2, and in later tests with the W4A8 checkpoint 2 steps left a fine grid texture over the picture, faint at 4. P-H3-Image came out clean at 4 steps. Each count gives a different picture for the same seed. At 4 MP the whole picture is only a little faster - 12.6 s at 4 steps against 14.3 s at 6 steps for MiniMax-H3-Image on the A40 - because reading the prompt and decoding take as long as before; Wan2GP reports about 25%. P-H3-Image took 9.9 s at 4 steps.
 
 ## Regenerate 2K Detail
 

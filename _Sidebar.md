@@ -13,6 +13,7 @@
 - [Reference Videos and Sound](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Videos-and-Sound)
 - [Motion Control](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Motion-Control)
 - [Character Swap](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Character-Swap)
+- [reForge](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/reForge)
 - [16 GB Cards](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/16-GB-Cards)
 - [Speed Options](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Options)
 - [Examples](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples)

@@ -28,6 +28,7 @@ Generate **videos with sound** with [MiniMax H3](https://github.com/MiniMax-AI/M
 | --- | --- |
 | New here | [Getting Started](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Getting-Started), then [Writing Prompts](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Writing-Prompts) |
 | A 16 GB card | [16 GB Cards](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/16-GB-Cards): the files, `--cuda-malloc` and the times |
+| On reForge | [reForge](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/reForge): what the extension adds there, and how to set it up |
 | A smaller text encoder | [Smaller Text Encoders](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Smaller-Text-Encoders): Qwen 3.5 2B-9B with Plato's Key in place of the 32B (experimental) |
 | Wan2GP's files, faster stills | [Wan2GP Files and Faster Stills](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Wan2GP-Files-and-Faster-Stills): Wan2GP's checkpoints and VAEs, pDMD in 2 or 4 steps, Regenerate 2K Detail through Hires. fix |
 | Cleaner still images | [Image Decoders](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Image-Decoders): the Ostris VAE, or Steppe with the FLUX.2 VAE, for MiniMax-H3-Image (experimental) |

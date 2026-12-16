@@ -93,6 +93,7 @@ The extension explains what is wrong instead of failing silently. Its messages a
 | Killed when changing the text encoder | Restart Forge, then select the new text encoder before generating. |
 | `CUDA out of memory` at the first step on a 16 GB card, with gigabytes "reserved but unallocated" | Start Forge Neo with `--cuda-malloc`: the memory the text encoder left behind is fragmented. See [16 GB Cards](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/16-GB-Cards). |
 | `CUDA out of memory` | Turn on **Never OOM Integrated** with the UNet always offloaded, or use fewer frames or a smaller size. On a 24 GB card, use the [smaller set](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Models#smaller-set-for-24-gb-and-16-gb-cards). Once, the first GGUF clip after loading the model ran out by a few MB and the same clip then ran normally: try again before changing settings. |
+| Out of memory on the **second** clip in a row with a first and last frame, or on an edit with several pictures, while the first one ran | Update to 0.16.0: the text encoder needed more VRAM for the pictures than the extension kept free. |
 | `CUDA out of memory` with a long reference video | Use a smaller reference video, about 288×512: it shows the motion as well and costs much less. See [Reference Videos and Sound](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Videos-and-Sound#tips). |
 | `released the replaced H3 model without copying it to system RAM` (console) | Normal: the extension frees H3 before Forge loads another model, to avoid running out of RAM. |
 
@@ -100,6 +101,9 @@ The extension explains what is wrong instead of failing silently. Its messages a
 
 | Symptom | What to do |
 | --- | --- |
+| An edit comes out with harsh contrast and burned colours | Update to 0.16.0, or use another seed than the one that made the picture. See [Editing with the same seed](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Still-Images#editing-with-the-same-seed). |
+| A fine grid over a pDMD picture | Use 4 steps instead of 2. |
+| The background cross-fades halfway between a first and a last frame | The two pictures show the same place behind a moving subject. See the [tips](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/First-and-Last-Frame#tips). |
 | The live preview stays blurry | Set **Live Preview Method** to **TAESD**; the taeh3 decoder downloads by itself to `models/VAE-taesd`. |
 | MiniMax-H3-Image faces or text look poor | Write a long, detailed English description (a short or JSON prompt gives weaker pictures), and keep **[H3] MiniMax-H3-Image below 4 MP** on its default. See [Faces at 1080p](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Wan2GP-Files-and-Faster-Stills#faces-at-1080p). |
 | Distorted or melting picture | Use a larger size: 768 on the short side is best, at least 544 with a turbo LoRA. |
@@ -110,7 +114,7 @@ The extension explains what is wrong instead of failing silently. Its messages a
 | A different video from ComfyUI with the same seed | Expected: Forge and ComfyUI produce noise differently. |
 | A reference person or object does not look like the picture | Describe in `subject_definitions` what to keep (face, hair, clothes, shape) and use the full-reference format; see [Reference Pictures](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Pictures#writing-the-prompt). |
 | Poor sound with the Ref2VA turbo LoRA | Expected at its 4 steps; use 20 steps for clips with speech or music. |
-| The last frame is not reached | Start the prompt with the model's instruction line ([Writing Prompts](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Writing-Prompts#the-models-layouts)) and give the clip a few seconds. |
+| The last frame is not reached | Give the clip a few seconds, and keep **Add MiniMax's frame instruction to the prompt** on. |
 
 ## Reporting a problem
 

@@ -20,6 +20,7 @@ Three models make stills:
 - [The same prompt with each model, and two edits](#the-same-prompt-with-each-model-and-two-edits)
 - [8 megapixels: surfer and beach](#8-megapixels-surfer-and-beach)
 - [Editing with P-H3-Image: write the change in detail](#editing-with-p-h3-image-write-the-change-in-detail)
+- [Editing with the same seed](#editing-with-the-same-seed)
 - [H3's video checkpoint as a still model](#h3s-video-checkpoint-as-a-still-model)
 - [Speed and memory](#speed-and-memory)
 
@@ -191,6 +192,19 @@ What does work, on the same picture ("turn the scene into late evening", 1 MP, b
 - **P-H3-Image at 4 MP** (bottom left) keeps everything and leaves the change out
 - A **"keep the picture exactly as it is"** edit changes almost nothing with either model (saturation within 1 to 8%), so there is no color shift in the edit path itself
 - For P-H3-Image, describe the result you want in detail, as a full description of the edited picture, rather than a short instruction
+
+---
+
+## Editing with the same seed
+
+[![A breakdancer and a solar car, each as generated, then edited with the same seed before and after 0.16.0](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/stills/edit-same-seed.jpg)](https://raw.githubusercontent.com/wiki/eduardoabreu81/minimax-h3-forge-neo/media/stills/edit-same-seed.jpg)
+
+*2048x2048. Top: MiniMax-H3-Image, "Change only the dancer's clothes: he now wears a bright red tracksuit...". Bottom: P-H3-Image, the team shirts and caps in green. Every edit uses the seed that made its picture.*
+
+Up to 0.15.2, editing a picture with the **seed that generated it** gave harsh contrast, burned colours and gritty textures: the edit started from the very noise the picture was made of. Another seed was fine. From 0.16.0 an edit gets noise of its own, so any seed gives a clean result.
+
+- **Old edits change:** the same picture, prompt, seed and settings give another take than in an older version.
+- **Pictures and videos from text do not change:** they are the same, pixel for pixel.
 
 ---
 
