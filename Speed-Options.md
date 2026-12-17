@@ -147,6 +147,18 @@ The result is a different take, not a degraded copy: with the same seed the pict
 
 With a FastH3 checkpoint the same switch turns on its [VSA attention](#fasth3).
 
+### With the 8-step turbo LoRA
+
+With 8 steps and Shift 12, a range that starts at 0.50 covers only the last 3 steps. One scene, a tuk-tuk chase with a sharp turn, 1344×768, 10 seconds, the same seed, sampling time on an A40 with Sage Attention as the full attention:
+
+| Timestep Range (Extra Tokens 256, Dense Blocks `0, 1, 49`) | Sampling | Against the full-attention clip |
+| --- | ---: | --- |
+| Off | 641 s | |
+| 0.50 - 1.00 | 503 s (-22%) | The same shot and the same turn; the driver grins about 3 seconds too early |
+| 0.00 - 1.00 | 262 s (-59%) | Another take: the turn is there, the grin is early too, and the neon sign comes late and twice, the second one misspelled |
+
+Use **0.00 - 1.00** for fast drafts, and full attention for the final clip when an expression or a sign has to come at the right moment. This is one scene and one seed.
+
 ## Spectrum Integrated
 
 Forge Neo's own **Spectrum Integrated** (an accordion under the generation settings) skips some of the steps and predicts their result from the steps the model did run. It works with H3 as it is, nothing to install: turn it on and leave its settings at their defaults.

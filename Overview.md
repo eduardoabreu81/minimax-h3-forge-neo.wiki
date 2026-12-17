@@ -60,8 +60,9 @@ Details: [Speed Options](https://github.com/eduardoabreu81/minimax-h3-forge-neo/
 | PyTorch SDPA (default) | 🟦🟦🟦🟦🟦 | 🟨🟨🟨 | The reference |
 | ck attention (`--use-ck-attention`) | 🟦🟦🟦🟦🟦 | 🟩🟩🟩🟩 | 3-10% faster with W4A8 and INT8, the same picture |
 | Sparse Attention, default range 0.15-0.85 | 🟨🟨🟨 | 🟩🟩🟩🟩 | About 25% faster; turns and spins may morph |
-| Sparse Attention from 0.50, Extra Tokens 256 | 🟦🟦🟦🟦🟦 | 🟩🟩🟩🟩 | About 15% faster and keeps rotations |
-| ck attention + Sparse Attention from 0.50 | 🟦🟦🟦🟦🟦 | 🟦🟦🟦🟦🟦 | 17% faster, the same picture |
+| Sparse Attention from 0.50, Extra Tokens 256 | 🟦🟦🟦🟦🟦 | 🟩🟩🟩🟩 | About 15% faster and keeps rotations; with the 8-step turbo LoRA a facial expression came early |
+| Sparse Attention 0.00-1.00 with the 8-step turbo LoRA | not rated | 🟦🟦🟦🟦🟦 | About 2.4 times faster sampling, for drafts: the clip is another take |
+| ck attention + Sparse Attention from 0.50 | 🟦🟦🟦🟦🟦 | 🟦🟦🟦🟦🟦 | 17% faster at 20 steps, the same picture |
 | Turbo LoRA merged (Forge's default) | 🟦🟦🟦🟦🟦 | 🟦🟦🟦🟦🟦 | No cost per step; needs RAM while patching |
 | Turbo LoRA on the fly (Automatic fp16 LoRA) | 🟩🟩🟩🟩 | 🟩🟩🟩🟩 | 10% slower per step (Forge's own path: 21%); no extra RAM |
 | Acc 8-Step LoRA (Euler, 8 steps) | 🟦🟦🟦🟦🟦 | 🟦🟦🟦🟦🟦 | About 40% faster than 20 steps with the same look; combines with other LoRAs |
