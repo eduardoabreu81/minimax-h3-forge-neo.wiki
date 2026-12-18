@@ -2,6 +2,11 @@
 
 See also the [releases](https://github.com/eduardoabreu81/minimax-h3-forge-neo/releases).
 
+## v0.16.1 - Tabs Extension And The img2img Panel
+
+- **Works with Tabs Extension again** - with MiniMax H3 and [Tabs Extension](https://github.com/Haoming02/sd-webui-tabs-extension) both enabled, Tabs Extension stopped with an error while setting up txt2img and img2img. It sets up normally now ([#17](https://github.com/eduardoabreu81/minimax-h3-forge-neo/issues/17)), thanks to [@AMGarkin](https://github.com/AMGarkin) for finding the cause and the fix
+- **The panel shows up in img2img on reForge** - on reForge (Gradio 6), choosing an H3 checkpoint before opening the img2img tab left the MiniMax H3 panel hidden there. It now appears as soon as the tab opens
+
 ## v0.16.0 - reForge And A Clearer Panel
 
 - **Works on reForge** - on [reForge](https://github.com/Panchovix/stable-diffusion-webui-reForge) (Gradio 6), which runs MiniMax H3 itself, the extension adds what reForge lacks: editing with MiniMax-H3-Image, P-H3-Image, motion control and inpainting, a guide voice or video, pDMD, Regenerate 2K Detail and Wan2GP's files. See [reForge](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/reForge)
