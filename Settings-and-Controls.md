@@ -14,7 +14,7 @@ Pick **MiniMax H3** (**h3** on an older Forge Neo) in the **UI** preset selector
 | CFG | 1 |
 | Shift | 12 |
 
-Every Forge sampler and schedule works with H3; these are just the tested defaults. With the turbo LoRA, ER SDE with the Beta schedule at 9 steps is an alternative to Res Multistep at 8 ([comparison](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Comparisons)). Euler at 12 steps also gives good results (see the [motorcycle clip](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples#motorcycle-through-a-synthwave-city)). When you select an H3 checkpoint without the preset, the extension still switches the sampler to Res Multistep, the schedule to Simple and CFG to 1 once; you can change them afterwards. A preset of your own made from **MiniMax H3** in Forge's **Preset Editor** works the same.
+Every Forge sampler and schedule works with H3; these are just the tested defaults. With the turbo LoRA use Euler at 8 steps and Shift 12, and with pi-H3 Euler at 4 steps ([Speed Options](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Options)). Euler at 12 steps also gives good results (see the [motorcycle clip](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Examples#motorcycle-through-a-synthwave-city)). When you select an H3 checkpoint without the preset, the extension still switches the sampler to Res Multistep, the schedule to Simple and CFG to 1 once; you can change them afterwards. A preset of your own made from **MiniMax H3** in Forge's **Preset Editor** works the same.
 
 ## Frames: the length of the video
 
@@ -44,7 +44,8 @@ With the MiniMax H3 preset, Forge's **Shift** slider sets H3's video flow shift.
 | Use | Shift |
 | --- | ---: |
 | Regular generation (20 steps) | 12 |
-| Turbo LoRA at 8 steps, from 544p up | 6 |
+| Turbo LoRA at 8 steps, from 544p up | 12 |
+| pi-H3 adapter | not used (its own: 12, and 3 for the sound) |
 | FastH3 8-step checkpoint | 10 |
 
 Outside the MiniMax H3 preset the Shift slider belongs to the other preset (for example as Distilled CFG) and H3 keeps 12. The sound has its own shift, the **Audio shift** slider in the H3 panel (below).
@@ -64,6 +65,7 @@ The panel shows up below the generation settings when an H3 checkpoint is select
 | **Last frame** (0.16.0) | The last picture of the video, with an FL2VA checkpoint. It wins over a picture in ImageStitch Integrated. See [First and Last Frame](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/First-and-Last-Frame#last-frame). |
 | **Add MiniMax's frame instruction to the prompt** (0.16.0) | On by default. With a first or last frame, the model reads the line it was trained with before your prompt, which stays as you wrote it. Turn it off to repeat a clip made before 0.16.0. |
 | **Include generated audio** | On: the MP4 has stereo sound. Off: the MP4 has no audio track. H3 always computes picture and sound together, so turning it off does not make generation faster. |
+| **Better sound with speed LoRAs** | Off by default. With a speed LoRA or pi-H3, H3 redoes the sound without the LoRAs after the clip is made, watching the clip; the picture does not change ([Better sound](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Options#better-sound)). Hidden for still images. |
 | **Audio shift** | The flow shift of the sound, 3 by default (as in ComfyUI). Other values give another take of the same sound: at 6 the same line was delivered with a different rhythm, with a pause after the first words, and a little louder. Neither is better; try both. Values other than 3 are saved in the infotext. |
 | **Soundtrack** | The MP4's sound: **Generated** (H3's own), or the original sound of the **Guide**, the **Control video** or **Reference video 1**. See [Reference Videos and Sound](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Videos-and-Sound#soundtrack). |
 | **Reference video and audio** (Ref2VA) | Up to 3 videos and 3 audio clips as references, and **Use each video's soundtrack**. See [Reference Videos and Sound](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Videos-and-Sound). |

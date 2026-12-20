@@ -4,7 +4,8 @@ A regular H3 generation uses 20 steps. These options cut the time, each with its
 
 | Option | Steps | Typical saving | Trade-off |
 | --- | ---: | --- | --- |
-| [Turbo LoRA](#turbo-loras) | 8 (12 with speech) | About half the time | Needs 544p or more; slightly weaker sound at 8 steps |
+| [pi-H3](#pi-h3) | 4 (2 for drafts) | The fewest steps | Pruned checkpoints only; the adapters without DWD |
+| [Turbo LoRA](#turbo-loras) | 8 | About half the time | Needs 544p or more; slightly weaker sound at 8 steps |
 | [Acc 8-Step LoRAs](#acc-8-step-loras) | 8 | About 40% less time | Euler only; one LoRA for FL2VA, one for Ref2VA |
 | [FastH3 checkpoint](#fasth3) | 8 | About half the time, no LoRA; a quarter more with its VSA | A separate 22 GB checkpoint; distilled for text-to-video |
 | [Community turbo checkpoints](#community-turbo-checkpoints) | 8 | About half the time, no LoRA | Separate checkpoints with their own look |
@@ -15,6 +16,49 @@ A regular H3 generation uses 20 steps. These options cut the time, each with its
 
 For still images, the **pDMD** LoRA finishes MiniMax-H3-Image and P-H3-Image in 2 or 4 steps, and Wan2GP's **Sol VAE** is a faster video decoder (experimental): see [Wan2GP Files and Faster Stills](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Wan2GP-Files-and-Faster-Stills).
 
+## pi-H3
+
+[pi-H3](https://huggingface.co/Lakonik/pi-H3) by Lakonik is a distillation of H3 FL2VA in 2 or 4 steps, with sound. Download an adapter **without DWD** into `models/Lora`, under a name of its own (the files on Hugging Face are all called `diffusion_pytorch_model.safetensors`):
+
+| Adapter | Save it as |
+| --- | --- |
+| [4 steps](https://huggingface.co/Lakonik/pi-H3/resolve/main/pi_h3_1_5_4step_adapter/diffusion_pytorch_model.safetensors) | `pi_h3_1_5_4step_adapter.safetensors` |
+| [2 steps](https://huggingface.co/Lakonik/pi-H3/resolve/main/pi_h3_1_5_2step_adapter/diffusion_pytorch_model.safetensors) | `pi_h3_1_5_2step_adapter.safetensors` |
+
+Add it to the prompt like a LoRA:
+
+```text
+<lora:pi_h3_1_5_4step_adapter:1>
+```
+
+**Settings:** Euler, **4 steps** (2 with the 2-step adapter), CFG 1. The extension recognizes the adapter and samples on its own schedule, with flow shift 12 for the video and 3 for the sound, whatever the Schedule type, Shift and Audio shift say. The console says `pi-H3 adapter: 4 steps on its own schedule`.
+
+| Clip, 1344×768, 124 frames, INT8 checkpoint, model already loaded | Time |
+| --- | ---: |
+| pi-H3, 4 steps | 172 s |
+| pi-H3, 2 steps | 125 s |
+| pi-H3, 4 steps, Sparse Attention 0.00-1.00, Extra Tokens 256 | 132 s |
+| Turbo LoRA, 12 steps | 386 s |
+
+All with **Diffusion in Low Bits** on **Automatic (fp16 LoRA)**, on one A40.
+
+**What to know:**
+
+- **It works from text, from a first frame and with Ref2VA reference pictures,** with the INT8 and W4A8 checkpoints, and together with other LoRAs (a style LoRA kept its look). The adapter is made for FL2VA; on a Ref2VA checkpoint it turns its adaLN columns to that checkpoint's signs, and the console says how many.
+- **Only the pruned checkpoints.** The adapter replaces their adaLN, which the full checkpoints lay out differently. On a full checkpoint, or one whose adaLN is quantized, nothing of it loads and the console says why.
+- **The DWD adapters are not supported** (the ones with `dwd` in the name, which decode the picture without the VAE): nothing of them loads, with a message.
+- **Detailed prompts** in MiniMax's format work best, as Lakonik notes.
+- It also runs on [reForge](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/reForge).
+
+## Better sound
+
+The **Better sound with speed LoRAs** box in the MiniMax H3 panel, off by default. After a clip is decoded, H3 redoes its sound **without the LoRAs**, in 12 small steps, while it watches the clip shrunk to about 320×192. The picture stays exactly the same. The idea comes from the_frizzy1's H3 Ultimate Max workflow.
+
+- It takes 22-35 s more on a 5-second clip, 60 s with **Never OOM Integrated**.
+- In my tests the sound was good either way, and the original voice often matched the person better. Turn it on when a fast clip sounds metallic, and compare.
+- It does nothing for still images, without a LoRA, with FastH3, or when the **Soundtrack** keeps a source's own sound; the console says why.
+- Forge Neo only.
+
 ## Turbo LoRAs
 
 A turbo LoRA is a distillation: it teaches H3 to finish in 8 steps instead of 20. Put the file in `models/Lora` and add it to the prompt with Forge's usual syntax:
@@ -23,7 +67,7 @@ A turbo LoRA is a distillation: it teaches H3 to finish in 8 steps instead of 20
 <lora:minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16:1>
 ```
 
-**Settings:** Res Multistep, Simple, **8 steps**, CFG 1, **Shift 6**, at **544p or more** (960×544, 768×1152, 1152×768, 576×1024).
+**Settings:** Euler, Simple, **8 steps**, CFG 1, **Shift 12**, at **544p or more** (960×544, 768×1152, 1152×768, 576×1024).
 
 | Clip | Regular (20 steps) | Turbo LoRA (8 steps) |
 | --- | ---: | ---: |
@@ -38,7 +82,7 @@ A turbo LoRA is a distillation: it teaches H3 to finish in 8 steps instead of 20
 - **Resolution matters.** At 384×576 the turbo clips came out distorted; at 544p and above they were clean. The distortion came from the size, not from the LoRA.
 - **Speech needs more steps.** At 8 steps the voice is weaker and the model may invent text on signs. Use **12 steps** when someone speaks.
 - **A merged LoRA costs nothing per step.** With Forge's default **Diffusion in Low Bits** the steps take as long as without a LoRA (76 s for 8 steps of the laundromat either way). Applied on the fly, see the next section.
-- **Shift:** 6 is what lightx2v recommends for its 768p turbo LoRA, and it worked well with the Comfy-Org LoRA from 544p up. Shift 12 also works.
+- **Shift:** use 12. At 1344×768 and 124 frames, Shift 6 left the picture blocky (Res Multistep, 12 steps); with Shift 12 it was clean with Euler at 8 steps and with Res Multistep at 12. Shift 6 is what lightx2v recommends for its own 768p turbo LoRA; the times in the table above were measured with it.
 - **Long clips:** see [the memory note](#turbo-loras-and-system-ram) below.
 - **What changes besides time:** in the comparisons the turbo clips brought the music in from the first second and made bolder camera moves (a zoom the 20-step clips left out), with a softer picture.
 
@@ -55,7 +99,7 @@ The Comfy-Org FL2VA LoRA loads with all its keys. The Ref2VA LoRA runs at 4 step
 
 ### Samplers with the turbo LoRA
 
-Res Multistep at 8 steps is the tested default. **ER SDE** with the **Beta** schedule at **9 steps** (Shift 6) takes the same time per step, so 12-17% longer, and gave the best facial expressions in an anime test, with a slightly weaker picture in a claymation one. Both are worth trying; see the [comparison](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Comparisons).
+Euler at 8 steps with Shift 12 is the recommendation (see the Shift note above). The comparison below was made at Shift 6: **ER SDE** with the **Beta** schedule at **9 steps** (Shift 6) takes the same time per step, so 12-17% longer, and gave the best facial expressions in an anime test, with a slightly weaker picture in a claymation one. Both are worth trying; see the [comparison](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Comparisons).
 
 ### Turbo LoRAs and system RAM
 

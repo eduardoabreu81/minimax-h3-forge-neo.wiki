@@ -46,8 +46,11 @@ Details: [Models](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Mo
 | Option | Quality | Speed | Notes |
 | --- | --- | --- | --- |
 | MiniMax H3 preset: Res Multistep, Simple, 20 steps, Shift 12 | 🟦🟦🟦🟦🟦 | 🟧🟧 | The reference |
-| Turbo LoRA: Res Multistep, Simple, 8 steps, Shift 6 | 🟩🟩🟩🟩 | 🟦🟦🟦🟦🟦 | Music from the first second and bolder camera moves, a softer picture |
+| pi-H3 adapter: Euler, 4 steps | 🟩🟩🟩🟩 | 🟦🟦🟦🟦🟦 | Less than half the time of the turbo LoRA; from text, a picture or references |
+| Turbo LoRA: Euler, Simple, 8 steps, Shift 12 | 🟩🟩🟩🟩 | 🟦🟦🟦🟦🟦 | Clean at 1344×768 |
+| Turbo LoRA: Res Multistep, Simple, 8 steps, Shift 6 | 🟩🟩🟩🟩 | 🟦🟦🟦🟦🟦 | Music from the first second and bolder camera moves, a softer picture; blocky at 1344×768, 124 frames |
 | Turbo LoRA: ER SDE, Beta, 9 steps, Shift 6 | 🟩🟩🟩🟩 | 🟩🟩🟩🟩 | 12-17% slower than the 8-step turbo; the best expressions in an anime test |
+| Better sound, with pi-H3 or a turbo LoRA | 🟩🟩🟩🟩 | 🟨🟨🟨 | The same picture; the sound was good either way, the original voice often matched the person better |
 | Audio shift 6 instead of 3 | 🟩🟩🟩🟩 | not rated | Another take of the same sound: a different rhythm, a little louder |
 | Below 544 pixels on the short side | 🟧🟧 | not rated | The picture degrades; with a turbo LoRA it distorts |
 
@@ -115,7 +118,7 @@ Details: [Reference Videos and Sound](https://github.com/eduardoabreu81/minimax-
 - **24 GB card:** W4A8 checkpoint + INT4 text encoder, about 35 GB of system RAM.
 - **16 GB card, 32 GB of RAM:** the same files, Forge launched with `--cuda-malloc`, Never OOM for larger clips ([16 GB Cards](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/16-GB-Cards)).
 - **8 GB card, 32 GB of RAM (still images):** MiniMax-H3-Image W4A8 with a Qwen 3.5 2B or 9B (w4a8) and its key, about a minute and a half per 2048x1152 image and 2 minutes 20 seconds at 2688x1536 ([Smaller Text Encoders](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Smaller-Text-Encoders#on-an-8-gb-card)).
-- **Drafts:** the turbo LoRA at 8 steps, Shift 6, from 544p up; final clips at 20 steps.
+- **Drafts:** pi-H3 at 4 steps, or the turbo LoRA at 8 steps (Euler, Shift 12), from 544p up; final clips at 20 steps.
 - **A person or an object you already have a picture of:** a Ref2VA checkpoint with [reference pictures](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Reference-Pictures).
 - **Faster without losing quality:** the [Acc 8-Step LoRA](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Speed-Options#acc-8-step-loras) for your checkpoint, Euler, 8 steps.
 - **Follow another video:** [Motion Control](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Motion-Control) with canny to keep the scene, pose to keep only the motion; [Character Swap](https://github.com/eduardoabreu81/minimax-h3-forge-neo/wiki/Character-Swap) to replace a person.
