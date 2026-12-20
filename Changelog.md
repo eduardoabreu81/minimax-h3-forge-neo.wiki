@@ -2,6 +2,10 @@
 
 See also the [releases](https://github.com/eduardoabreu81/minimax-h3-forge-neo/releases).
 
+## v0.17.1 - Off reForge's Verified List
+
+- **Off reForge's list of verified scripts** - the extension no longer adds itself to it, so reForge decides which scripts it has verified. reForge's notice about scripts not verified with a model family may name this extension again
+
 ## v0.17.0 - pi-H3 In 4 Or 2 Steps And Better Sound
 
 - **pi-H3 in 4 or 2 steps** - Lakonik's [pi-H3](https://huggingface.co/Lakonik/pi-H3) adapters load like a LoRA: add `<lora:pi_h3_1_5_4step_adapter:1>`, pick Euler and 4 steps, and the extension samples on the adapter's own schedule. It works from text, from a first frame and with Ref2VA reference pictures, with the pruned checkpoints, on Forge Neo and reForge
