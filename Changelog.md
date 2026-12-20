@@ -2,6 +2,10 @@
 
 See also the [releases](https://github.com/eduardoabreu81/minimax-h3-forge-neo/releases).
 
+## v0.17.2 - Switching Presets Away From H3
+
+- **Switching away from MiniMax H3 keeps the new preset's settings** - picking another UI preset while an H3 checkpoint is selected now shows that preset's sampler, schedule, CFG and Batch Size, instead of the values you had before entering H3; Batch Count comes back as it was ([#18](https://github.com/eduardoabreu81/minimax-h3-forge-neo/issues/18), thanks to [@AMGarkin](https://github.com/AMGarkin))
+
 ## v0.17.1 - Off reForge's Verified List
 
 - **Off reForge's list of verified scripts** - the extension no longer adds itself to it, so reForge decides which scripts it has verified. reForge's notice about scripts not verified with a model family may name this extension again
